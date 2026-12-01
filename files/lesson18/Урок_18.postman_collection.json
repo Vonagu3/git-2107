@@ -1,0 +1,2138 @@
+{
+  "info": {
+    "name": "Урок 18 — представления и сложные выборки",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Решения преподавателю. 21 GET-запрос. Выполнять разделы после создания соответствующих представлений из Решения.sql. Полный Runner — после создания всех шести представлений и возврата ника Лис. Запросы не изменяют данные. Примеры ответов служат для сверки и разбора без сети; файл окружения поставляется без значений."
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "item": [
+    {
+      "name": "Подготовка",
+      "item": [
+        {
+          "name": "К1. Исходные чаты",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rest/v1/chats?select=id,name&order=id.asc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "chats"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "id,name"
+                },
+                {
+                  "key": "order",
+                  "value": "id.asc"
+                }
+              ]
+            },
+            "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Результат соответствует учебным данным\", function () {",
+                  "  pm.expect(pm.response.json()).to.deep.equal([{\"id\":10,\"name\":\"Общий\"},{\"id\":11,\"name\":\"Игры\"},{\"id\":12,\"name\":\"Новый чат\"}]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Ожидаемый ответ на исходных данных",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishable_key}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/rest/v1/chats?select=id,name&order=id.asc",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "chats"
+                  ],
+                  "query": [
+                    {
+                      "key": "select",
+                      "value": "id,name"
+                    },
+                    {
+                      "key": "order",
+                      "value": "id.asc"
+                    }
+                  ]
+                },
+                "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": 10,\n    \"name\": \"Общий\"\n  },\n  {\n    \"id\": 11,\n    \"name\": \"Игры\"\n  },\n  {\n    \"id\": 12,\n    \"name\": \"Новый чат\"\n  }\n]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Р2 и П — список участников",
+      "item": [
+        {
+          "name": "Р2. Всё представление",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rest/v1/chat_roster?select=*&order=membership_id.asc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "chat_roster"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "*"
+                },
+                {
+                  "key": "order",
+                  "value": "membership_id.asc"
+                }
+              ]
+            },
+            "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Результат соответствует учебным данным\", function () {",
+                  "  pm.expect(pm.response.json()).to.deep.equal([{\"membership_id\":1,\"user_id\":1,\"nickname\":\"Лис\",\"chat_id\":10,\"chat_name\":\"Общий\",\"role\":\"администратор\"},{\"membership_id\":2,\"user_id\":2,\"nickname\":\"Сова\",\"chat_id\":11,\"chat_name\":\"Игры\",\"role\":\"администратор\"},{\"membership_id\":3,\"user_id\":2,\"nickname\":\"Сова\",\"chat_id\":10,\"chat_name\":\"Общий\",\"role\":\"модератор\"},{\"membership_id\":4,\"user_id\":1,\"nickname\":\"Лис\",\"chat_id\":11,\"chat_name\":\"Игры\",\"role\":\"участник\"}]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Ожидаемый ответ на исходных данных",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishable_key}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/rest/v1/chat_roster?select=*&order=membership_id.asc",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "chat_roster"
+                  ],
+                  "query": [
+                    {
+                      "key": "select",
+                      "value": "*"
+                    },
+                    {
+                      "key": "order",
+                      "value": "membership_id.asc"
+                    }
+                  ]
+                },
+                "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"membership_id\": 1,\n    \"user_id\": 1,\n    \"nickname\": \"Лис\",\n    \"chat_id\": 10,\n    \"chat_name\": \"Общий\",\n    \"role\": \"администратор\"\n  },\n  {\n    \"membership_id\": 2,\n    \"user_id\": 2,\n    \"nickname\": \"Сова\",\n    \"chat_id\": 11,\n    \"chat_name\": \"Игры\",\n    \"role\": \"администратор\"\n  },\n  {\n    \"membership_id\": 3,\n    \"user_id\": 2,\n    \"nickname\": \"Сова\",\n    \"chat_id\": 10,\n    \"chat_name\": \"Общий\",\n    \"role\": \"модератор\"\n  },\n  {\n    \"membership_id\": 4,\n    \"user_id\": 1,\n    \"nickname\": \"Лис\",\n    \"chat_id\": 11,\n    \"chat_name\": \"Игры\",\n    \"role\": \"участник\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "П1. Ники, чаты и роли",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rest/v1/chat_roster?select=nickname,chat_name,role&order=membership_id.asc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "chat_roster"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "nickname,chat_name,role"
+                },
+                {
+                  "key": "order",
+                  "value": "membership_id.asc"
+                }
+              ]
+            },
+            "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Результат соответствует учебным данным\", function () {",
+                  "  pm.expect(pm.response.json()).to.deep.equal([{\"nickname\":\"Лис\",\"chat_name\":\"Общий\",\"role\":\"администратор\"},{\"nickname\":\"Сова\",\"chat_name\":\"Игры\",\"role\":\"администратор\"},{\"nickname\":\"Сова\",\"chat_name\":\"Общий\",\"role\":\"модератор\"},{\"nickname\":\"Лис\",\"chat_name\":\"Игры\",\"role\":\"участник\"}]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Ожидаемый ответ на исходных данных",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishable_key}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/rest/v1/chat_roster?select=nickname,chat_name,role&order=membership_id.asc",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "chat_roster"
+                  ],
+                  "query": [
+                    {
+                      "key": "select",
+                      "value": "nickname,chat_name,role"
+                    },
+                    {
+                      "key": "order",
+                      "value": "membership_id.asc"
+                    }
+                  ]
+                },
+                "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"nickname\": \"Лис\",\n    \"chat_name\": \"Общий\",\n    \"role\": \"администратор\"\n  },\n  {\n    \"nickname\": \"Сова\",\n    \"chat_name\": \"Игры\",\n    \"role\": \"администратор\"\n  },\n  {\n    \"nickname\": \"Сова\",\n    \"chat_name\": \"Общий\",\n    \"role\": \"модератор\"\n  },\n  {\n    \"nickname\": \"Лис\",\n    \"chat_name\": \"Игры\",\n    \"role\": \"участник\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "П2. Участия Совы",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rest/v1/chat_roster?select=nickname,chat_name,role&user_id=eq.2&order=chat_id.asc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "chat_roster"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "nickname,chat_name,role"
+                },
+                {
+                  "key": "user_id",
+                  "value": "eq.2"
+                },
+                {
+                  "key": "order",
+                  "value": "chat_id.asc"
+                }
+              ]
+            },
+            "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Результат соответствует учебным данным\", function () {",
+                  "  pm.expect(pm.response.json()).to.deep.equal([{\"nickname\":\"Сова\",\"chat_name\":\"Общий\",\"role\":\"модератор\"},{\"nickname\":\"Сова\",\"chat_name\":\"Игры\",\"role\":\"администратор\"}]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Ожидаемый ответ на исходных данных",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishable_key}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/rest/v1/chat_roster?select=nickname,chat_name,role&user_id=eq.2&order=chat_id.asc",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "chat_roster"
+                  ],
+                  "query": [
+                    {
+                      "key": "select",
+                      "value": "nickname,chat_name,role"
+                    },
+                    {
+                      "key": "user_id",
+                      "value": "eq.2"
+                    },
+                    {
+                      "key": "order",
+                      "value": "chat_id.asc"
+                    }
+                  ]
+                },
+                "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"nickname\": \"Сова\",\n    \"chat_name\": \"Общий\",\n    \"role\": \"модератор\"\n  },\n  {\n    \"nickname\": \"Сова\",\n    \"chat_name\": \"Игры\",\n    \"role\": \"администратор\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "П3. Участники Общего",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rest/v1/chat_roster?select=nickname,role&chat_id=eq.10&order=user_id.asc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "chat_roster"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "nickname,role"
+                },
+                {
+                  "key": "chat_id",
+                  "value": "eq.10"
+                },
+                {
+                  "key": "order",
+                  "value": "user_id.asc"
+                }
+              ]
+            },
+            "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Результат соответствует учебным данным\", function () {",
+                  "  pm.expect(pm.response.json()).to.deep.equal([{\"nickname\":\"Лис\",\"role\":\"администратор\"},{\"nickname\":\"Сова\",\"role\":\"модератор\"}]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Ожидаемый ответ на исходных данных",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishable_key}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/rest/v1/chat_roster?select=nickname,role&chat_id=eq.10&order=user_id.asc",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "chat_roster"
+                  ],
+                  "query": [
+                    {
+                      "key": "select",
+                      "value": "nickname,role"
+                    },
+                    {
+                      "key": "chat_id",
+                      "value": "eq.10"
+                    },
+                    {
+                      "key": "order",
+                      "value": "user_id.asc"
+                    }
+                  ]
+                },
+                "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"nickname\": \"Лис\",\n    \"role\": \"администратор\"\n  },\n  {\n    \"nickname\": \"Сова\",\n    \"role\": \"модератор\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Э1. Проверка исходного ника",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rest/v1/users?select=id,nickname&id=eq.1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "id,nickname"
+                },
+                {
+                  "key": "id",
+                  "value": "eq.1"
+                }
+              ]
+            },
+            "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Результат соответствует учебным данным\", function () {",
+                  "  pm.expect(pm.response.json()).to.deep.equal([{\"id\":1,\"nickname\":\"Лис\"}]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Ожидаемый ответ на исходных данных",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishable_key}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/rest/v1/users?select=id,nickname&id=eq.1",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "users"
+                  ],
+                  "query": [
+                    {
+                      "key": "select",
+                      "value": "id,nickname"
+                    },
+                    {
+                      "key": "id",
+                      "value": "eq.1"
+                    }
+                  ]
+                },
+                "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": 1,\n    \"nickname\": \"Лис\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Э1. Представление после возврата ника",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rest/v1/chat_roster?select=nickname,chat_name&user_id=eq.1&order=chat_id.asc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "chat_roster"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "nickname,chat_name"
+                },
+                {
+                  "key": "user_id",
+                  "value": "eq.1"
+                },
+                {
+                  "key": "order",
+                  "value": "chat_id.asc"
+                }
+              ]
+            },
+            "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Результат соответствует учебным данным\", function () {",
+                  "  pm.expect(pm.response.json()).to.deep.equal([{\"nickname\":\"Лис\",\"chat_name\":\"Общий\"},{\"nickname\":\"Лис\",\"chat_name\":\"Игры\"}]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Ожидаемый ответ на исходных данных",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishable_key}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/rest/v1/chat_roster?select=nickname,chat_name&user_id=eq.1&order=chat_id.asc",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "chat_roster"
+                  ],
+                  "query": [
+                    {
+                      "key": "select",
+                      "value": "nickname,chat_name"
+                    },
+                    {
+                      "key": "user_id",
+                      "value": "eq.1"
+                    },
+                    {
+                      "key": "order",
+                      "value": "chat_id.asc"
+                    }
+                  ]
+                },
+                "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"nickname\": \"Лис\",\n    \"chat_name\": \"Общий\"\n  },\n  {\n    \"nickname\": \"Лис\",\n    \"chat_name\": \"Игры\"\n  }\n]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "С — статистика чатов",
+      "item": [
+        {
+          "name": "С2. Все количества",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rest/v1/chat_stats?select=*&order=chat_id.asc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "chat_stats"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "*"
+                },
+                {
+                  "key": "order",
+                  "value": "chat_id.asc"
+                }
+              ]
+            },
+            "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Результат соответствует учебным данным\", function () {",
+                  "  pm.expect(pm.response.json()).to.deep.equal([{\"chat_id\":10,\"chat_name\":\"Общий\",\"member_count\":2},{\"chat_id\":11,\"chat_name\":\"Игры\",\"member_count\":2},{\"chat_id\":12,\"chat_name\":\"Новый чат\",\"member_count\":0}]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Ожидаемый ответ на исходных данных",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishable_key}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/rest/v1/chat_stats?select=*&order=chat_id.asc",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "chat_stats"
+                  ],
+                  "query": [
+                    {
+                      "key": "select",
+                      "value": "*"
+                    },
+                    {
+                      "key": "order",
+                      "value": "chat_id.asc"
+                    }
+                  ]
+                },
+                "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"chat_id\": 10,\n    \"chat_name\": \"Общий\",\n    \"member_count\": 2\n  },\n  {\n    \"chat_id\": 11,\n    \"chat_name\": \"Игры\",\n    \"member_count\": 2\n  },\n  {\n    \"chat_id\": 12,\n    \"chat_name\": \"Новый чат\",\n    \"member_count\": 0\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "С3. Сортировка по количеству",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rest/v1/chat_stats?select=chat_name,member_count&order=member_count.desc,chat_id.asc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "chat_stats"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "chat_name,member_count"
+                },
+                {
+                  "key": "order",
+                  "value": "member_count.desc,chat_id.asc"
+                }
+              ]
+            },
+            "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Результат соответствует учебным данным\", function () {",
+                  "  pm.expect(pm.response.json()).to.deep.equal([{\"chat_name\":\"Общий\",\"member_count\":2},{\"chat_name\":\"Игры\",\"member_count\":2},{\"chat_name\":\"Новый чат\",\"member_count\":0}]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Ожидаемый ответ на исходных данных",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishable_key}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/rest/v1/chat_stats?select=chat_name,member_count&order=member_count.desc,chat_id.asc",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "chat_stats"
+                  ],
+                  "query": [
+                    {
+                      "key": "select",
+                      "value": "chat_name,member_count"
+                    },
+                    {
+                      "key": "order",
+                      "value": "member_count.desc,chat_id.asc"
+                    }
+                  ]
+                },
+                "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"chat_name\": \"Общий\",\n    \"member_count\": 2\n  },\n  {\n    \"chat_name\": \"Игры\",\n    \"member_count\": 2\n  },\n  {\n    \"chat_name\": \"Новый чат\",\n    \"member_count\": 0\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "С3. Пустые чаты",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rest/v1/chat_stats?select=chat_id,chat_name,member_count&member_count=eq.0&order=chat_id.asc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "chat_stats"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "chat_id,chat_name,member_count"
+                },
+                {
+                  "key": "member_count",
+                  "value": "eq.0"
+                },
+                {
+                  "key": "order",
+                  "value": "chat_id.asc"
+                }
+              ]
+            },
+            "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Результат соответствует учебным данным\", function () {",
+                  "  pm.expect(pm.response.json()).to.deep.equal([{\"chat_id\":12,\"chat_name\":\"Новый чат\",\"member_count\":0}]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Ожидаемый ответ на исходных данных",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishable_key}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/rest/v1/chat_stats?select=chat_id,chat_name,member_count&member_count=eq.0&order=chat_id.asc",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "chat_stats"
+                  ],
+                  "query": [
+                    {
+                      "key": "select",
+                      "value": "chat_id,chat_name,member_count"
+                    },
+                    {
+                      "key": "member_count",
+                      "value": "eq.0"
+                    },
+                    {
+                      "key": "order",
+                      "value": "chat_id.asc"
+                    }
+                  ]
+                },
+                "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"chat_id\": 12,\n    \"chat_name\": \"Новый чат\",\n    \"member_count\": 0\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Выходное задание",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rest/v1/chat_stats?select=chat_name,member_count&member_count=eq.0&order=chat_id.asc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "chat_stats"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "chat_name,member_count"
+                },
+                {
+                  "key": "member_count",
+                  "value": "eq.0"
+                },
+                {
+                  "key": "order",
+                  "value": "chat_id.asc"
+                }
+              ]
+            },
+            "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Результат соответствует учебным данным\", function () {",
+                  "  pm.expect(pm.response.json()).to.deep.equal([{\"chat_name\":\"Новый чат\",\"member_count\":0}]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Ожидаемый ответ на исходных данных",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishable_key}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/rest/v1/chat_stats?select=chat_name,member_count&member_count=eq.0&order=chat_id.asc",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "chat_stats"
+                  ],
+                  "query": [
+                    {
+                      "key": "select",
+                      "value": "chat_name,member_count"
+                    },
+                    {
+                      "key": "member_count",
+                      "value": "eq.0"
+                    },
+                    {
+                      "key": "order",
+                      "value": "chat_id.asc"
+                    }
+                  ]
+                },
+                "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"chat_name\": \"Новый чат\",\n    \"member_count\": 0\n  }\n]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ф — HAVING и фильтр API",
+      "item": [
+        {
+          "name": "Ф1. HAVING внутри представления",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rest/v1/active_chats?select=*&order=chat_id.asc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "active_chats"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "*"
+                },
+                {
+                  "key": "order",
+                  "value": "chat_id.asc"
+                }
+              ]
+            },
+            "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Результат соответствует учебным данным\", function () {",
+                  "  pm.expect(pm.response.json()).to.deep.equal([{\"chat_id\":10,\"chat_name\":\"Общий\",\"member_count\":2},{\"chat_id\":11,\"chat_name\":\"Игры\",\"member_count\":2}]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Ожидаемый ответ на исходных данных",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishable_key}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/rest/v1/active_chats?select=*&order=chat_id.asc",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "active_chats"
+                  ],
+                  "query": [
+                    {
+                      "key": "select",
+                      "value": "*"
+                    },
+                    {
+                      "key": "order",
+                      "value": "chat_id.asc"
+                    }
+                  ]
+                },
+                "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"chat_id\": 10,\n    \"chat_name\": \"Общий\",\n    \"member_count\": 2\n  },\n  {\n    \"chat_id\": 11,\n    \"chat_name\": \"Игры\",\n    \"member_count\": 2\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Ф2. Минимум два участника",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rest/v1/chat_stats?select=*&member_count=gte.2&order=chat_id.asc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "chat_stats"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "*"
+                },
+                {
+                  "key": "member_count",
+                  "value": "gte.2"
+                },
+                {
+                  "key": "order",
+                  "value": "chat_id.asc"
+                }
+              ]
+            },
+            "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Результат соответствует учебным данным\", function () {",
+                  "  pm.expect(pm.response.json()).to.deep.equal([{\"chat_id\":10,\"chat_name\":\"Общий\",\"member_count\":2},{\"chat_id\":11,\"chat_name\":\"Игры\",\"member_count\":2}]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Ожидаемый ответ на исходных данных",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishable_key}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/rest/v1/chat_stats?select=*&member_count=gte.2&order=chat_id.asc",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "chat_stats"
+                  ],
+                  "query": [
+                    {
+                      "key": "select",
+                      "value": "*"
+                    },
+                    {
+                      "key": "member_count",
+                      "value": "gte.2"
+                    },
+                    {
+                      "key": "order",
+                      "value": "chat_id.asc"
+                    }
+                  ]
+                },
+                "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"chat_id\": 10,\n    \"chat_name\": \"Общий\",\n    \"member_count\": 2\n  },\n  {\n    \"chat_id\": 11,\n    \"chat_name\": \"Игры\",\n    \"member_count\": 2\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Ф2. Минимум три участника",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rest/v1/chat_stats?select=*&member_count=gte.3&order=chat_id.asc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "chat_stats"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "*"
+                },
+                {
+                  "key": "member_count",
+                  "value": "gte.3"
+                },
+                {
+                  "key": "order",
+                  "value": "chat_id.asc"
+                }
+              ]
+            },
+            "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Результат соответствует учебным данным\", function () {",
+                  "  pm.expect(pm.response.json()).to.deep.equal([]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Ожидаемый ответ на исходных данных",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishable_key}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/rest/v1/chat_stats?select=*&member_count=gte.3&order=chat_id.asc",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "chat_stats"
+                  ],
+                  "query": [
+                    {
+                      "key": "select",
+                      "value": "*"
+                    },
+                    {
+                      "key": "member_count",
+                      "value": "gte.3"
+                    },
+                    {
+                      "key": "order",
+                      "value": "chat_id.asc"
+                    }
+                  ]
+                },
+                "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[]"
+            }
+          ]
+        },
+        {
+          "name": "Ф3. Общее представление и порог ноль",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rest/v1/chat_stats?select=*&member_count=gte.0&order=chat_id.asc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "chat_stats"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "*"
+                },
+                {
+                  "key": "member_count",
+                  "value": "gte.0"
+                },
+                {
+                  "key": "order",
+                  "value": "chat_id.asc"
+                }
+              ]
+            },
+            "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Результат соответствует учебным данным\", function () {",
+                  "  pm.expect(pm.response.json()).to.deep.equal([{\"chat_id\":10,\"chat_name\":\"Общий\",\"member_count\":2},{\"chat_id\":11,\"chat_name\":\"Игры\",\"member_count\":2},{\"chat_id\":12,\"chat_name\":\"Новый чат\",\"member_count\":0}]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Ожидаемый ответ на исходных данных",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishable_key}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/rest/v1/chat_stats?select=*&member_count=gte.0&order=chat_id.asc",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "chat_stats"
+                  ],
+                  "query": [
+                    {
+                      "key": "select",
+                      "value": "*"
+                    },
+                    {
+                      "key": "member_count",
+                      "value": "gte.0"
+                    },
+                    {
+                      "key": "order",
+                      "value": "chat_id.asc"
+                    }
+                  ]
+                },
+                "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"chat_id\": 10,\n    \"chat_name\": \"Общий\",\n    \"member_count\": 2\n  },\n  {\n    \"chat_id\": 11,\n    \"chat_name\": \"Игры\",\n    \"member_count\": 2\n  },\n  {\n    \"chat_id\": 12,\n    \"chat_name\": \"Новый чат\",\n    \"member_count\": 0\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Ф3. HAVING остаётся при пороге ноль",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rest/v1/active_chats?select=*&member_count=gte.0&order=chat_id.asc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "active_chats"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "*"
+                },
+                {
+                  "key": "member_count",
+                  "value": "gte.0"
+                },
+                {
+                  "key": "order",
+                  "value": "chat_id.asc"
+                }
+              ]
+            },
+            "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Результат соответствует учебным данным\", function () {",
+                  "  pm.expect(pm.response.json()).to.deep.equal([{\"chat_id\":10,\"chat_name\":\"Общий\",\"member_count\":2},{\"chat_id\":11,\"chat_name\":\"Игры\",\"member_count\":2}]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Ожидаемый ответ на исходных данных",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishable_key}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/rest/v1/active_chats?select=*&member_count=gte.0&order=chat_id.asc",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "active_chats"
+                  ],
+                  "query": [
+                    {
+                      "key": "select",
+                      "value": "*"
+                    },
+                    {
+                      "key": "member_count",
+                      "value": "gte.0"
+                    },
+                    {
+                      "key": "order",
+                      "value": "chat_id.asc"
+                    }
+                  ]
+                },
+                "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"chat_id\": 10,\n    \"chat_name\": \"Общий\",\n    \"member_count\": 2\n  },\n  {\n    \"chat_id\": 11,\n    \"chat_name\": \"Игры\",\n    \"member_count\": 2\n  }\n]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Д — домашка",
+      "item": [
+        {
+          "name": "Д2. Чаты каждого пользователя",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rest/v1/user_chat_stats?select=*&order=user_id.asc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "user_chat_stats"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "*"
+                },
+                {
+                  "key": "order",
+                  "value": "user_id.asc"
+                }
+              ]
+            },
+            "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Результат соответствует учебным данным\", function () {",
+                  "  pm.expect(pm.response.json()).to.deep.equal([{\"user_id\":1,\"nickname\":\"Лис\",\"chat_count\":2},{\"user_id\":2,\"nickname\":\"Сова\",\"chat_count\":2},{\"user_id\":3,\"nickname\":\"Кот\",\"chat_count\":0},{\"user_id\":4,\"nickname\":\"Волк\",\"chat_count\":0}]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Ожидаемый ответ на исходных данных",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishable_key}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/rest/v1/user_chat_stats?select=*&order=user_id.asc",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "user_chat_stats"
+                  ],
+                  "query": [
+                    {
+                      "key": "select",
+                      "value": "*"
+                    },
+                    {
+                      "key": "order",
+                      "value": "user_id.asc"
+                    }
+                  ]
+                },
+                "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"user_id\": 1,\n    \"nickname\": \"Лис\",\n    \"chat_count\": 2\n  },\n  {\n    \"user_id\": 2,\n    \"nickname\": \"Сова\",\n    \"chat_count\": 2\n  },\n  {\n    \"user_id\": 3,\n    \"nickname\": \"Кот\",\n    \"chat_count\": 0\n  },\n  {\n    \"user_id\": 4,\n    \"nickname\": \"Волк\",\n    \"chat_count\": 0\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Д3. Пользователи минимум с двумя чатами",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rest/v1/user_chat_stats?select=nickname,chat_count&chat_count=gte.2&order=user_id.asc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "user_chat_stats"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "nickname,chat_count"
+                },
+                {
+                  "key": "chat_count",
+                  "value": "gte.2"
+                },
+                {
+                  "key": "order",
+                  "value": "user_id.asc"
+                }
+              ]
+            },
+            "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Результат соответствует учебным данным\", function () {",
+                  "  pm.expect(pm.response.json()).to.deep.equal([{\"nickname\":\"Лис\",\"chat_count\":2},{\"nickname\":\"Сова\",\"chat_count\":2}]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Ожидаемый ответ на исходных данных",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishable_key}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/rest/v1/user_chat_stats?select=nickname,chat_count&chat_count=gte.2&order=user_id.asc",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "user_chat_stats"
+                  ],
+                  "query": [
+                    {
+                      "key": "select",
+                      "value": "nickname,chat_count"
+                    },
+                    {
+                      "key": "chat_count",
+                      "value": "gte.2"
+                    },
+                    {
+                      "key": "order",
+                      "value": "user_id.asc"
+                    }
+                  ]
+                },
+                "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"nickname\": \"Лис\",\n    \"chat_count\": 2\n  },\n  {\n    \"nickname\": \"Сова\",\n    \"chat_count\": 2\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Д3. Пользователи без чатов",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rest/v1/user_chat_stats?select=nickname,chat_count&chat_count=eq.0&order=user_id.asc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "user_chat_stats"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "nickname,chat_count"
+                },
+                {
+                  "key": "chat_count",
+                  "value": "eq.0"
+                },
+                {
+                  "key": "order",
+                  "value": "user_id.asc"
+                }
+              ]
+            },
+            "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Результат соответствует учебным данным\", function () {",
+                  "  pm.expect(pm.response.json()).to.deep.equal([{\"nickname\":\"Кот\",\"chat_count\":0},{\"nickname\":\"Волк\",\"chat_count\":0}]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Ожидаемый ответ на исходных данных",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishable_key}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/rest/v1/user_chat_stats?select=nickname,chat_count&chat_count=eq.0&order=user_id.asc",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "user_chat_stats"
+                  ],
+                  "query": [
+                    {
+                      "key": "select",
+                      "value": "nickname,chat_count"
+                    },
+                    {
+                      "key": "chat_count",
+                      "value": "eq.0"
+                    },
+                    {
+                      "key": "order",
+                      "value": "user_id.asc"
+                    }
+                  ]
+                },
+                "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"nickname\": \"Кот\",\n    \"chat_count\": 0\n  },\n  {\n    \"nickname\": \"Волк\",\n    \"chat_count\": 0\n  }\n]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Б — бонусы",
+      "item": [
+        {
+          "name": "Б1. Агрегаты по статистике",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rest/v1/chat_totals?select=*",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "chat_totals"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "*"
+                }
+              ]
+            },
+            "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Результат соответствует учебным данным\", function () {",
+                  "  pm.expect(pm.response.json()).to.deep.equal([{\"total_memberships\":4,\"average_members\":1.33,\"smallest_chat\":0,\"largest_chat\":2}]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Ожидаемый ответ на исходных данных",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishable_key}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/rest/v1/chat_totals?select=*",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "chat_totals"
+                  ],
+                  "query": [
+                    {
+                      "key": "select",
+                      "value": "*"
+                    }
+                  ]
+                },
+                "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"total_memberships\": 4,\n    \"average_members\": 1.33,\n    \"smallest_chat\": 0,\n    \"largest_chat\": 2\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Б2. Первое и последнее вступление",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rest/v1/chat_join_dates?select=*&order=chat_id.asc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "chat_join_dates"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "*"
+                },
+                {
+                  "key": "order",
+                  "value": "chat_id.asc"
+                }
+              ]
+            },
+            "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Результат соответствует учебным данным\", function () {",
+                  "  pm.expect(pm.response.json()).to.deep.equal([{\"chat_id\":10,\"chat_name\":\"Общий\",\"first_joined_at\":\"2026-11-01T12:00:00\",\"last_joined_at\":\"2026-11-21T12:05:00\"},{\"chat_id\":11,\"chat_name\":\"Игры\",\"first_joined_at\":\"2026-11-01T13:00:00\",\"last_joined_at\":\"2026-11-21T13:10:00\"},{\"chat_id\":12,\"chat_name\":\"Новый чат\",\"first_joined_at\":null,\"last_joined_at\":null}]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Ожидаемый ответ на исходных данных",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishable_key}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/rest/v1/chat_join_dates?select=*&order=chat_id.asc",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "chat_join_dates"
+                  ],
+                  "query": [
+                    {
+                      "key": "select",
+                      "value": "*"
+                    },
+                    {
+                      "key": "order",
+                      "value": "chat_id.asc"
+                    }
+                  ]
+                },
+                "description": "Ожидаемый ответ для исходных данных урока 17 после возврата ника «Лис». Создайте нужное представление перед отправкой."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"chat_id\": 10,\n    \"chat_name\": \"Общий\",\n    \"first_joined_at\": \"2026-11-01T12:00:00\",\n    \"last_joined_at\": \"2026-11-21T12:05:00\"\n  },\n  {\n    \"chat_id\": 11,\n    \"chat_name\": \"Игры\",\n    \"first_joined_at\": \"2026-11-01T13:00:00\",\n    \"last_joined_at\": \"2026-11-21T13:10:00\"\n  },\n  {\n    \"chat_id\": 12,\n    \"chat_name\": \"Новый чат\",\n    \"first_joined_at\": null,\n    \"last_joined_at\": null\n  }\n]"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

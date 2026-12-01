@@ -296,7 +296,7 @@
   }
 
   // ---------- вкладки: общая «Ученики и опрос» + по одной на каждое занятие ----------
-  const TABS = ["pupils", "l8", "l11", "l12", "l13", "l14", "l15", "l16", "l17"];
+  const TABS = ["pupils", "l8", "l11", "l12", "l13", "l14", "l15", "l16", "l17", "l18"];
   function showTab(t) {
     if (!TABS.includes(t)) t = TABS[TABS.length - 1];
     document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === t));
@@ -314,12 +314,12 @@
 
   function openLessonDetails(id) {
     const target = document.getElementById(id);
-    if (!target || !target.closest("#tab-l16, #tab-l17")) return;
+    if (!target || !target.closest("#tab-l16, #tab-l17, #tab-l18")) return;
     for (let node = target; node; node = node.parentElement) {
       if (node.tagName === "DETAILS") node.open = true;
     }
   }
-  document.querySelectorAll('#tab-l16 a[href^="#"], #tab-l17 a[href^="#"]').forEach((link) => {
+  document.querySelectorAll('#tab-l16 a[href^="#"], #tab-l17 a[href^="#"], #tab-l18 a[href^="#"]').forEach((link) => {
     link.addEventListener("click", () => openLessonDetails(link.hash.slice(1)));
   });
   openLessonDetails(location.hash.slice(1));
