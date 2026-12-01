@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Git-тренажёр</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="quiz.css?v=20261201172831">
+<link rel="stylesheet" href="quiz.css?v=20261201173330">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -360,6 +360,11 @@ git log --oneline -3</pre>
 <!-- ================= ПРАКТИКА: занятие 9 (GitHub Pages), ниже — занятия 8, 7 и 5–6 ================= -->
 <section class="tab" id="tab-lesson">
   <div class="doc">
+  <div class="note-box">
+    <h2>Занятие 18 · самостоятельная практика</h2>
+    <p>30 минут: приглашения, JOIN, подсчёты и HAVING. Три представления и восемь GET-запросов.</p>
+    <a class="btn primary" href="#views-independent">Открыть задания СР1–СР3</a>
+  </div>
   <h1>Практика на занятии 9: сайт проекта на GitHub Pages</h1>
   <p class="lead">Командой, в репозитории проекта команды. У каждой команды будет сайт по адресу <code>логин-владельца.github.io/название-репозитория/</code> — его можно показать жюри конференции. Страницы — обычные <code>.md</code> из папки <code>docs/</code> в main, поэтому меняем их как любой файл: ветка → pull request → review. Отмечайте шаги галочками — они запомнятся в этом браузере.</p>
 
@@ -3392,6 +3397,12 @@ add column имя_столбца тип;</code></pre>
 
 <h1>Занятие 18 — получаем результаты SQL через представления</h1>
 
+<div class="note-box">
+<h2>Самостоятельная практика · 30 минут</h2>
+<p>СР1–СР3: составьте SQL, создайте представления и получите результаты через API.</p>
+<a class="btn primary" href="#views-independent">Открыть самостоятельную практику</a>
+</div>
+
 <nav class="lesson-links" aria-label="Разделы занятия 18"><a href="#views-independent">Самостоятельная практика · 30 мин</a><a href="#views-setup">Подготовка</a><a href="#views-data">Данные</a><a href="#views-r1">Первое представление</a><a href="#views-reading">Фильтры</a><a href="#views-experiment">Опыт с ником</a><a href="#views-s1">Подсчёты</a><a href="#views-f1">HAVING</a><a href="#views-final">Итог</a><a href="#views-homework">Домашка</a><a href="#views-bonus">Бонусы</a></nav>
 
 <p><a class="btn" href="files/lesson18/Практика.md" download>Скачать практику</a><a class="btn" href="files/lesson18/Проверка_базы.sql" download>Скачать проверку базы</a><a class="btn" href="files/lesson18/Урок_18.postman_environment.json" download>Скачать окружение Postman</a></p>
@@ -3845,9 +3856,9 @@ GET /rest/v1/active_chats?select=*&amp;member_count=gte.0&amp;order=chat_id.asc<
 
 </main>
 
-<script src="live.js?v=20261201172831"></script>
-<script src="quiz.js?v=20261201172831"></script>
-<script src="engine.js?v=20261201172831"></script>
+<script src="live.js?v=20261201173330"></script>
+<script src="quiz.js?v=20261201173330"></script>
+<script src="engine.js?v=20261201173330"></script>
 <script>
 (function () {
   "use strict";
@@ -3895,7 +3906,11 @@ GET /rest/v1/active_chats?select=*&amp;member_count=gte.0&amp;order=chat_id.asc<
     store.set("tab", t);
     if (t === "train") setTimeout(() => $("cmd").focus(), 0);
   }
-  document.querySelectorAll("#nav button").forEach((b) => (b.onclick = () => showTab(b.dataset.tab)));
+  document.querySelectorAll("#nav button").forEach((b) => (b.onclick = () => {
+    showTab(b.dataset.tab);
+    history.replaceState(null, "", "#" + b.dataset.tab);
+    window.scrollTo(0, 0);
+  }));
   const lessonHeader = document.querySelector("header");
   const updateLessonOffset = () => {
     const offset = (lessonHeader.offsetHeight + 16) + "px";
@@ -3903,18 +3918,27 @@ GET /rest/v1/active_chats?select=*&amp;member_count=gte.0&amp;order=chat_id.asc<
   };
   updateLessonOffset();
   new ResizeObserver(updateLessonOffset).observe(lessonHeader);
-  const hashTab = location.hash.replace("#", "");
-  // #proj и другие якоря внутри вкладки: открыть эту вкладку и прокрутить к разделу
-  const hashSec = hashTab && document.getElementById(hashTab)?.closest(".tab");
-  showTab(["live", "lesson", "excel", "sql", "sql2", "sql3", "sql4", "sql5", "sql6", "api", "views", "model", "train", "github", "cheat", "hw"].includes(hashTab) ? hashTab
-    : hashSec ? hashSec.id.replace("tab-", "") : store.get("tab", "train"));
-  if (hashSec && $(hashTab).tagName === "DETAILS") $(hashTab).open = true;
-  if (hashSec) document.getElementById(hashTab).scrollIntoView();
-  document.querySelectorAll('#tab-sql6 .lesson-links a').forEach((link) => {
-    link.addEventListener("click", () => {
-      const target = $(link.hash.slice(1));
-      if (target?.tagName === "DETAILS") target.open = true;
-    });
+  // Ссылки на разделы должны открывать вкладку и при переходе без перезагрузки.
+  function openHashTab(hash = location.hash) {
+    const id = hash.slice(1);
+    if (!id) return false;
+    const target = document.getElementById(id);
+    const tab = target?.closest(".tab") || document.getElementById("tab-" + id);
+    if (!tab?.classList.contains("tab")) return false;
+    showTab(tab.id.replace("tab-", ""));
+    for (let element = target; element && element !== tab; element = element.parentElement) {
+      if (element.tagName === "DETAILS") element.open = true;
+    }
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, 0);
+    return true;
+  }
+  if (!openHashTab()) showTab(store.get("tab", "train"));
+  window.addEventListener("hashchange", () => openHashTab());
+  document.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href^="#"]');
+    if (link && !link.hasAttribute("download") && (!link.target || link.target === "_self")) openHashTab(link.hash);
   });
 
   // ---------- схемы Mermaid ----------
