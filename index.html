@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Git-тренажёр</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="quiz.css?v=20261201150733">
+<link rel="stylesheet" href="quiz.css?v=20261201161251">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -236,6 +236,22 @@ pre.cmd .sn { color: #c9a7ff; } pre.cmd .sc { color: var(--term-muted); } pre.cm
 #tab-api pre code { background: none; padding: 0; border-radius: 0; }
 #tab-api th { font-size: .875rem; }
 #api-homework table { min-width: 700px; }
+#tab-views { max-width: 1040px; margin: 0 auto; font-size: 1rem; }
+#tab-views [id] { scroll-margin-top: var(--lesson-scroll-offset, 200px); }
+#tab-views .lesson-links { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 14px 0; }
+#tab-views .level2 { margin-top: 28px; }
+#tab-views .student-task { margin: 14px 0; }
+#tab-views .student-task > h3 { margin-top: 0; }
+#tab-views .student-task > :last-child { margin-bottom: 0; }
+#tab-views code { overflow-wrap: anywhere; }
+#tab-views pre code { background: none; padding: 0; border-radius: 0; }
+#tab-views th { font-size: .875rem; }
+#tab-views { overflow-wrap: anywhere; }
+#tab-views .student-task > h2 { margin-top: 0; }
+#tab-views .quiz-sql { margin: 14px 0; }
+#tab-views pre { max-width: 100%; white-space: pre; }
+#tab-views pre code { overflow-wrap: normal; }
+#tab-views .tablewrap table { min-width: 420px; }
 </style>
 </head>
 <body>
@@ -253,6 +269,7 @@ pre.cmd .sn { color: #c9a7ff; } pre.cmd .sc { color: var(--term-muted); } pre.cm
       <button data-tab="sql5">Квиз: связи</button>
       <button data-tab="sql6">Правила базы</button>
       <button data-tab="api">API</button>
+      <button data-tab="views">Представления</button>
       <button data-tab="model">Как устроен Git</button>
       <button data-tab="train" class="on">Тренажёр</button>
       <button data-tab="github">Подключение к GitHub</button>
@@ -3369,11 +3386,341 @@ add column имя_столбца тип;</code></pre>
 </section>
 </section>
 
+<!-- ================= ЗАНЯТИЕ 18: ПРЕДСТАВЛЕНИЯ ================= -->
+
+<section class="tab doc" id="tab-views">
+
+<h1>Занятие 18 — получаем результаты SQL через представления</h1>
+
+<nav class="lesson-links" aria-label="Разделы занятия 18"><a href="#views-setup">Подготовка</a><a href="#views-data">Данные</a><a href="#views-r1">Первое представление</a><a href="#views-reading">Фильтры</a><a href="#views-experiment">Опыт с ником</a><a href="#views-s1">Подсчёты</a><a href="#views-f1">HAVING</a><a href="#views-final">Итог</a><a href="#views-homework">Домашка</a><a href="#views-bonus">Бонусы</a></nav>
+
+<p><a class="btn" href="files/lesson18/Практика.md" download>Скачать практику</a><a class="btn" href="files/lesson18/Проверка_базы.sql" download>Скачать проверку базы</a><a class="btn" href="files/lesson18/Урок_18.postman_environment.json" download>Скачать окружение Postman</a></p>
+
+<p>Сегодня приложению нужны ники участников, названия чатов и подсчёты. Мы составим SQL-запросы, сохраним их определения как представления и прочитаем результаты в Postman.</p>
+<p>Работайте в своей учебной базе занятия 17. Перед каждым запросом запишите ожидаемый результат; после — сравните с ответом. SQL выполняем в SQL Editor, HTTP-запросы отправляем из Postman.</p>
+
+
+<section id="views-setup" class="level2">
+<h2>Подготовка</h2>
+<ol type="1">
+<li>Выполните целиком <a href="files/lesson18/Проверка_базы.sql" download>Проверку базы</a>. Она ничего не меняет. Ожидаются 4 пользователя, 3 чата, 4 участия, доступные учебному клиенту. При ошибке обратитесь к преподавателю; заново запускать стартовый скрипт урока 17 в этой базе не нужно.</li>
+<li>Откройте окружение Postman прошлого занятия. В нём уже есть <code>base_url</code> и <code>publishable_key</code>. Можно импортировать <a href="files/lesson18/Урок_18.postman_environment.json" download>новое пустое окружение</a> и заполнить эти два значения для того же проекта.</li>
+<li>Создайте коллекцию «Мои запросы — урок 18». У запросов выберите Authorization → No Auth. Добавляйте заголовок <code>apikey: {{publishable_key}}</code>. Для <code>GET</code> выбирайте Body → none.</li>
+<li>Проверочный запрос: <code>GET {{base_url}}/rest/v1/chats?select=id,name&amp;order=id.asc</code>. Должны прийти три чата со статусом <code>200</code>.</li>
+</ol>
+<p>Далее приведены пути, которые дописываются к <code>{{base_url}}</code>. Например, полный адрес первого представления: <code>{{base_url}}/rest/v1/chat_roster?select=*&amp;order=membership_id.asc</code>.</p>
+
+</section>
+
+<section id="views-data" class="level2">
+<h2>Наши данные</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Пользователь</th>
+<th>Ник</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Лис</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Сова</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Кот</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Волк</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Чат</th>
+<th>Название</th>
+<th>Участники</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>Общий</td>
+<td>Лис — администратор; Сова — модератор</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Игры</td>
+<td>Сова — администратор; Лис — участник</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Новый чат</td>
+<td>Пока никого</td>
+</tr>
+</tbody>
+</table></div>
+<p>Таблицы: <code>users(id, nickname)</code>, <code>chats(id, name, description)</code>, <code>chat_members(id, user_id, chat_id, joined_at, role)</code>. В <code>chat_members</code> одна строка соответствует участию одного пользователя в одном чате.</p>
+
+</section>
+
+<section id="views-r1" class="level2 card student-task">
+<h2>Р1 — соединяем таблицы</h2>
+<p>Сначала работаем в SQL Editor. Напишите <code>SELECT</code>, который выводит:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Поле результата</th>
+<th>Откуда взять</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>membership_id</code></td>
+<td><code>chat_members.id</code></td>
+</tr>
+<tr>
+<td><code>user_id</code></td>
+<td><code>users.id</code></td>
+</tr>
+<tr>
+<td><code>nickname</code></td>
+<td><code>users.nickname</code></td>
+</tr>
+<tr>
+<td><code>chat_id</code></td>
+<td><code>chats.id</code></td>
+</tr>
+<tr>
+<td><code>chat_name</code></td>
+<td><code>chats.name</code></td>
+</tr>
+<tr>
+<td><code>role</code></td>
+<td><code>chat_members.role</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Начните с <code>chat_members</code>, присоедините <code>users</code> и <code>chats</code>. Для проверки отсортируйте по идентификатору участия. До выполнения объясните, сколько строк ожидаете и почему Лис встретится больше одного раза.</p>
+<p>Проверьте результат с соседом. Есть ли здесь строка для «Нового чата»? Что обозначает одна строка именно этого запроса?</p>
+
+</section>
+
+<section id="views-r2" class="level2 card student-task">
+<h2>Р2 — создаём первое представление</h2>
+<p>После сверки Р1 выполните этот блок в SQL Editor:</p>
+<div class="quiz-sql"><p><button type="button" class="btn" data-copy-sql>Скопировать SQL</button></p><pre class="cmd sql"><code>create or replace view public.chat_roster
+with (security_invoker = true) as
+select
+  cm.id as membership_id,
+  u.id as user_id,
+  u.nickname,
+  c.id as chat_id,
+  c.name as chat_name,
+  cm.role
+from public.chat_members as cm
+join public.users as u on u.id = cm.user_id
+join public.chats as c on c.id = cm.chat_id;
+
+revoke all on public.chat_roster from public, anon, authenticated;
+grant select on public.chat_roster to anon;
+notify pgrst, &#39;reload schema&#39;;</code></pre></div>
+<p><code>VIEW</code> — представление. Обычное представление хранит определение запроса; при чтении база выполняет этот запрос. <code>AS</code> связывает имя представления с его запросом. <code>CREATE OR REPLACE</code> позволяет повторить создание с теми же колонками или изменить вычисления, сохраняя имена, порядок и типы существующих колонок. <a href="https://www.postgresql.org/docs/current/sql-createview.html">CREATE VIEW</a>.</p>
+<p>Строку <code>security_invoker</code> и команды прав пока используем как готовую настройку: применяются права клиента на исходные таблицы, а результат разрешено читать роли <code>anon</code>. Последняя команда просит API перечитать описание схемы.</p>
+<p>Создание и чтение — отдельные действия. Теперь выполните:</p>
+<div class="quiz-sql"><p><button type="button" class="btn" data-copy-sql>Скопировать SQL</button></p><pre class="cmd sql"><code>select * from public.chat_roster order by membership_id;</code></pre></div>
+<p>А затем в Postman:</p>
+<pre class="cmd http"><code>GET /rest/v1/chat_roster?select=*&amp;order=membership_id.asc</code></pre>
+<p>Сравните значения SQL-результата и JSON. Теперь путь указывает на представление, а поля в <code>select</code> — на его колонки. Запрос через API остаётся методом <code>GET</code>.</p>
+
+</section>
+
+<section id="views-reading" class="level2 card student-task">
+<h2>П1–П3 — читаем представление через API</h2>
+<p>Запросы собирайте самостоятельно. Параметры удобно добавлять во вкладке Params; не дублируйте их одновременно в URL и Params.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Как использовать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>select</code></td>
+<td>Имена полей через запятую, например <code>nickname,chat_name</code></td>
+</tr>
+<tr>
+<td><code>user_id=eq.2</code></td>
+<td>Оставить строки пользователя 2</td>
+</tr>
+<tr>
+<td><code>chat_id=eq.10</code></td>
+<td>Оставить строки чата 10</td>
+</tr>
+<tr>
+<td><code>order=membership_id.asc</code></td>
+<td>Сортировать по идентификатору участия</td>
+</tr>
+<tr>
+<td><code>order=member_count.desc,chat_id.asc</code></td>
+<td>Сначала количество по убыванию, при равенстве — номер чата</td>
+</tr>
+<tr>
+<td><code>member_count=gte.2</code></td>
+<td>Количество не меньше 2</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>П1.</strong> Из <code>chat_roster</code> получите только <code>nickname,chat_name,role</code>. Отсортируйте по <code>membership_id</code>. Можно сортировать по доступной колонке, даже если вы не выводите её в ответ.</p>
+<p><strong>П2.</strong> Получите только участия Совы, фильтруя по её <code>user_id</code>. Выведите <code>nickname,chat_name,role</code>, сортируйте по <code>chat_id</code>.</p>
+<p><strong>П3.</strong> Получите ники и роли участников «Общего», фильтруя по <code>chat_id</code>. Сортируйте по <code>user_id</code>.</p>
+<p>Для каждого запроса запишите число строк до отправки и объясните результат после неё. Используйте имена колонок представления: у <code>chat_roster</code> есть <code>chat_name</code> и <code>membership_id</code>, но нет колонки <code>name</code> или <code>id</code>.</p>
+
+</section>
+
+<section id="views-experiment" class="level2 card student-task">
+<h2>Э1 — проверяем связь с исходной таблицей</h2>
+<ol type="1">
+<li>Прочитайте <code>users</code> с фильтром <code>id=eq.1</code>. В исходных данных ник — «Лис».</li>
+<li>Отправьте запрос ниже. Это изменение строки исходной таблицы <code>users</code>.</li>
+</ol>
+<pre class="cmd http"><code>PATCH /rest/v1/users?id=eq.1
+apikey: {{publishable_key}}
+Content-Type: application/json
+Prefer: return=representation
+
+{&quot;nickname&quot;:&quot;Лис_18&quot;}</code></pre>
+<ol start="3" type="1">
+<li>Повторите <code>GET /rest/v1/chat_roster?select=nickname,chat_name&amp;user_id=eq.1&amp;order=chat_id.asc</code>. Сколько строк содержат новый ник?</li>
+<li>Тем же <code>PATCH</code>, с тем же фильтром <code>id=eq.1</code>, верните тело <code>{"nickname":"Лис"}</code>. Повторите чтение <code>users</code> и <code>chat_roster</code>.</li>
+</ol>
+<p>Во время опыта представление повторно не создаём. Объясните, почему изменение одной строки таблицы видно в нескольких строках результата. Если опыт прервался, сначала завершите возврат ника.</p>
+
+</section>
+
+<section id="views-s1" class="level2 card student-task">
+<h2>С1 — считаем участников каждого чата</h2>
+<p>Снова SQL Editor. Напишите запрос с колонками <code>chat_id</code>, <code>chat_name</code>, <code>member_count</code>. Он должен показать все три чата, включая пустой.</p>
+<ol type="1">
+<li>Запишите ожидаемое количество участников каждого чата.</li>
+<li>Начните запрос с <code>chats</code>. Выберите соединение, которое сохраняет чат без соответствующих строк в <code>chat_members</code>.</li>
+<li>Сгруппируйте строки по идентификатору и названию чата.</li>
+<li>Сравните результаты подсчёта через <code>count(*)</code> и <code>count(cm.id)</code>, где <code>cm</code> — псевдоним <code>chat_members</code>.</li>
+</ol>
+<p>Перед исправлением запроса посмотрите строки до группировки: у пустого чата поля участия будут <code>NULL</code>. Какой из двух подсчётов соответствует числу участников?</p>
+
+</section>
+
+<section id="views-s2" class="level2 card student-task">
+<h2>С2 — создаём статистическое представление</h2>
+<p>Проверенный запрос из С1 оформите как <code>public.chat_stats</code>. Используйте ту же конструкцию <code>CREATE OR REPLACE VIEW</code> и <code>with (security_invoker = true)</code>, что в Р2. Внутри определения оставьте вычисления без <code>ORDER BY</code>; сортировку задавайте при чтении.</p>
+<p>После создания выполните готовые команды:</p>
+<div class="quiz-sql"><p><button type="button" class="btn" data-copy-sql>Скопировать SQL</button></p><pre class="cmd sql"><code>revoke all on public.chat_stats from public, anon, authenticated;
+grant select on public.chat_stats to anon;
+notify pgrst, &#39;reload schema&#39;;</code></pre></div>
+<p>Прочитайте представление через SQL, затем через API. Отсортируйте по <code>chat_id</code>. Подсчитанные значения должны совпасть. Откуда взялось поле <code>member_count</code>, если в <code>chats</code> такого столбца нет?</p>
+
+</section>
+
+<section id="views-s3" class="level2 card student-task">
+<h2>С3 — используем результат подсчёта</h2>
+<p>Через Postman составьте два запроса к <code>chat_stats</code>:</p>
+<ul>
+<li>Все чаты, поля <code>chat_name,member_count</code>, сортировка по количеству по убыванию, затем по <code>chat_id</code>.</li>
+<li>Только чаты без участников, поля <code>chat_id,chat_name,member_count</code>.</li>
+</ul>
+<p>Получить строку с количеством <code>0</code> и получить ответ <code>[]</code> — разные результаты. Объясните разницу на нашем примере.</p>
+
+</section>
+
+<section id="views-f1" class="level2 card student-task">
+<h2>Ф1 — отбираем группы через HAVING</h2>
+<p>В SQL Editor создайте <code>public.active_chats</code> с колонками <code>chat_id</code>, <code>chat_name</code>, <code>member_count</code>. Скопируйте запрос подсчёта из С1 и добавьте условие <code>HAVING</code>: минимум два участника. В этом задании слово «активный» означает именно этот порог.</p>
+<p>Используйте <code>with (security_invoker = true)</code>. После создания выполните:</p>
+<div class="quiz-sql"><p><button type="button" class="btn" data-copy-sql>Скопировать SQL</button></p><pre class="cmd sql"><code>revoke all on public.active_chats from public, anon, authenticated;
+grant select on public.active_chats to anon;
+notify pgrst, &#39;reload schema&#39;;</code></pre></div>
+<p>Получите все строки <code>active_chats</code> через Postman, сортируя по <code>chat_id</code>. Почему проверка числа участников стоит в <code>HAVING</code>, а не в <code>WHERE</code> этого же SQL-запроса?</p>
+
+</section>
+
+<section id="views-f2" class="level2 card student-task">
+<h2>Ф2 — фильтруем общее представление</h2>
+<p>Получите из <code>chat_stats</code> чаты минимум с двумя участниками. Используйте API-параметр <code>member_count=gte.2</code>. Выведите все три колонки и отсортируйте по <code>chat_id</code>.</p>
+<p>Сравните с Ф1. Затем поменяйте только API-фильтр на <code>member_count=gte.3</code>. Нужно ли для этого менять определение <code>chat_stats</code>? Какой ответ ожидаете?</p>
+
+</section>
+
+<section id="views-f3" class="level2 card student-task">
+<h2>Ф3 — ослабляем условие</h2>
+<p>Отправьте два запроса:</p>
+<pre class="cmd http"><code>GET /rest/v1/chat_stats?select=*&amp;member_count=gte.0&amp;order=chat_id.asc
+GET /rest/v1/active_chats?select=*&amp;member_count=gte.0&amp;order=chat_id.asc</code></pre>
+<p>До отправки запишите ожидаемое число строк для каждого. После объясните, почему одинаковый API-фильтр даёт разные результаты.</p>
+<p>Соотнесите условия с этапом:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Условие</th>
+<th>Что проверяет</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WHERE c.id = 10</code> в запросе подсчёта</td>
+<td>Исходные строки до группировки</td>
+</tr>
+<tr>
+<td><code>HAVING count(cm.id) &gt;= 2</code></td>
+<td>Группы после подсчёта</td>
+</tr>
+<tr>
+<td><code>member_count=gte.2</code> в запросе к <code>chat_stats</code></td>
+<td>Поле результата представления</td>
+</tr>
+</tbody>
+</table></div>
+
+</section>
+
+<section id="views-final" class="level2 card student-task">
+<h2>Выходное задание</h2>
+<p>Самостоятельно получите из <code>chat_stats</code> только <code>chat_name,member_count</code> для чатов без участников. Покажите метод, ресурс, фильтр, статус и JSON. Объясните, почему в ответе есть строка и почему такой чат исключён из <code>active_chats</code>.</p>
+
+</section>
+
+<section id="views-homework" class="level2">
+<h2>Домашка</h2>
+<p><strong>Д1.</strong> Создайте представление <code>user_chat_stats</code> с колонками <code>user_id,nickname,chat_count</code>: количество чатов для каждого пользователя. Сохраните пользователей без чатов. Настройте чтение по образцу Р2, заменив имя представления. Везде используйте <code>security_invoker = true</code>.</p>
+<p><strong>Д2.</strong> Через API получите всех пользователей с их количествами чатов, сортируя по <code>user_id</code>. До запроса заполните прогноз для Лиса, Совы, Кота и Волка.</p>
+<p><strong>Д3.</strong> Составьте два API-запроса: пользователи минимум с двумя чатами и пользователи без чатов. Выведите <code>nickname,chat_count</code>, задайте сортировку по <code>user_id</code>.</p>
+<p><strong>Д4.</strong> Объясните, что сломается в результате, если заменить <code>LEFT JOIN</code> на <code>JOIN</code>. Почему <code>count(*)</code> даёт неправильный ответ для Кота и Волка?</p>
+<p>Сдайте <code>views.sql</code> с определениями представлений и командами прав; отдельным текстом — метод, путь с параметрами, статус, JSON и объяснения Д2–Д4. Ключ в отчёт не включайте. Перед сдачей убедитесь, что после Э1 пользователю <code>1</code> возвращён ник «Лис».</p>
+
+</section>
+
+<section id="views-bonus" class="level2">
+<h2>Бонусы</h2>
+<p><strong>Б1.</strong> Создайте <code>chat_totals</code> на основе <code>chat_stats</code>. Посчитайте сумму участий (<code>SUM</code>), среднее число участников чата с округлением до двух знаков (<code>AVG</code>), размер самого маленького (<code>MIN</code>) и самого большого (<code>MAX</code>) чата. Названия полей: <code>total_memberships,average_members,smallest_chat,largest_chat</code>. Получите строку через API. Почему сумма участий отличается от числа уникальных участников?</p>
+<p><strong>Б2.</strong> Создайте <code>chat_join_dates</code> с полями <code>chat_id,chat_name,first_joined_at,last_joined_at</code>. Используйте <code>MIN</code> и <code>MAX</code> для времени вступления из <code>chat_members.joined_at</code>; сохраните пустой чат. Что вернётся в полях времени для него?</p>
+<p>Для бонусных представлений также задайте <code>security_invoker = true</code>, выдайте <code>anon</code> право <code>SELECT</code> и обновите описание схемы по образцу Р2.</p>
+
+</section>
+
+</section>
+
 </main>
 
-<script src="live.js?v=20261201150733"></script>
-<script src="quiz.js?v=20261201150733"></script>
-<script src="engine.js?v=20261201150733"></script>
+<script src="live.js?v=20261201161251"></script>
+<script src="quiz.js?v=20261201161251"></script>
+<script src="engine.js?v=20261201161251"></script>
 <script>
 (function () {
   "use strict";
@@ -3412,7 +3759,7 @@ add column имя_столбца тип;</code></pre>
       return esc(m);
     });
   }
-  document.querySelectorAll("#tab-sql pre.cmd, #tab-sql2 pre.cmd, #tab-sql3 pre.cmd, #tab-sql4 pre.cmd:not(.mm), #tab-sql6 pre.cmd:not(.sql-template) code, #tab-sql .cheat td:first-child").forEach((e) => (e.innerHTML = sqlHtml(e.textContent)));
+  document.querySelectorAll("#tab-sql pre.cmd, #tab-sql2 pre.cmd, #tab-sql3 pre.cmd, #tab-sql4 pre.cmd:not(.mm), #tab-sql6 pre.cmd:not(.sql-template) code, #tab-views pre.sql code, #tab-sql .cheat td:first-child").forEach((e) => (e.innerHTML = sqlHtml(e.textContent)));
 
   // ---------- вкладки ----------
   function showTab(t) {
@@ -3423,13 +3770,16 @@ add column имя_столбца тип;</code></pre>
   }
   document.querySelectorAll("#nav button").forEach((b) => (b.onclick = () => showTab(b.dataset.tab)));
   const lessonHeader = document.querySelector("header");
-  const updateLessonOffset = () => $("tab-api").style.setProperty("--lesson-scroll-offset", (lessonHeader.offsetHeight + 16) + "px");
+  const updateLessonOffset = () => {
+    const offset = (lessonHeader.offsetHeight + 16) + "px";
+    document.querySelectorAll("#tab-api, #tab-views").forEach((tab) => tab.style.setProperty("--lesson-scroll-offset", offset));
+  };
   updateLessonOffset();
   new ResizeObserver(updateLessonOffset).observe(lessonHeader);
   const hashTab = location.hash.replace("#", "");
   // #proj и другие якоря внутри вкладки: открыть эту вкладку и прокрутить к разделу
   const hashSec = hashTab && document.getElementById(hashTab)?.closest(".tab");
-  showTab(["live", "lesson", "excel", "sql", "sql2", "sql3", "sql4", "sql5", "sql6", "api", "model", "train", "github", "cheat", "hw"].includes(hashTab) ? hashTab
+  showTab(["live", "lesson", "excel", "sql", "sql2", "sql3", "sql4", "sql5", "sql6", "api", "views", "model", "train", "github", "cheat", "hw"].includes(hashTab) ? hashTab
     : hashSec ? hashSec.id.replace("tab-", "") : store.get("tab", "train"));
   if (hashSec && $(hashTab).tagName === "DETAILS") $(hashTab).open = true;
   if (hashSec) document.getElementById(hashTab).scrollIntoView();
