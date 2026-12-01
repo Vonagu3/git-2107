@@ -7,7 +7,7 @@
 <title>Руководителю · git-тренажёр</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="quiz.css?v=20261201161251">
+<link rel="stylesheet" href="quiz.css?v=20261201172831">
 <style>
 :root {
   --bg: #f6f5f1; --panel: #ffffff; --ink: #1d1f23; --muted: #62666e; --line: #dedbd2;
@@ -2570,12 +2570,13 @@ apikey: {{publishable_key}}
 
 <h2 id="l18-plan">Занятие 18 — представления и сложные выборки через API</h2>
 
-<nav class="links" aria-label="Материалы занятия 18"><a href="#l18-plan">План</a><a href="#l18-setup">Подготовка</a><a href="#l18-roster">Первое представление</a><a href="#l18-practice">Фильтры и опыт</a><a href="#l18-stats">Подсчёты</a><a href="#l18-having">HAVING</a><a href="#l18-homework">Домашка</a><a href="#l18-bonus">Бонусы</a></nav>
+<nav class="links" aria-label="Материалы занятия 18"><a href="#l18-plan">План</a><a href="#l18-independent">Самостоятельная практика</a><a href="#l18-setup">Подготовка</a><a href="#l18-roster">Первое представление</a><a href="#l18-practice">Фильтры и опыт</a><a href="#l18-stats">Подсчёты</a><a href="#l18-having">HAVING</a><a href="#l18-homework">Домашка</a><a href="#l18-bonus">Бонусы</a></nav>
 
 <div class="links"><a href="index.html#views" target="_blank" rel="noopener">Страница учеников · Представления</a><a href="files/lesson18/План_урока.md" download>План урока</a><a href="files/lesson18/Практика.md" download>Практика ученикам</a><a href="files/lesson18/Проверка_базы.sql" download>Проверка базы</a><a href="files/lesson18/Решения.sql" download>Решения SQL</a><a href="files/lesson18/Урок_18.postman_collection.json" download>Коллекция Postman</a><a href="files/lesson18/Урок_18.postman_environment.json" download>Окружение Postman</a></div>
 
 <p>120 минут, включая перерыв 5 минут. Каждый работает со своей учебной базой Supabase из занятия 17, в SQL Editor и Postman. На прошлом уроке прошли <code>GET</code>, <code>POST</code>, <code>PATCH</code>, <code>DELETE</code>. Сегодня получаем через API результаты знакомых SQL-запросов с соединениями, подсчётами и <code>HAVING</code>.</p>
 <p>Главная идея: составляем SQL-запрос, даём ему имя с помощью <code>VIEW</code>, затем запрашиваем результат через обычный <code>GET</code>.</p>
+<p>Общий разбор и упражнения по образцу занимают первые 75 минут с перерывом. Затем каждый получает 30 минут на самостоятельный перенос приёмов на приглашения. Ещё 15 минут — проверка и домашка.</p>
 
 
 <p>Задания и раскрывающиеся ответы идут по ходу занятия. Ученикам выдаём практику; решения открываем после самостоятельной попытки. Коллекцию Postman выполняем по разделам после создания соответствующих представлений.</p>
@@ -2591,7 +2592,7 @@ apikey: {{publishable_key}}
 </ul>
 
 
-<h3>Подготовить до занятия</h3><p>Пройти <a href="files/lesson18/Подготовка_Supabase.md" download>Подготовку</a>. Используем прежние таблицы <code>users</code>, <code>chats</code>, <code>chat_members</code>; <code>invitations</code> сегодня не меняем. После домашки должны остаться 4 пользователя, 3 чата и 4 участия. Представления ученики создают в ходе урока. До занятия запускают только проверку базы, а не файл решений.</p>
+<h3>Подготовить до занятия</h3><p>Пройти <a href="files/lesson18/Подготовка_Supabase.md" download>Подготовку</a>. В общем разборе используем <code>users</code>, <code>chats</code>, <code>chat_members</code>, в самостоятельной практике — <code>invitations</code> вместе с пользователями и чатами. После домашки должны остаться 4 пользователя, 3 чата, 4 участия и 4 приглашения. Представления ученики создают в ходе урока. До занятия запускают только проверку базы, а не файл решений.</p>
 <p>На демонстрационном проекте заранее проверить весь путь SQL → представление → Postman. Подготовить отдельную вкладку SQL Editor для решений; при показе открывать только нужный блок. Если проект был приостановлен или Data API выключен после урока 17, восстановить доступ до занятия.</p>
 <p>Строки <code>with (security_invoker = true)</code> и команды прав выдаём готовыми. Их смысл: представление проверяет доступ к исходным таблицам от имени клиента; учебному клиенту разрешено читать результат. Подробный разбор прав относится к следующему занятию. <a href="https://supabase.com/docs/guides/database/views">Представления в Supabase</a>.</p>
 
@@ -2601,7 +2602,7 @@ apikey: {{publishable_key}}
 <ol type="1">
 <li>Откройте проект урока 17. Если он приостановлен, восстановите его. Проверьте, что Data API включён, а схема <code>public</code> доступна через API.</li>
 <li>Выполните целиком <a href="files/lesson18/Проверка_базы.sql" download>Проверка_базы.sql</a>. Файл проверяет PostgreSQL 15 или новее, таблицы, исходные значения и чтение от роли <code>anon</code>. Он не создаёт объекты и не меняет строки.</li>
-<li>Ожидаемые количества: <code>users</code> — 4, <code>chats</code> — 3, <code>chat_members</code> — 4. Исходные данные приведены ниже. <code>invitations</code> сегодня не используется.</li>
+<li>Ожидаемые количества: <code>users</code> — 4, <code>chats</code> — 3, <code>chat_members</code> — 4, <code>invitations</code> — 4. Приглашения нужны для самостоятельной практики СР1–СР3.</li>
 <li>Если остались пробные пользователи <code>100</code>, <code>101</code> или другие строки из опытов, завершите соответствующее упражнение занятия 17 и перепроверьте базу. Не удаляйте все строки и не пересоздавайте таблицы.</li>
 <li>Если этой учебной базы ещё нет, в отдельном пустом учебном проекте выполните <a href="files/lesson17/supabase_setup.sql" download>стартовый SQL урока 17</a>, затем проверку урока 18. При наличии одноимённых таблиц стартовый SQL останавливается; это не повод удалять существующие таблицы.</li>
 </ol>
@@ -2626,16 +2627,20 @@ apikey: {{publishable_key}}
 <td><code>chat_members</code></td>
 <td>1: Лис, Общий, администратор; 2: Сова, Игры, администратор; 3: Сова, Общий, модератор; 4: Лис, Игры, участник</td>
 </tr>
+<tr>
+<td><code>invitations</code></td>
+<td>1: Лис → Сова, Общий, отклонено; 2: Лис → Сова, Общий, принято; 3: Сова → Лис, Игры, принято; 4: Лис → Кот, Общий, ожидает</td>
+</tr>
 </tbody>
 </table></div>
 <p>У учеников могут сохраниться собственные данные в других проектах; практика использует выделенную базу урока 17. Проверка не сбрасывает расхождения автоматически.</p>
 <h4>Подготовка Postman</h4>
 <p>Используйте окружение урока 17 или импортируйте <a href="files/lesson18/Урок_18.postman_environment.json" download>окружение урока 18</a>. Заполните <code>base_url</code> адресом проекта без завершающего <code>/</code>, а <code>publishable_key</code> — его клиентским publishable key. Поставляемое окружение не содержит значений.</p>
 <p>Выберите окружение активным. Для запросов используйте Authorization → No Auth и заголовок <code>apikey: {{publishable_key}}</code>. Проверочный GET к <code>chats</code> должен вернуть три строки. Адрес проекта и ключ берутся из панели того же проекта; административные ключи для практики не нужны.</p>
-<p>Преподаватель импортирует <a href="files/lesson18/Урок_18.postman_collection.json" download>коллекцию решений</a>. Разделы выполняются после создания нужных представлений: Р2 и П — <code>chat_roster</code>; С — <code>chat_stats</code>; Ф — также <code>active_chats</code>; Д — <code>user_chat_stats</code>; Б — бонусные представления. Полный Runner используют после создания всех шести представлений и возврата ника «Лис» после Э1.</p>
+<p>Преподаватель импортирует <a href="files/lesson18/Урок_18.postman_collection.json" download>коллекцию решений</a>. Разделы выполняются после создания нужных представлений: Р2 и П — <code>chat_roster</code>; С — <code>chat_stats</code>; Ф — также <code>active_chats</code>; СР — три представления самостоятельной работы; Д — <code>user_chat_stats</code>; Б — бонусные представления. Полный Runner содержит 29 GET-запросов; его используют после создания всех девяти представлений и возврата ника «Лис» после Э1. Раздел СР ученикам до выполнения работы не показываем.</p>
 <p>Коллекция содержит только GET-запросы, проверки ожидаемых результатов и сохранённые примеры. Опыт с <code>PATCH</code> выполняется вручную по практике, чтобы преподаватель мог остановиться на изменённом нике и затем вернуть его.</p>
 <h4>Представления и права</h4>
-<p>Основная практика создаёт три объекта:</p>
+<p>Общий разбор создаёт три объекта:</p>
 <div class="wrap"><table>
 <thead>
 <tr>
@@ -2658,7 +2663,30 @@ apikey: {{publishable_key}}
 </tr>
 </tbody>
 </table></div>
-<p>Домашка добавляет <code>user_chat_stats</code>; бонусы — <code>chat_totals</code> и <code>chat_join_dates</code>. Файл <a href="files/lesson18/Решения.sql" download>Решения.sql</a> создаёт или обновляет именно эти шесть представлений. Если их имена уже заняты объектами другого назначения, используйте отдельный учебный проект; файл предназначен для этой практики.</p>
+<p>Самостоятельная практика добавляет ещё три:</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Представление</th>
+<th>Результат на исходных данных</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>invitation_details</code></td>
+<td>4 приглашения с никами получателей и названиями чатов</td>
+</tr>
+<tr>
+<td><code>chat_invitation_stats</code></td>
+<td>3 чата с количествами приглашений 3, 1, 0</td>
+</tr>
+<tr>
+<td><code>frequent_invitation_chats</code></td>
+<td>Общий с тремя приглашениями</td>
+</tr>
+</tbody>
+</table></div>
+<p>Домашка добавляет <code>user_chat_stats</code>; бонусы — <code>chat_totals</code> и <code>chat_join_dates</code>. Файл <a href="files/lesson18/Решения.sql" download>Решения.sql</a> создаёт или обновляет именно эти девять представлений. Если их имена уже заняты объектами другого назначения, используйте отдельный учебный проект; файл предназначен для этой практики.</p>
 <p>В каждом определении используется <code>with (security_invoker = true)</code>. Этот режим доступен начиная с PostgreSQL 15 и учитывает права вызывающей роли на исходные таблицы и их RLS. Роль <code>anon</code> уже имеет чтение учебных таблиц по настройкам урока 17. На новые представления выдаём только <code>SELECT</code>; на исходной <code>users</code> сохраняется возможность выполнить опыт с ником. <a href="https://supabase.com/docs/guides/database/postgres/row-level-security#views">Документация Supabase</a>.</p>
 <p>SQL Editor работает с правами владельца проекта, поэтому проверка одним SQL недостаточна: обязательно повторите запросы через Postman с клиентским ключом.</p>
 <p>Схему <code>public</code> должен обслуживать Data API. После создания представления выполняется <code>notify pgrst, 'reload schema';</code>. При немедленном первом запросе к новому объекту дайте API несколько секунд и повторите чтение. <a href="https://docs.postgrest.org/en/stable/references/schema_cache.html">Кэш схемы PostgREST</a>.</p>
@@ -2669,7 +2697,8 @@ apikey: {{publishable_key}}
 <li>Выполнить Э1: PATCH пользователя <code>1</code> → GET представления с новым ником → PATCH с исходным ником → повторный GET. Убедиться, что возвращён «Лис».</li>
 <li>Создать <code>chat_stats</code>; проверить количества и пустой чат. Отдельно выполнить ошибочный подсчёт <code>COUNT(*)</code> для объяснения, сохранив правильное определение представления.</li>
 <li>Создать <code>active_chats</code>; сравнить Ф1–Ф3, включая API-фильтр <code>gte.0</code> на обоих представлениях.</li>
-<li>Проверить решения домашки и бонусов; затем выполнить всю коллекцию. В ней ожидаются только успешные GET, включая <code>200</code> с пустым массивом при пороге 3.</li>
+<li>Выполнить СР1–СР3 на демонстрационной базе. Проверить получателя ожидающего приглашения, количества 3, 1, 0, отбор через HAVING и пустой ответ при пороге четыре.</li>
+<li>Проверить решения домашки и бонусов; затем выполнить всю коллекцию. В ней ожидаются только успешные GET, включая <code>200</code> с пустым массивом для чатов минимум с тремя участниками и чатов минимум с четырьмя приглашениями.</li>
 <li>Убедиться, что исходные строки сохранены, повторно выполнив проверку базы.</li>
 </ol>
 <p>В учебных проектах остаются открытые правила для вымышленных данных из урока 17. Представления не заменяют эти правила отдельной системой входа. На занятии 18 подробно разбираем запросы, а настройку доступа используем готовой.</p>
@@ -2722,7 +2751,8 @@ begin
   end if;
   if to_regclass(&#39;public.users&#39;) is null
      or to_regclass(&#39;public.chats&#39;) is null
-     or to_regclass(&#39;public.chat_members&#39;) is null then
+     or to_regclass(&#39;public.chat_members&#39;) is null
+     or to_regclass(&#39;public.invitations&#39;) is null then
     raise exception &#39;Не найдены таблицы урока 17. Проверьте проект; подготовка описана в Подготовка_Supabase.md.&#39;;
   end if;
   if not exists (select 1 from pg_roles where rolname = &#39;anon&#39;) then
@@ -2730,8 +2760,9 @@ begin
   end if;
   if (select count(*) from public.users) &lt;&gt; 4
      or (select count(*) from public.chats) &lt;&gt; 3
-     or (select count(*) from public.chat_members) &lt;&gt; 4 then
-    raise exception &#39;Ожидаются 4 пользователя, 3 чата, 4 участия. Сверьте остатки опытов урока 17; данные не изменены.&#39;;
+     or (select count(*) from public.chat_members) &lt;&gt; 4
+     or (select count(*) from public.invitations) &lt;&gt; 4 then
+    raise exception &#39;Ожидаются 4 пользователя, 3 чата, 4 участия, 4 приглашения. Сверьте остатки опытов урока 17; данные не изменены.&#39;;
   end if;
   if exists (
     select * from (values (1, &#39;Лис&#39;), (2, &#39;Сова&#39;), (3, &#39;Кот&#39;), (4, &#39;Волк&#39;)) as e(id, nickname)
@@ -2745,6 +2776,12 @@ begin
       (3, 2, 10, &#39;модератор&#39;), (4, 1, 11, &#39;участник&#39;)
     ) as e(id, user_id, chat_id, role)
     except select id, user_id, chat_id, role from public.chat_members
+  ) or exists (
+    select * from (values
+      (1, 1, 2, 10, &#39;отклонено&#39;), (2, 1, 2, 10, &#39;принято&#39;),
+      (3, 2, 1, 11, &#39;принято&#39;), (4, 1, 3, 10, &#39;ожидает&#39;)
+    ) as e(id, sender_id, recipient_id, chat_id, status)
+    except select id, sender_id, recipient_id, chat_id, status from public.invitations
   ) then
     raise exception &#39;Исходные строки отличаются от примеров урока. Сверьте данные с Подготовка_Supabase.md; автоматического сброса нет.&#39;;
   end if;
@@ -2756,14 +2793,16 @@ do $$
 begin
   if (select count(*) from public.users) &lt;&gt; 4
      or (select count(*) from public.chats) &lt;&gt; 3
-     or (select count(*) from public.chat_members) &lt;&gt; 4 then
+     or (select count(*) from public.chat_members) &lt;&gt; 4
+     or (select count(*) from public.invitations) &lt;&gt; 4 then
     raise exception &#39;Роль anon видит не все учебные строки. Проверьте права и политики урока 17.&#39;;
   end if;
 end $$;
 
 select &#39;users&#39; as resource, count(*) as row_count from public.users
 union all select &#39;chats&#39;, count(*) from public.chats
-union all select &#39;chat_members&#39;, count(*) from public.chat_members;
+union all select &#39;chat_members&#39;, count(*) from public.chat_members
+union all select &#39;invitations&#39;, count(*) from public.invitations;
 commit;</code></pre></div>
 
 </details>
@@ -2785,18 +2824,18 @@ commit;</code></pre></div>
 </tr>
 <tr>
 <td>10–25</td>
-<td>Р1 — SQL с соединениями</td>
-<td>Четыре строки с ником, названием чата и ролью</td>
-</tr>
-<tr>
-<td>25–40</td>
-<td>Р2 — первое представление и GET</td>
+<td>Р1–Р2 — соединение, первое представление и GET вместе</td>
 <td>SQL и API возвращают одинаковые значения</td>
 </tr>
 <tr>
-<td>40–55</td>
-<td>П1–П3 и Э1 — фильтры и изменение ника</td>
+<td>25–40</td>
+<td>П1–П3 и Э1 — короткие упражнения по образцу и опыт с ником</td>
 <td>Ученик читает представление и проверяет его связь с таблицами</td>
+</tr>
+<tr>
+<td>40–55</td>
+<td>С1–С3 — общий разбор статистики чатов</td>
+<td>Получаются количества 2, 2, 0</td>
 </tr>
 <tr>
 <td>55–60</td>
@@ -2804,22 +2843,22 @@ commit;</code></pre></div>
 <td></td>
 </tr>
 <tr>
-<td>60–80</td>
-<td>С1–С3 — статистика чатов</td>
-<td>Получаются количества 2, 2, 0</td>
+<td>60–75</td>
+<td>Ф1–Ф3 — общий разбор HAVING и фильтра API</td>
+<td>Ученик различает условие представления и фильтр запроса</td>
 </tr>
 <tr>
-<td>80–100</td>
-<td>Ф1–Ф3 — HAVING и фильтрация результата</td>
-<td>Ученик различает фиксированное условие представления и фильтр запроса</td>
+<td>75–105</td>
+<td>СР1–СР3 — самостоятельная практика на приглашениях</td>
+<td>Три своих представления и восемь GET-запросов</td>
 </tr>
 <tr>
-<td>100–112</td>
-<td>Самостоятельная проверка и объяснение</td>
-<td>Пустой чат найден через API; ошибка подсчёта объяснена</td>
+<td>105–115</td>
+<td>Проверка результатов и выходное задание</td>
+<td>Ученик объясняет свой SQL, пустой чат и отбор групп</td>
 </tr>
 <tr>
-<td>112–120</td>
+<td>115–120</td>
 <td>Итог и домашка</td>
 <td>Ученик переносит приём на статистику пользователей</td>
 </tr>
@@ -2832,7 +2871,7 @@ commit;</code></pre></div>
 <p>Показать знакомый запрос к <code>chat_members</code>: у него есть <code>user_id</code>, <code>chat_id</code>, <code>role</code>. Поставить задачу: «На экране списка участников нужны ник, название чата и роль. Где лежит каждое значение?» Ученики называют три таблицы и два соединения.</p>
 <details class="lesson-answer" id="l18-student-setup"><summary>Настройка у учеников и исходные данные</summary>
 <ol type="1">
-<li>Выполните целиком <a href="files/lesson18/Проверка_базы.sql" download>Проверку базы</a>. Она ничего не меняет. Ожидаются 4 пользователя, 3 чата, 4 участия, доступные учебному клиенту. При ошибке обратитесь к преподавателю; заново запускать стартовый скрипт урока 17 в этой базе не нужно.</li>
+<li>Выполните целиком <a href="files/lesson18/Проверка_базы.sql" download>Проверку базы</a>. Она ничего не меняет. Ожидаются 4 пользователя, 3 чата, 4 участия и 4 приглашения, доступные учебному клиенту. При ошибке обратитесь к преподавателю; заново запускать стартовый скрипт урока 17 в этой базе не нужно.</li>
 <li>Откройте окружение Postman прошлого занятия. В нём уже есть <code>base_url</code> и <code>publishable_key</code>. Можно импортировать <a href="files/lesson18/Урок_18.postman_environment.json" download>новое пустое окружение</a> и заполнить эти два значения для того же проекта.</li>
 <li>Создайте коллекцию «Мои запросы — урок 18». У запросов выберите Authorization → No Auth. Добавляйте заголовок <code>apikey: {{publishable_key}}</code>. Для <code>GET</code> выбирайте Body → none.</li>
 <li>Проверочный запрос: <code>GET {{base_url}}/rest/v1/chats?select=id,name&amp;order=id.asc</code>. Должны прийти три чата со статусом <code>200</code>.</li>
@@ -2891,20 +2930,63 @@ commit;</code></pre></div>
 </tbody>
 </table></div>
 <p>Таблицы: <code>users(id, nickname)</code>, <code>chats(id, name, description)</code>, <code>chat_members(id, user_id, chat_id, joined_at, role)</code>. В <code>chat_members</code> одна строка соответствует участию одного пользователя в одном чате.</p>
+<p>Для самостоятельной работы понадобится ещё одна знакомая таблица: <code>invitations(id, sender_id, recipient_id, chat_id, sent_at, status)</code>. <code>sender_id</code> — отправитель, <code>recipient_id</code> — получатель; оба ссылаются на <code>users.id</code>. <code>chat_id</code> ссылается на <code>chats.id</code>. Одна строка — одно приглашение.</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>id</th>
+<th>sender_id</th>
+<th>recipient_id</th>
+<th>chat_id</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>10</td>
+<td>отклонено</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+<td>10</td>
+<td>принято</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>11</td>
+<td>принято</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1</td>
+<td>3</td>
+<td>10</td>
+<td>ожидает</td>
+</tr>
+</tbody>
+</table></div>
+<p>Это исходные строки для проверки своих прогнозов. Во время самостоятельной работы их не меняем.</p>
 
 </details>
 </section>
 
-<section class="lesson-stage" id="l18-roster" aria-labelledby="l18-roster-heading"><h3 id="l18-roster-heading">10–40 — соединение и первое представление</h3>
-<p><strong>10–25.</strong> Р1: ученики сначала пишут обычный <code>SELECT</code>. Требуем именованные поля <code>membership_id</code>, <code>user_id</code>, <code>nickname</code>, <code>chat_id</code>, <code>chat_name</code>, <code>role</code>. Сравниваем четыре ожидаемые строки. Пустой чат в этом списке отсутствует: одна строка результата соответствует участию.</p>
-<p><strong>25–32.</strong> Р2: оборачиваем проверенный запрос в <code>create or replace view public.chat_roster ... as</code>. После создания отдельно выполняем <code>select * from public.chat_roster order by membership_id</code>. Объясняем, что сообщение об успешном <code>CREATE VIEW</code> ещё не является результатом чтения.</p>
+<section class="lesson-stage" id="l18-roster" aria-labelledby="l18-roster-heading"><h3 id="l18-roster-heading">10–25 — соединение и первое представление</h3>
+<p><strong>10–16.</strong> Р1: вместе восстановить знакомый <code>SELECT</code> с соединениями. Требуем именованные поля <code>membership_id</code>, <code>user_id</code>, <code>nickname</code>, <code>chat_id</code>, <code>chat_name</code>, <code>role</code>. Сравниваем четыре ожидаемые строки. Пустой чат в этом списке отсутствует: одна строка результата соответствует участию.</p>
+<p><strong>16–21.</strong> Р2: оборачиваем проверенный запрос в <code>create or replace view public.chat_roster ... as</code>. После создания отдельно выполняем <code>select * from public.chat_roster order by membership_id</code>. Объясняем, что сообщение об успешном <code>CREATE VIEW</code> ещё не является результатом чтения.</p>
 <p>Нарисовать путь:</p>
 <pre class="text"><code>Postman → GET /rest/v1/chat_roster → SQL представления
                                       ↓
                             users + chats + chat_members
                                       ↓
 Postman ← JSON с никами, чатами и ролями</code></pre>
-<p><strong>32–40.</strong> Запросить то же представление в Postman. Названия полей в URL должны совпадать с колонками представления: <code>chat_name</code>, а не <code>name</code>; <code>chat_id</code>, а не произвольное <code>id</code>. SQL-псевдонимы <code>u</code>, <code>c</code>, <code>cm</code> существуют внутри определения запроса. Для чтения результата через API они не нужны. <a href="https://docs.postgrest.org/en/stable/references/api/tables_views.html">Таблицы и представления в PostgREST</a>.</p>
+<p><strong>21–25.</strong> Запросить то же представление в Postman. Названия полей в URL должны совпадать с колонками представления: <code>chat_name</code>, а не <code>name</code>; <code>chat_id</code>, а не произвольное <code>id</code>. SQL-псевдонимы <code>u</code>, <code>c</code>, <code>cm</code> существуют внутри определения запроса. Для чтения результата через API они не нужны. <a href="https://docs.postgrest.org/en/stable/references/api/tables_views.html">Таблицы и представления в PostgREST</a>.</p>
 <article class="lesson-exercise" id="l18-r1"><h4>Р1. Соединяем таблицы</h4>
 <p>Сначала работаем в SQL Editor. Напишите <code>SELECT</code>, который выводит:</p>
 <div class="wrap"><table>
@@ -2985,9 +3067,9 @@ notify pgrst, &#39;reload schema&#39;;</code></pre></div>
 </article>
 </section>
 
-<section class="lesson-stage" id="l18-practice" aria-labelledby="l18-practice-heading"><h3 id="l18-practice-heading">40–55 — фильтры и изменение исходных данных</h3>
-<p><strong>40–48.</strong> П1–П3: выбрать три поля, получить участия Совы, получить участников «Общего». Каждый сначала прогнозирует число строк. Порядок задаётся в запросе чтения, а не считается свойством представления.</p>
-<p><strong>48–55.</strong> Э1: поменять ник пользователя <code>1</code> через <code>PATCH /users</code>, затем повторить <code>GET /chat_roster</code>. Ник изменится в двух строках результата. В конце вернуть «Лис» и проверить обе строки ещё раз. Не выполнять <code>CREATE VIEW</code> повторно во время опыта.</p>
+<section class="lesson-stage" id="l18-practice" aria-labelledby="l18-practice-heading"><h3 id="l18-practice-heading">25–40 — фильтры и изменение исходных данных</h3>
+<p><strong>25–33.</strong> П1–П3: выбрать три поля, получить участия Совы, получить участников «Общего». Каждый сначала прогнозирует число строк. Это короткие упражнения по образцу, подготовка к самостоятельной практике. Порядок задаётся в запросе чтения, а не считается свойством представления.</p>
+<p><strong>33–40.</strong> Э1: поменять ник пользователя <code>1</code> через <code>PATCH /users</code>, затем повторить <code>GET /chat_roster</code>. Ник изменится в двух строках результата. Показать, что заголовки задаются во вкладке Headers, а JSON — в Body → raw → JSON. В конце вернуть «Лис» и проверить обе строки ещё раз. Не выполнять <code>CREATE VIEW</code> повторно во время опыта.</p>
 <p>Спросить: «Сколько строк мы изменили в таблице? Почему увидели два изменения в представлении? Нужно ли обновлять сохранённую копию?» Обсуждаем обычное представление; материализованные представления здесь не вводим.</p>
 <article class="lesson-exercise" id="l18-p1"><h4>П1–П3. Читаем представление через API</h4>
 <p>Запросы собирайте самостоятельно. Параметры удобно добавлять во вкладке Params; не дублируйте их одновременно в URL и Params.</p>
@@ -3047,7 +3129,28 @@ notify pgrst, &#39;reload schema&#39;;</code></pre></div>
 </article><article class="lesson-exercise" id="l18-e1"><h4>Э1. Проверяем связь с исходной таблицей</h4>
 <ol type="1">
 <li>Прочитайте <code>users</code> с фильтром <code>id=eq.1</code>. В исходных данных ник — «Лис».</li>
-<li>Отправьте запрос ниже. Это изменение строки исходной таблицы <code>users</code>.</li>
+<li>Выберите <code>PATCH</code>, адрес <code>{{base_url}}/rest/v1/users?id=eq.1</code>. Во вкладке <strong>Headers</strong> оставьте <code>apikey</code> и добавьте две отдельные строки:</li>
+</ol>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Content-Type</code></td>
+<td><code>application/json</code></td>
+</tr>
+<tr>
+<td><code>Prefer</code></td>
+<td><code>return=representation</code></td>
+</tr>
+</tbody>
+</table></div>
+<ol start="3" type="1">
+<li>Во вкладке <strong>Body → raw → JSON</strong> введите только <code>{"nickname":"Лис_18"}</code>. Если Postman уже добавил <code>Content-Type</code> автоматически, второй такой заголовок не нужен. Нажмите Send. Полная запись запроса ниже показывает метод, заголовки и тело; целиком в Body её не вставляем.</li>
 </ol>
 <pre class="http"><code>PATCH /rest/v1/users?id=eq.1
 apikey: {{publishable_key}}
@@ -3055,7 +3158,7 @@ Content-Type: application/json
 Prefer: return=representation
 
 {&quot;nickname&quot;:&quot;Лис_18&quot;}</code></pre>
-<ol start="3" type="1">
+<ol start="4" type="1">
 <li>Повторите <code>GET /rest/v1/chat_roster?select=nickname,chat_name&amp;user_id=eq.1&amp;order=chat_id.asc</code>. Сколько строк содержат новый ник?</li>
 <li>Тем же <code>PATCH</code>, с тем же фильтром <code>id=eq.1</code>, верните тело <code>{"nickname":"Лис"}</code>. Повторите чтение <code>users</code> и <code>chat_roster</code>.</li>
 </ol>
@@ -3075,12 +3178,10 @@ Prefer: return=representation
 </article>
 </section>
 
-<p class="note"><strong>55–60 — перерыв.</strong> Перед перерывом убедиться, что пользователю 1 возвращён ник «Лис».</p>
-
-<section class="lesson-stage" id="l18-stats" aria-labelledby="l18-stats-heading"><h3 id="l18-stats-heading">60–80 — подсчёт участников</h3>
-<p><strong>60–67.</strong> С1: задача — название и число участников каждого чата. Сначала ученики прогнозируют 2, 2, 0. Начинаем с <code>chats</code>, присоединяем участия через <code>LEFT JOIN</code>, группируем по идентификатору и названию чата.</p>
-<p><strong>67–72.</strong> Сравнить <code>COUNT(*)</code> и <code>COUNT(cm.id)</code>. У пустого чата после <code>LEFT JOIN</code> остаётся строка с <code>NULL</code> в полях участия. Первая функция считает эту строку, вторая — только ненулевые идентификаторы участия. Не исправлять ошибку заменой <code>LEFT JOIN</code> на <code>JOIN</code>: тогда пропадёт сам пустой чат.</p>
-<p><strong>72–80.</strong> С2–С3: создать <code>chat_stats</code>, выдать чтение, получить все строки и отдельно пустые чаты через Postman. Зафиксировать, что <code>member_count</code> — вычисляемое поле представления; столбец с таким именем в таблицу <code>chats</code> не добавляли.</p>
+<section class="lesson-stage" id="l18-stats" aria-labelledby="l18-stats-heading"><h3 id="l18-stats-heading">40–55 — подсчёт участников</h3>
+<p><strong>40–45.</strong> С1: задача — название и число участников каждого чата. Сначала ученики прогнозируют 2, 2, 0. Вместе начинаем с <code>chats</code>, присоединяем участия через <code>LEFT JOIN</code>, группируем по идентификатору и названию чата.</p>
+<p><strong>45–49.</strong> Сравнить <code>COUNT(*)</code> и <code>COUNT(cm.id)</code>. У пустого чата после <code>LEFT JOIN</code> остаётся строка с <code>NULL</code> в полях участия. Первая функция считает эту строку, вторая — только ненулевые идентификаторы участия. Не исправлять ошибку заменой <code>LEFT JOIN</code> на <code>JOIN</code>: тогда пропадёт сам пустой чат.</p>
+<p><strong>49–55.</strong> С2–С3: создать <code>chat_stats</code>, выдать чтение, получить все строки и отдельно пустые чаты через Postman. Зафиксировать, что <code>member_count</code> — вычисляемое поле представления; столбец с таким именем в таблицу <code>chats</code> не добавляли. Затем перерыв до 60-й минуты.</p>
 <article class="lesson-exercise" id="l18-s1"><h4>С1. Считаем участников каждого чата</h4>
 <p>Снова SQL Editor. Напишите запрос с колонками <code>chat_id</code>, <code>chat_name</code>, <code>member_count</code>. Он должен показать все три чата, включая пустой.</p>
 <ol type="1">
@@ -3151,10 +3252,12 @@ order by c.id, cm.id;</code></pre></div>
 </article>
 </section>
 
-<section class="lesson-stage" id="l18-having" aria-labelledby="l18-having-heading"><h3 id="l18-having-heading">80–100 — HAVING и фильтр API</h3>
-<p><strong>80–88.</strong> Ф1: создать <code>active_chats</code>, в определении которого есть <code>having count(cm.id) &gt;= 2</code>. Название условное: в этом упражнении «активный» означает только наличие минимум двух участников. В обеих выборках группируем по <code>c.id, c.name</code>, чтобы одноимённые чаты оставались разными группами.</p>
-<p><strong>88–94.</strong> Ф2: получить тот же результат из общего <code>chat_stats</code> с параметром <code>member_count=gte.2</code>. Сопоставить результаты. Порог в API можно менять без изменения определения общего представления.</p>
-<p><strong>94–100.</strong> Ф3: ослабить API-фильтр до <code>member_count=gte.0</code> для обоих представлений. В <code>chat_stats</code> вернутся три чата, в <code>active_chats</code> — два. API-фильтр не возвращает группы, исключённые самим представлением.</p>
+<p class="note"><strong>55–60 — перерыв.</strong> Перед перерывом убедиться, что пользователю 1 возвращён ник «Лис».</p>
+
+<section class="lesson-stage" id="l18-having" aria-labelledby="l18-having-heading"><h3 id="l18-having-heading">60–75 — HAVING и фильтр API</h3>
+<p><strong>60–66.</strong> Ф1: вместе создать <code>active_chats</code>, в определении которого есть <code>having count(cm.id) &gt;= 2</code>. Название условное: в этом упражнении «активный» означает только наличие минимум двух участников. В обеих выборках группируем по <code>c.id, c.name</code>, чтобы одноимённые чаты оставались разными группами.</p>
+<p><strong>66–70.</strong> Ф2: получить тот же результат из общего <code>chat_stats</code> с параметром <code>member_count=gte.2</code>. Сопоставить результаты. Порог в API можно менять без изменения определения общего представления.</p>
+<p><strong>70–75.</strong> Ф3: ослабить API-фильтр до <code>member_count=gte.0</code> для обоих представлений. В <code>chat_stats</code> вернутся три чата, в <code>active_chats</code> — два. API-фильтр не возвращает группы, исключённые самим представлением.</p>
 <p>Собрать порядок обработки: исходные строки → <code>WHERE</code> → группировка и агрегаты → <code>HAVING</code> → результат представления → условия запроса к результату. Это логика результата; оптимизатор может менять физический план выполнения. Не называть внешний фильтр синтаксисом <code>HAVING</code> в URL.</p>
 <article class="lesson-exercise" id="l18-f1"><h4>Ф1. Отбираем группы через HAVING</h4>
 <p>В SQL Editor создайте <code>public.active_chats</code> с колонками <code>chat_id</code>, <code>chat_name</code>, <code>member_count</code>. Скопируйте запрос подсчёта из С1 и добавьте условие <code>HAVING</code>: минимум два участника. В этом задании слово «активный» означает именно этот порог.</p>
@@ -3257,8 +3360,209 @@ order by chat_id;</code></pre></div>
 </article>
 </section>
 
-<section class="lesson-stage" id="l18-final" aria-labelledby="l18-final-heading"><h3 id="l18-final-heading">100–112 — самостоятельная проверка</h3>
-<p>За 100–112 минут каждый без готового URL получает из <code>chat_stats</code> только <code>chat_name,member_count</code> для чатов без участников. Затем объясняет соседу:</p>
+<section class="lesson-stage" id="l18-independent" aria-labelledby="l18-independent-heading"><h3 id="l18-independent-heading">75–105 — самостоятельная практика на приглашениях</h3>
+<p><strong>75–105, 30 минут.</strong> Открыть отдельный блок СР1–СР3 ученической страницы. Каждый работает один; можно пользоваться своими записями. До проверки преподаватель не показывает SQL, готовые URL и ответы коллекции.</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Задание</th>
+<th>Ориентир</th>
+<th>Что ученик делает сам</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>СР1</td>
+<td>10 минут</td>
+<td>Соединяет приглашения с получателями и чатами, создаёт <code>invitation_details</code>, получает все строки и только ожидающие</td>
+</tr>
+<tr>
+<td>СР2</td>
+<td>10 минут</td>
+<td>Создаёт <code>chat_invitation_stats</code>, сохраняет пустые чаты, получает три выборки через API</td>
+</tr>
+<tr>
+<td>СР3</td>
+<td>10 минут</td>
+<td>Создаёт <code>frequent_invitation_chats</code> с HAVING, сравнивает два представления и проверяет отсутствие совпадений</td>
+</tr>
+</tbody>
+</table></div>
+<p>По состоянию урока 17 приглашений по чатам должно быть 3, 1, 0. В ожидающих — Кот в «Общий». Эти результаты находятся в ответах преподавателя; ученики прогнозируют их сами по исходным строкам.</p>
+<p>При затруднении попросить показать последнюю выполненную команду, ожидаемый результат и фактическую ошибку. Помочь найти этап сбоя: SQL, создание представления, доступ или запрос API. Не диктовать определение представления или URL. Команды прав можно взять из общего примера, поскольку их синтаксис не является целью самостоятельной работы.</p>
+<p>На 95-й минуте проверить, что все дошли до СР3. Собирать <code>views_independent.sql</code> и восемь сохранённых GET-запросов с прогнозами, статусами и JSON. Исходные таблицы менять не требуется.</p>
+<p><a href="index.html#views-independent" target="_blank" rel="noopener">Открыть условия самостоятельной работы у ученика</a></p><p><strong>30 минут, каждый работает в своей базе.</strong> Нужно подготовить данные для экрана приглашений и отчёта по чатам. Преподаватель показывает условия; SQL и адреса API-запросов вы пишете самостоятельно. Можно пользоваться своими записями и примерами предыдущих блоков.</p>
+<p>Для каждого представления сначала проверьте свой SQL в SQL Editor, затем создайте <code>VIEW</code> и прочитайте его через Postman. Сохраните <code>security_invoker = true</code>, настройте чтение и обновите описание схемы по образцу Р2. Исходные таблицы и строки сохраняйте.</p>
+<article class="lesson-exercise" id="l18-sp1"><h4>СР1 — список приглашений</h4>
+<p>Создайте <code>invitation_details</code>. Одна строка результата должна соответствовать одному приглашению любого статуса.</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Колонка представления</th>
+<th>Что показывает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>invitation_id</code></td>
+<td>Номер приглашения</td>
+</tr>
+<tr>
+<td><code>chat_id</code></td>
+<td>Номер чата</td>
+</tr>
+<tr>
+<td><code>chat_name</code></td>
+<td>Название чата</td>
+</tr>
+<tr>
+<td><code>recipient_id</code></td>
+<td>Номер получателя</td>
+</tr>
+<tr>
+<td><code>recipient_nickname</code></td>
+<td>Ник получателя</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>Статус приглашения</td>
+</tr>
+</tbody>
+</table></div>
+<p>Через API получите сначала все строки, сортируя по номеру приглашения. Затем получите только ожидающие приглашения: в ответе нужны название чата и ник получателя. Фильтр статуса задайте в запросе Postman, сохранив в самом представлении все статусы.</p>
+<p>До отправки запишите, кто и в какой чат должен попасть во второй ответ. Объясните, как вы отличили получателя от отправителя.</p>
+<details class="lesson-answer" id="l18-sp1-answer"><summary>Решение и проверка СР1</summary>
+<div class="quiz-sql"><p><button type="button" class="btn" data-copy-sql>Скопировать SQL</button></p><pre class="sql"><code>-- СР1. Самостоятельная практика: приглашение, получатель и чат.
+create or replace view public.invitation_details
+with (security_invoker = true) as
+select
+  i.id as invitation_id,
+  c.id as chat_id,
+  c.name as chat_name,
+  u.id as recipient_id,
+  u.nickname as recipient_nickname,
+  i.status
+from public.invitations as i
+join public.users as u on u.id = i.recipient_id
+join public.chats as c on c.id = i.chat_id;
+
+revoke all on public.invitation_details from public, anon, authenticated;
+grant select on public.invitation_details to anon;
+notify pgrst, &#39;reload schema&#39;;</code></pre></div>
+<p>Ответы СР1–СР3 открываем после самостоятельной работы. Полные определения и команды прав находятся в одноимённых блоках <a href="files/lesson18/Решения.sql" download>Решения.sql</a>.</p>
+<p>В <code>invitation_details</code> присоединяем <code>users</code> по <code>i.recipient_id</code>. Соединение по <code>sender_id</code> покажет другого человека. Запрос:</p>
+<p><code>GET /rest/v1/invitation_details?select=*&amp;order=invitation_id.asc</code></p>
+<pre class="json"><code>[
+  {&quot;invitation_id&quot;:1,&quot;chat_id&quot;:10,&quot;chat_name&quot;:&quot;Общий&quot;,&quot;recipient_id&quot;:2,&quot;recipient_nickname&quot;:&quot;Сова&quot;,&quot;status&quot;:&quot;отклонено&quot;},
+  {&quot;invitation_id&quot;:2,&quot;chat_id&quot;:10,&quot;chat_name&quot;:&quot;Общий&quot;,&quot;recipient_id&quot;:2,&quot;recipient_nickname&quot;:&quot;Сова&quot;,&quot;status&quot;:&quot;принято&quot;},
+  {&quot;invitation_id&quot;:3,&quot;chat_id&quot;:11,&quot;chat_name&quot;:&quot;Игры&quot;,&quot;recipient_id&quot;:1,&quot;recipient_nickname&quot;:&quot;Лис&quot;,&quot;status&quot;:&quot;принято&quot;},
+  {&quot;invitation_id&quot;:4,&quot;chat_id&quot;:10,&quot;chat_name&quot;:&quot;Общий&quot;,&quot;recipient_id&quot;:3,&quot;recipient_nickname&quot;:&quot;Кот&quot;,&quot;status&quot;:&quot;ожидает&quot;}
+]</code></pre>
+<p>Только ожидающие, статус задаём в Params:</p>
+<p><code>GET /rest/v1/invitation_details?select=chat_name,recipient_nickname&amp;status=eq.ожидает&amp;order=invitation_id.asc</code></p>
+<pre class="json"><code>[{&quot;chat_name&quot;:&quot;Общий&quot;,&quot;recipient_nickname&quot;:&quot;Кот&quot;}]</code></pre>
+<p>Засчитываем, если само представление сохраняет все четыре приглашения, а фильтр статуса находится в API-запросе. Значения отправителя и получателя ученик должен различать по внешнему ключу, а не угадывать по нику.</p>
+
+</details>
+</article><article class="lesson-exercise" id="l18-sp2"><h4>СР2 — сколько приглашений у каждого чата</h4>
+<p>Создайте <code>chat_invitation_stats</code> с колонками <code>chat_id,chat_name,invitation_count</code>. Нужны все чаты, включая чаты без приглашений. Считаем каждое приглашение любого статуса; повторное приглашение одному человеку — отдельная строка.</p>
+<p>Составьте три API-запроса:</p>
+<ol type="1">
+<li>Все чаты с количеством приглашений, сортировка по <code>chat_id</code>.</li>
+<li>Чаты минимум с двумя приглашениями, сортировка по количеству по убыванию, при равенстве — по <code>chat_id</code>.</li>
+<li>Чаты без приглашений.</li>
+</ol>
+<p>В каждом ответе выведите все три колонки. До запросов посчитайте ожидаемые значения по исходной таблице. Объясните, как ваше представление учитывает чат без приглашений.</p>
+<details class="lesson-answer" id="l18-sp2-answer"><summary>Решение и проверка СР2</summary>
+<div class="quiz-sql"><p><button type="button" class="btn" data-copy-sql>Скопировать SQL</button></p><pre class="sql"><code>-- СР2. Каждое приглашение считаем отдельно; пустые чаты сохраняем.
+create or replace view public.chat_invitation_stats
+with (security_invoker = true) as
+select
+  c.id as chat_id,
+  c.name as chat_name,
+  count(i.id) as invitation_count
+from public.chats as c
+left join public.invitations as i on i.chat_id = c.id
+group by c.id, c.name;
+
+revoke all on public.chat_invitation_stats from public, anon, authenticated;
+grant select on public.chat_invitation_stats to anon;
+notify pgrst, &#39;reload schema&#39;;</code></pre></div>
+<p>Представление <code>chat_invitation_stats</code>: начинаем с <code>chats</code>, выполняем <code>LEFT JOIN invitations</code>, группируем по <code>c.id,c.name</code>, считаем <code>i.id</code>. Соединять ещё и <code>chat_members</code> не требуется: это могло бы размножить строки приглашений.</p>
+<p><code>GET /rest/v1/chat_invitation_stats?select=*&amp;order=chat_id.asc</code></p>
+<pre class="json"><code>[
+  {&quot;chat_id&quot;:10,&quot;chat_name&quot;:&quot;Общий&quot;,&quot;invitation_count&quot;:3},
+  {&quot;chat_id&quot;:11,&quot;chat_name&quot;:&quot;Игры&quot;,&quot;invitation_count&quot;:1},
+  {&quot;chat_id&quot;:12,&quot;chat_name&quot;:&quot;Новый чат&quot;,&quot;invitation_count&quot;:0}
+]</code></pre>
+<p>Оставшиеся два запроса:</p>
+<ul>
+<li><code>GET /rest/v1/chat_invitation_stats?select=*&amp;invitation_count=gte.2&amp;order=invitation_count.desc,chat_id.asc</code> — только «Общий» с количеством 3.</li>
+<li><code>GET /rest/v1/chat_invitation_stats?select=*&amp;invitation_count=eq.0&amp;order=chat_id.asc</code> — только «Новый чат» с количеством 0.</li>
+</ul>
+<p>Для «Общего» считаем три приглашения: два Сове и одно Коту. <code>count(distinct recipient_id)</code> дал бы двух получателей и не отвечал бы условию. <code>count(*)</code> после <code>LEFT JOIN</code> ошибочно дал бы пустому чату единицу.</p>
+
+</details>
+</article><article class="lesson-exercise" id="l18-sp3"><h4>СР3 — условие внутри представления</h4>
+<p>Создайте <code>frequent_invitation_chats</code> с теми же тремя колонками. В определение должен входить SQL с <code>HAVING</code>, оставляющий только чаты минимум с двумя приглашениями.</p>
+<p>Через API запросите и <code>chat_invitation_stats</code>, и <code>frequent_invitation_chats</code> с одинаковым условием: количество приглашений не меньше нуля. В обоих ответах выведите все поля, сортируйте по <code>chat_id</code>. Предскажите и объясните различие результатов.</p>
+<p>Ещё одним запросом найдите в <code>chat_invitation_stats</code> чаты минимум с четырьмя приглашениями. Объясните, что означает полученный статус и тело ответа.</p>
+<details class="lesson-answer" id="l18-sp3-answer"><summary>Решение и проверка СР3</summary>
+<div class="quiz-sql"><p><button type="button" class="btn" data-copy-sql>Скопировать SQL</button></p><pre class="sql"><code>-- СР3. Отбор групп входит в определение представления.
+create or replace view public.frequent_invitation_chats
+with (security_invoker = true) as
+select
+  c.id as chat_id,
+  c.name as chat_name,
+  count(i.id) as invitation_count
+from public.chats as c
+left join public.invitations as i on i.chat_id = c.id
+group by c.id, c.name
+having count(i.id) &gt;= 2;
+
+revoke all on public.frequent_invitation_chats from public, anon, authenticated;
+grant select on public.frequent_invitation_chats to anon;
+notify pgrst, &#39;reload schema&#39;;</code></pre></div>
+<p>В <code>frequent_invitation_chats</code> используем подсчёт по чатам и <code>having count(i.id) &gt;= 2</code>. Условие входит в определение представления. Решение через один только фильтр GET не засчитываем как выполнение этой части.</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Запрос</th>
+<th>Ожидаемые строки</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /rest/v1/chat_invitation_stats?select=*&amp;invitation_count=gte.0&amp;order=chat_id.asc</code></td>
+<td>Общий — 3; Игры — 1; Новый чат — 0</td>
+</tr>
+<tr>
+<td><code>GET /rest/v1/frequent_invitation_chats?select=*&amp;invitation_count=gte.0&amp;order=chat_id.asc</code></td>
+<td>Общий — 3</td>
+</tr>
+<tr>
+<td><code>GET /rest/v1/chat_invitation_stats?select=*&amp;invitation_count=gte.4&amp;order=chat_id.asc</code></td>
+<td><code>[]</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Во всех трёх случаях статус <code>200</code>. Последний запрос корректен, но подходящих строк нет. В отличие от него, ответ СР2 для пустого чата содержит объект с <code>invitation_count: 0</code>: чат существует и прошёл фильтр.</p>
+<p>При проверке всей работы смотрим на три определения, восемь GET-запросов и объяснения ученика. Допускаются другие псевдонимы SQL и порядок параметров URL; имена выходных колонок должны соответствовать условию. SQL и результаты API должны совпадать, исходные строки — сохраниться.</p>
+
+</details>
+</article><h4>Что показать преподавателю</h4><ul>
+<li><code>views_independent.sql</code>: три определения представлений и команды доступа.</li>
+<li>Восемь сохранённых GET-запросов: два из СР1, три из СР2 и три из СР3.</li>
+<li>Для каждого запроса — прогноз, статус и фактический JSON. Ключ в отчёт не включайте.</li>
+<li>Объяснение двух случаев: чат существует, но приглашений у него ноль; подходящих чатов в результате нет.</li>
+</ul>
+<p>Работа завершена, когда ваши SQL-результаты и ответы API совпадают, пустой чат обработан по условию, а разницу фильтра в API и <code>HAVING</code> вы можете объяснить на своих результатах.</p>
+
+</section>
+
+<section class="lesson-stage" id="l18-final" aria-labelledby="l18-final-heading"><h3 id="l18-final-heading">105–115 — проверка самостоятельной работы</h3>
+<p><strong>105–112.</strong> В парах сверить результаты СР1–СР3 и объяснить свой запрос. Затем показать ответы. Проверить четыре результата: получатель в СР1 определён правильно; в СР2 есть все чаты с количествами 3, 1, 0; в СР3 HAVING оставляет только «Общий»; API-фильтр не возвращает исключённые группы. Запрос при пороге четыре возвращает <code>200</code> и <code>[]</code>.</p>
+<p><strong>112–115.</strong> Каждый без готового URL получает из <code>chat_stats</code> только <code>chat_name,member_count</code> для чатов без участников. Затем кратко отвечает:</p>
 <ol type="1">
 <li>Почему результат содержит одну строку, хотя участников ноль?</li>
 <li>Что получилось бы при <code>COUNT(*)</code>?</li>
@@ -3276,7 +3580,7 @@ order by chat_id;</code></pre></div>
 </article>
 </section>
 
-<section class="lesson-stage" id="l18-homework" aria-labelledby="l18-homework-heading"><h3 id="l18-homework-heading">112–120 — итог и домашка</h3>
+<section class="lesson-stage" id="l18-homework" aria-labelledby="l18-homework-heading"><h3 id="l18-homework-heading">115–120 — итог и домашка</h3>
 <p>Домашка Д1–Д4 в <a href="files/lesson18/Практика.md" download>Практике</a>: создать <code>user_chat_stats</code>, получить число чатов для каждого пользователя, сохранить пользователей без чатов и составить два API-запроса. Сдать SQL и короткий отчёт с ожидаемыми и фактическими результатами. Ключ в отчёт не включать.</p>
 <p>Устный итог: где лежат исходные данные; что хранит обычное представление; почему <code>JOIN</code>, агрегаты и <code>HAVING</code> можно использовать в его определении; какие поля доступны клиенту; на каком этапе работает каждое условие.</p>
 <article class="lesson-exercise" id="l18-homework-tasks"><h4>Д1–Д4. Количество чатов у каждого пользователя</h4>
@@ -3320,7 +3624,7 @@ notify pgrst, &#39;reload schema&#39;;</code></pre></div>
 </section>
 
 <section class="lesson-stage" id="l18-bonus" aria-labelledby="l18-bonus-heading"><h3 id="l18-bonus-heading">Изменение темпа и бонусы</h3>
-<p>Если группа отстаёт, П2 и П3 распределить между парами; для <code>chat_stats</code> дать готовые строки <code>FROM</code> и <code>LEFT JOIN</code>. Сохранить опыт с изменением ника, пустой чат и сравнение двух способов фильтрации. Домашку начать вместе.</p>
+<p>Если группа отстаёт, П2 и П3 распределить между парами, С2 показать целиком, а в С3 разобрать только пустой чат. Сохранить 30 минут СР1–СР3: самостоятельная работа должна оставаться отдельным этапом. Во время неё помогать локализовать ошибки, а готовые решения показывать после попытки.</p>
 <p>Если группа идёт быстрее, дать Б1: представление <code>chat_totals</code> с <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code> по количествам участников из <code>chat_stats</code>. Обсудить, почему сумма здесь считает участия, а не уникальных людей. Б2 — время первого и последнего вступления через <code>MIN(joined_at)</code> и <code>MAX(joined_at)</code>.</p>
 <p>Следующее занятие можно посвятить входу пользователей и правам: почему одинаковое представление может возвращать разный результат разным клиентам.</p>
 <article class="lesson-exercise" id="l18-bonus-tasks"><h4>Б1 и Б2. Другие агрегатные функции</h4>
@@ -3444,9 +3748,9 @@ notify pgrst, &#39;reload schema&#39;;</code></pre></div>
 
 </div>
 </main>
-<script src="quiz.js?v=20261201161251"></script>
-<script src="engine.js?v=20261201161251"></script>
-<script src="teacher.js?v=20261201161251"></script>
+<script src="quiz.js?v=20261201172831"></script>
+<script src="engine.js?v=20261201172831"></script>
+<script src="teacher.js?v=20261201172831"></script>
 <script type="module" src="answer-diagrams.js"></script>
 <script src="answer-sql.js"></script>
 </body>

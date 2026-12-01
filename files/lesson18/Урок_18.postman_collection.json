@@ -2,7 +2,7 @@
   "info": {
     "name": "Урок 18 — представления и сложные выборки",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Решения преподавателю. 21 GET-запрос. Выполнять разделы после создания соответствующих представлений из Решения.sql. Полный Runner — после создания всех шести представлений и возврата ника Лис. Запросы не изменяют данные. Примеры ответов служат для сверки и разбора без сети; файл окружения поставляется без значений."
+    "description": "Решения преподавателю. 29 GET-запросов. Выполнять разделы после создания соответствующих представлений из Решения.sql. Полный Runner — после создания всех девяти представлений и возврата ника Лис. Запросы не изменяют данные. Примеры ответов служат для сверки и разбора без сети; файл окружения поставляется без значений. Раздел СР открываем после самостоятельной работы."
   },
   "auth": {
     "type": "noauth"
@@ -1631,6 +1631,827 @@
                 }
               ],
               "body": "[\n  {\n    \"chat_id\": 10,\n    \"chat_name\": \"Общий\",\n    \"member_count\": 2\n  },\n  {\n    \"chat_id\": 11,\n    \"chat_name\": \"Игры\",\n    \"member_count\": 2\n  }\n]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "СР — самостоятельная практика на приглашениях",
+      "item": [
+        {
+          "name": "СР1. Все приглашения",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rest/v1/invitation_details?select=*&order=invitation_id.asc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "invitation_details"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "*"
+                },
+                {
+                  "key": "order",
+                  "value": "invitation_id.asc"
+                }
+              ]
+            },
+            "description": "Решение самостоятельной практики. Открывать после СР1–СР3; нужны соответствующие представления и четыре исходных приглашения урока 17."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Результат соответствует учебным данным\", function () {",
+                  "  pm.expect(pm.response.json()).to.deep.equal([{\"invitation_id\":1,\"chat_id\":10,\"chat_name\":\"Общий\",\"recipient_id\":2,\"recipient_nickname\":\"Сова\",\"status\":\"отклонено\"},{\"invitation_id\":2,\"chat_id\":10,\"chat_name\":\"Общий\",\"recipient_id\":2,\"recipient_nickname\":\"Сова\",\"status\":\"принято\"},{\"invitation_id\":3,\"chat_id\":11,\"chat_name\":\"Игры\",\"recipient_id\":1,\"recipient_nickname\":\"Лис\",\"status\":\"принято\"},{\"invitation_id\":4,\"chat_id\":10,\"chat_name\":\"Общий\",\"recipient_id\":3,\"recipient_nickname\":\"Кот\",\"status\":\"ожидает\"}]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Ожидаемый ответ на исходных данных",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishable_key}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/rest/v1/invitation_details?select=*&order=invitation_id.asc",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "invitation_details"
+                  ],
+                  "query": [
+                    {
+                      "key": "select",
+                      "value": "*"
+                    },
+                    {
+                      "key": "order",
+                      "value": "invitation_id.asc"
+                    }
+                  ]
+                },
+                "description": "Решение самостоятельной практики. Открывать после СР1–СР3; нужны соответствующие представления и четыре исходных приглашения урока 17."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"invitation_id\": 1,\n    \"chat_id\": 10,\n    \"chat_name\": \"Общий\",\n    \"recipient_id\": 2,\n    \"recipient_nickname\": \"Сова\",\n    \"status\": \"отклонено\"\n  },\n  {\n    \"invitation_id\": 2,\n    \"chat_id\": 10,\n    \"chat_name\": \"Общий\",\n    \"recipient_id\": 2,\n    \"recipient_nickname\": \"Сова\",\n    \"status\": \"принято\"\n  },\n  {\n    \"invitation_id\": 3,\n    \"chat_id\": 11,\n    \"chat_name\": \"Игры\",\n    \"recipient_id\": 1,\n    \"recipient_nickname\": \"Лис\",\n    \"status\": \"принято\"\n  },\n  {\n    \"invitation_id\": 4,\n    \"chat_id\": 10,\n    \"chat_name\": \"Общий\",\n    \"recipient_id\": 3,\n    \"recipient_nickname\": \"Кот\",\n    \"status\": \"ожидает\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "СР1. Ожидающие приглашения",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rest/v1/invitation_details?select=chat_name,recipient_nickname&status=eq.ожидает&order=invitation_id.asc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "invitation_details"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "chat_name,recipient_nickname"
+                },
+                {
+                  "key": "status",
+                  "value": "eq.ожидает"
+                },
+                {
+                  "key": "order",
+                  "value": "invitation_id.asc"
+                }
+              ]
+            },
+            "description": "Решение самостоятельной практики. Открывать после СР1–СР3; нужны соответствующие представления и четыре исходных приглашения урока 17."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Результат соответствует учебным данным\", function () {",
+                  "  pm.expect(pm.response.json()).to.deep.equal([{\"chat_name\":\"Общий\",\"recipient_nickname\":\"Кот\"}]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Ожидаемый ответ на исходных данных",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishable_key}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/rest/v1/invitation_details?select=chat_name,recipient_nickname&status=eq.ожидает&order=invitation_id.asc",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "invitation_details"
+                  ],
+                  "query": [
+                    {
+                      "key": "select",
+                      "value": "chat_name,recipient_nickname"
+                    },
+                    {
+                      "key": "status",
+                      "value": "eq.ожидает"
+                    },
+                    {
+                      "key": "order",
+                      "value": "invitation_id.asc"
+                    }
+                  ]
+                },
+                "description": "Решение самостоятельной практики. Открывать после СР1–СР3; нужны соответствующие представления и четыре исходных приглашения урока 17."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"chat_name\": \"Общий\",\n    \"recipient_nickname\": \"Кот\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "СР2. Все чаты и приглашения",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rest/v1/chat_invitation_stats?select=*&order=chat_id.asc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "chat_invitation_stats"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "*"
+                },
+                {
+                  "key": "order",
+                  "value": "chat_id.asc"
+                }
+              ]
+            },
+            "description": "Решение самостоятельной практики. Открывать после СР1–СР3; нужны соответствующие представления и четыре исходных приглашения урока 17."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Результат соответствует учебным данным\", function () {",
+                  "  pm.expect(pm.response.json()).to.deep.equal([{\"chat_id\":10,\"chat_name\":\"Общий\",\"invitation_count\":3},{\"chat_id\":11,\"chat_name\":\"Игры\",\"invitation_count\":1},{\"chat_id\":12,\"chat_name\":\"Новый чат\",\"invitation_count\":0}]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Ожидаемый ответ на исходных данных",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishable_key}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/rest/v1/chat_invitation_stats?select=*&order=chat_id.asc",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "chat_invitation_stats"
+                  ],
+                  "query": [
+                    {
+                      "key": "select",
+                      "value": "*"
+                    },
+                    {
+                      "key": "order",
+                      "value": "chat_id.asc"
+                    }
+                  ]
+                },
+                "description": "Решение самостоятельной практики. Открывать после СР1–СР3; нужны соответствующие представления и четыре исходных приглашения урока 17."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"chat_id\": 10,\n    \"chat_name\": \"Общий\",\n    \"invitation_count\": 3\n  },\n  {\n    \"chat_id\": 11,\n    \"chat_name\": \"Игры\",\n    \"invitation_count\": 1\n  },\n  {\n    \"chat_id\": 12,\n    \"chat_name\": \"Новый чат\",\n    \"invitation_count\": 0\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "СР2. Минимум два приглашения",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rest/v1/chat_invitation_stats?select=*&invitation_count=gte.2&order=invitation_count.desc,chat_id.asc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "chat_invitation_stats"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "*"
+                },
+                {
+                  "key": "invitation_count",
+                  "value": "gte.2"
+                },
+                {
+                  "key": "order",
+                  "value": "invitation_count.desc,chat_id.asc"
+                }
+              ]
+            },
+            "description": "Решение самостоятельной практики. Открывать после СР1–СР3; нужны соответствующие представления и четыре исходных приглашения урока 17."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Результат соответствует учебным данным\", function () {",
+                  "  pm.expect(pm.response.json()).to.deep.equal([{\"chat_id\":10,\"chat_name\":\"Общий\",\"invitation_count\":3}]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Ожидаемый ответ на исходных данных",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishable_key}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/rest/v1/chat_invitation_stats?select=*&invitation_count=gte.2&order=invitation_count.desc,chat_id.asc",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "chat_invitation_stats"
+                  ],
+                  "query": [
+                    {
+                      "key": "select",
+                      "value": "*"
+                    },
+                    {
+                      "key": "invitation_count",
+                      "value": "gte.2"
+                    },
+                    {
+                      "key": "order",
+                      "value": "invitation_count.desc,chat_id.asc"
+                    }
+                  ]
+                },
+                "description": "Решение самостоятельной практики. Открывать после СР1–СР3; нужны соответствующие представления и четыре исходных приглашения урока 17."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"chat_id\": 10,\n    \"chat_name\": \"Общий\",\n    \"invitation_count\": 3\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "СР2. Чаты без приглашений",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rest/v1/chat_invitation_stats?select=*&invitation_count=eq.0&order=chat_id.asc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "chat_invitation_stats"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "*"
+                },
+                {
+                  "key": "invitation_count",
+                  "value": "eq.0"
+                },
+                {
+                  "key": "order",
+                  "value": "chat_id.asc"
+                }
+              ]
+            },
+            "description": "Решение самостоятельной практики. Открывать после СР1–СР3; нужны соответствующие представления и четыре исходных приглашения урока 17."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Результат соответствует учебным данным\", function () {",
+                  "  pm.expect(pm.response.json()).to.deep.equal([{\"chat_id\":12,\"chat_name\":\"Новый чат\",\"invitation_count\":0}]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Ожидаемый ответ на исходных данных",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishable_key}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/rest/v1/chat_invitation_stats?select=*&invitation_count=eq.0&order=chat_id.asc",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "chat_invitation_stats"
+                  ],
+                  "query": [
+                    {
+                      "key": "select",
+                      "value": "*"
+                    },
+                    {
+                      "key": "invitation_count",
+                      "value": "eq.0"
+                    },
+                    {
+                      "key": "order",
+                      "value": "chat_id.asc"
+                    }
+                  ]
+                },
+                "description": "Решение самостоятельной практики. Открывать после СР1–СР3; нужны соответствующие представления и четыре исходных приглашения урока 17."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"chat_id\": 12,\n    \"chat_name\": \"Новый чат\",\n    \"invitation_count\": 0\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "СР3. Общее представление и порог ноль",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rest/v1/chat_invitation_stats?select=*&invitation_count=gte.0&order=chat_id.asc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "chat_invitation_stats"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "*"
+                },
+                {
+                  "key": "invitation_count",
+                  "value": "gte.0"
+                },
+                {
+                  "key": "order",
+                  "value": "chat_id.asc"
+                }
+              ]
+            },
+            "description": "Решение самостоятельной практики. Открывать после СР1–СР3; нужны соответствующие представления и четыре исходных приглашения урока 17."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Результат соответствует учебным данным\", function () {",
+                  "  pm.expect(pm.response.json()).to.deep.equal([{\"chat_id\":10,\"chat_name\":\"Общий\",\"invitation_count\":3},{\"chat_id\":11,\"chat_name\":\"Игры\",\"invitation_count\":1},{\"chat_id\":12,\"chat_name\":\"Новый чат\",\"invitation_count\":0}]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Ожидаемый ответ на исходных данных",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishable_key}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/rest/v1/chat_invitation_stats?select=*&invitation_count=gte.0&order=chat_id.asc",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "chat_invitation_stats"
+                  ],
+                  "query": [
+                    {
+                      "key": "select",
+                      "value": "*"
+                    },
+                    {
+                      "key": "invitation_count",
+                      "value": "gte.0"
+                    },
+                    {
+                      "key": "order",
+                      "value": "chat_id.asc"
+                    }
+                  ]
+                },
+                "description": "Решение самостоятельной практики. Открывать после СР1–СР3; нужны соответствующие представления и четыре исходных приглашения урока 17."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"chat_id\": 10,\n    \"chat_name\": \"Общий\",\n    \"invitation_count\": 3\n  },\n  {\n    \"chat_id\": 11,\n    \"chat_name\": \"Игры\",\n    \"invitation_count\": 1\n  },\n  {\n    \"chat_id\": 12,\n    \"chat_name\": \"Новый чат\",\n    \"invitation_count\": 0\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "СР3. HAVING остаётся при пороге ноль",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rest/v1/frequent_invitation_chats?select=*&invitation_count=gte.0&order=chat_id.asc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "frequent_invitation_chats"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "*"
+                },
+                {
+                  "key": "invitation_count",
+                  "value": "gte.0"
+                },
+                {
+                  "key": "order",
+                  "value": "chat_id.asc"
+                }
+              ]
+            },
+            "description": "Решение самостоятельной практики. Открывать после СР1–СР3; нужны соответствующие представления и четыре исходных приглашения урока 17."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Результат соответствует учебным данным\", function () {",
+                  "  pm.expect(pm.response.json()).to.deep.equal([{\"chat_id\":10,\"chat_name\":\"Общий\",\"invitation_count\":3}]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Ожидаемый ответ на исходных данных",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishable_key}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/rest/v1/frequent_invitation_chats?select=*&invitation_count=gte.0&order=chat_id.asc",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "frequent_invitation_chats"
+                  ],
+                  "query": [
+                    {
+                      "key": "select",
+                      "value": "*"
+                    },
+                    {
+                      "key": "invitation_count",
+                      "value": "gte.0"
+                    },
+                    {
+                      "key": "order",
+                      "value": "chat_id.asc"
+                    }
+                  ]
+                },
+                "description": "Решение самостоятельной практики. Открывать после СР1–СР3; нужны соответствующие представления и четыре исходных приглашения урока 17."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"chat_id\": 10,\n    \"chat_name\": \"Общий\",\n    \"invitation_count\": 3\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "СР3. Минимум четыре приглашения",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/rest/v1/chat_invitation_stats?select=*&invitation_count=gte.4&order=chat_id.asc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rest",
+                "v1",
+                "chat_invitation_stats"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "*"
+                },
+                {
+                  "key": "invitation_count",
+                  "value": "gte.4"
+                },
+                {
+                  "key": "order",
+                  "value": "chat_id.asc"
+                }
+              ]
+            },
+            "description": "Решение самостоятельной практики. Открывать после СР1–СР3; нужны соответствующие представления и четыре исходных приглашения урока 17."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Статус 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Результат соответствует учебным данным\", function () {",
+                  "  pm.expect(pm.response.json()).to.deep.equal([]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Ожидаемый ответ на исходных данных",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "apikey",
+                    "value": "{{publishable_key}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/rest/v1/chat_invitation_stats?select=*&invitation_count=gte.4&order=chat_id.asc",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "rest",
+                    "v1",
+                    "chat_invitation_stats"
+                  ],
+                  "query": [
+                    {
+                      "key": "select",
+                      "value": "*"
+                    },
+                    {
+                      "key": "invitation_count",
+                      "value": "gte.4"
+                    },
+                    {
+                      "key": "order",
+                      "value": "chat_id.asc"
+                    }
+                  ]
+                },
+                "description": "Решение самостоятельной практики. Открывать после СР1–СР3; нужны соответствующие представления и четыре исходных приглашения урока 17."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[]"
             }
           ]
         }

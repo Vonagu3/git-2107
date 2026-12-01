@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Git-тренажёр</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="quiz.css?v=20261201161251">
+<link rel="stylesheet" href="quiz.css?v=20261201172831">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -3392,18 +3392,19 @@ add column имя_столбца тип;</code></pre>
 
 <h1>Занятие 18 — получаем результаты SQL через представления</h1>
 
-<nav class="lesson-links" aria-label="Разделы занятия 18"><a href="#views-setup">Подготовка</a><a href="#views-data">Данные</a><a href="#views-r1">Первое представление</a><a href="#views-reading">Фильтры</a><a href="#views-experiment">Опыт с ником</a><a href="#views-s1">Подсчёты</a><a href="#views-f1">HAVING</a><a href="#views-final">Итог</a><a href="#views-homework">Домашка</a><a href="#views-bonus">Бонусы</a></nav>
+<nav class="lesson-links" aria-label="Разделы занятия 18"><a href="#views-independent">Самостоятельная практика · 30 мин</a><a href="#views-setup">Подготовка</a><a href="#views-data">Данные</a><a href="#views-r1">Первое представление</a><a href="#views-reading">Фильтры</a><a href="#views-experiment">Опыт с ником</a><a href="#views-s1">Подсчёты</a><a href="#views-f1">HAVING</a><a href="#views-final">Итог</a><a href="#views-homework">Домашка</a><a href="#views-bonus">Бонусы</a></nav>
 
 <p><a class="btn" href="files/lesson18/Практика.md" download>Скачать практику</a><a class="btn" href="files/lesson18/Проверка_базы.sql" download>Скачать проверку базы</a><a class="btn" href="files/lesson18/Урок_18.postman_environment.json" download>Скачать окружение Postman</a></p>
 
 <p>Сегодня приложению нужны ники участников, названия чатов и подсчёты. Мы составим SQL-запросы, сохраним их определения как представления и прочитаем результаты в Postman.</p>
 <p>Работайте в своей учебной базе занятия 17. Перед каждым запросом запишите ожидаемый результат; после — сравните с ответом. SQL выполняем в SQL Editor, HTTP-запросы отправляем из Postman.</p>
+<p>Сначала разбираем приёмы на участниках чатов вместе с преподавателем и выполняем короткие упражнения по образцу. Затем — отдельные <strong>30 минут самостоятельной практики СР1–СР3 на приглашениях</strong>: условия даны, а SQL, определения представлений и GET-запросы вы составляете сами.</p>
 
 
 <section id="views-setup" class="level2">
 <h2>Подготовка</h2>
 <ol type="1">
-<li>Выполните целиком <a href="files/lesson18/Проверка_базы.sql" download>Проверку базы</a>. Она ничего не меняет. Ожидаются 4 пользователя, 3 чата, 4 участия, доступные учебному клиенту. При ошибке обратитесь к преподавателю; заново запускать стартовый скрипт урока 17 в этой базе не нужно.</li>
+<li>Выполните целиком <a href="files/lesson18/Проверка_базы.sql" download>Проверку базы</a>. Она ничего не меняет. Ожидаются 4 пользователя, 3 чата, 4 участия и 4 приглашения, доступные учебному клиенту. При ошибке обратитесь к преподавателю; заново запускать стартовый скрипт урока 17 в этой базе не нужно.</li>
 <li>Откройте окружение Postman прошлого занятия. В нём уже есть <code>base_url</code> и <code>publishable_key</code>. Можно импортировать <a href="files/lesson18/Урок_18.postman_environment.json" download>новое пустое окружение</a> и заполнить эти два значения для того же проекта.</li>
 <li>Создайте коллекцию «Мои запросы — урок 18». У запросов выберите Authorization → No Auth. Добавляйте заголовок <code>apikey: {{publishable_key}}</code>. Для <code>GET</code> выбирайте Body → none.</li>
 <li>Проверочный запрос: <code>GET {{base_url}}/rest/v1/chats?select=id,name&amp;order=id.asc</code>. Должны прийти три чата со статусом <code>200</code>.</li>
@@ -3467,6 +3468,49 @@ add column имя_столбца тип;</code></pre>
 </tbody>
 </table></div>
 <p>Таблицы: <code>users(id, nickname)</code>, <code>chats(id, name, description)</code>, <code>chat_members(id, user_id, chat_id, joined_at, role)</code>. В <code>chat_members</code> одна строка соответствует участию одного пользователя в одном чате.</p>
+<p>Для самостоятельной работы понадобится ещё одна знакомая таблица: <code>invitations(id, sender_id, recipient_id, chat_id, sent_at, status)</code>. <code>sender_id</code> — отправитель, <code>recipient_id</code> — получатель; оба ссылаются на <code>users.id</code>. <code>chat_id</code> ссылается на <code>chats.id</code>. Одна строка — одно приглашение.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>id</th>
+<th>sender_id</th>
+<th>recipient_id</th>
+<th>chat_id</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>10</td>
+<td>отклонено</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+<td>10</td>
+<td>принято</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>11</td>
+<td>принято</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1</td>
+<td>3</td>
+<td>10</td>
+<td>ожидает</td>
+</tr>
+</tbody>
+</table></div>
+<p>Это исходные строки для проверки своих прогнозов. Во время самостоятельной работы их не меняем.</p>
 
 </section>
 
@@ -3589,7 +3633,28 @@ notify pgrst, &#39;reload schema&#39;;</code></pre></div>
 <h2>Э1 — проверяем связь с исходной таблицей</h2>
 <ol type="1">
 <li>Прочитайте <code>users</code> с фильтром <code>id=eq.1</code>. В исходных данных ник — «Лис».</li>
-<li>Отправьте запрос ниже. Это изменение строки исходной таблицы <code>users</code>.</li>
+<li>Выберите <code>PATCH</code>, адрес <code>{{base_url}}/rest/v1/users?id=eq.1</code>. Во вкладке <strong>Headers</strong> оставьте <code>apikey</code> и добавьте две отдельные строки:</li>
+</ol>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Content-Type</code></td>
+<td><code>application/json</code></td>
+</tr>
+<tr>
+<td><code>Prefer</code></td>
+<td><code>return=representation</code></td>
+</tr>
+</tbody>
+</table></div>
+<ol start="3" type="1">
+<li>Во вкладке <strong>Body → raw → JSON</strong> введите только <code>{"nickname":"Лис_18"}</code>. Если Postman уже добавил <code>Content-Type</code> автоматически, второй такой заголовок не нужен. Нажмите Send. Полная запись запроса ниже показывает метод, заголовки и тело; целиком в Body её не вставляем.</li>
 </ol>
 <pre class="cmd http"><code>PATCH /rest/v1/users?id=eq.1
 apikey: {{publishable_key}}
@@ -3597,7 +3662,7 @@ Content-Type: application/json
 Prefer: return=representation
 
 {&quot;nickname&quot;:&quot;Лис_18&quot;}</code></pre>
-<ol start="3" type="1">
+<ol start="4" type="1">
 <li>Повторите <code>GET /rest/v1/chat_roster?select=nickname,chat_name&amp;user_id=eq.1&amp;order=chat_id.asc</code>. Сколько строк содержат новый ник?</li>
 <li>Тем же <code>PATCH</code>, с тем же фильтром <code>id=eq.1</code>, верните тело <code>{"nickname":"Лис"}</code>. Повторите чтение <code>users</code> и <code>chat_roster</code>.</li>
 </ol>
@@ -3690,6 +3755,68 @@ GET /rest/v1/active_chats?select=*&amp;member_count=gte.0&amp;order=chat_id.asc<
 
 </section>
 
+<section id="views-independent" class="level2">
+<h2>Самостоятельная практика — приглашения</h2>
+<p><strong>30 минут, каждый работает в своей базе.</strong> Нужно подготовить данные для экрана приглашений и отчёта по чатам. Преподаватель показывает условия; SQL и адреса API-запросов вы пишете самостоятельно. Можно пользоваться своими записями и примерами предыдущих блоков.</p>
+<p>Для каждого представления сначала проверьте свой SQL в SQL Editor, затем создайте <code>VIEW</code> и прочитайте его через Postman. Сохраните <code>security_invoker = true</code>, настройте чтение и обновите описание схемы по образцу Р2. Исходные таблицы и строки сохраняйте.</p>
+<article class="card student-task" id="views-sp1"><h3>СР1 — список приглашений</h3><p>Создайте <code>invitation_details</code>. Одна строка результата должна соответствовать одному приглашению любого статуса.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Колонка представления</th>
+<th>Что показывает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>invitation_id</code></td>
+<td>Номер приглашения</td>
+</tr>
+<tr>
+<td><code>chat_id</code></td>
+<td>Номер чата</td>
+</tr>
+<tr>
+<td><code>chat_name</code></td>
+<td>Название чата</td>
+</tr>
+<tr>
+<td><code>recipient_id</code></td>
+<td>Номер получателя</td>
+</tr>
+<tr>
+<td><code>recipient_nickname</code></td>
+<td>Ник получателя</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>Статус приглашения</td>
+</tr>
+</tbody>
+</table></div>
+<p>Через API получите сначала все строки, сортируя по номеру приглашения. Затем получите только ожидающие приглашения: в ответе нужны название чата и ник получателя. Фильтр статуса задайте в запросе Postman, сохранив в самом представлении все статусы.</p>
+<p>До отправки запишите, кто и в какой чат должен попасть во второй ответ. Объясните, как вы отличили получателя от отправителя.</p>
+</article><article class="card student-task" id="views-sp2"><h3>СР2 — сколько приглашений у каждого чата</h3><p>Создайте <code>chat_invitation_stats</code> с колонками <code>chat_id,chat_name,invitation_count</code>. Нужны все чаты, включая чаты без приглашений. Считаем каждое приглашение любого статуса; повторное приглашение одному человеку — отдельная строка.</p>
+<p>Составьте три API-запроса:</p>
+<ol type="1">
+<li>Все чаты с количеством приглашений, сортировка по <code>chat_id</code>.</li>
+<li>Чаты минимум с двумя приглашениями, сортировка по количеству по убыванию, при равенстве — по <code>chat_id</code>.</li>
+<li>Чаты без приглашений.</li>
+</ol>
+<p>В каждом ответе выведите все три колонки. До запросов посчитайте ожидаемые значения по исходной таблице. Объясните, как ваше представление учитывает чат без приглашений.</p>
+</article><article class="card student-task" id="views-sp3"><h3>СР3 — условие внутри представления</h3><p>Создайте <code>frequent_invitation_chats</code> с теми же тремя колонками. В определение должен входить SQL с <code>HAVING</code>, оставляющий только чаты минимум с двумя приглашениями.</p>
+<p>Через API запросите и <code>chat_invitation_stats</code>, и <code>frequent_invitation_chats</code> с одинаковым условием: количество приглашений не меньше нуля. В обоих ответах выведите все поля, сортируйте по <code>chat_id</code>. Предскажите и объясните различие результатов.</p>
+<p>Ещё одним запросом найдите в <code>chat_invitation_stats</code> чаты минимум с четырьмя приглашениями. Объясните, что означает полученный статус и тело ответа.</p>
+</article><h3>Что показать преподавателю</h3><ul>
+<li><code>views_independent.sql</code>: три определения представлений и команды доступа.</li>
+<li>Восемь сохранённых GET-запросов: два из СР1, три из СР2 и три из СР3.</li>
+<li>Для каждого запроса — прогноз, статус и фактический JSON. Ключ в отчёт не включайте.</li>
+<li>Объяснение двух случаев: чат существует, но приглашений у него ноль; подходящих чатов в результате нет.</li>
+</ul>
+<p>Работа завершена, когда ваши SQL-результаты и ответы API совпадают, пустой чат обработан по условию, а разницу фильтра в API и <code>HAVING</code> вы можете объяснить на своих результатах.</p>
+
+</section>
+
 <section id="views-final" class="level2 card student-task">
 <h2>Выходное задание</h2>
 <p>Самостоятельно получите из <code>chat_stats</code> только <code>chat_name,member_count</code> для чатов без участников. Покажите метод, ресурс, фильтр, статус и JSON. Объясните, почему в ответе есть строка и почему такой чат исключён из <code>active_chats</code>.</p>
@@ -3718,9 +3845,9 @@ GET /rest/v1/active_chats?select=*&amp;member_count=gte.0&amp;order=chat_id.asc<
 
 </main>
 
-<script src="live.js?v=20261201161251"></script>
-<script src="quiz.js?v=20261201161251"></script>
-<script src="engine.js?v=20261201161251"></script>
+<script src="live.js?v=20261201172831"></script>
+<script src="quiz.js?v=20261201172831"></script>
+<script src="engine.js?v=20261201172831"></script>
 <script>
 (function () {
   "use strict";

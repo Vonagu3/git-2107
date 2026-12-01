@@ -1,6 +1,6 @@
 -- Урок 18. Преподавателю: открывать блоки после попытки учеников.
 -- Предварительно выполнить Проверка_базы.sql в учебном проекте урока 17.
--- Файл создаёт/обновляет только шесть перечисленных учебных представлений.
+-- Файл создаёт/обновляет только девять перечисленных учебных представлений.
 -- Исходные таблицы и строки сохраняются. Все представления читаются ролью anon.
 -- Каждый блок выполняется отдельно, после создания повторяем его GET в Postman.
 
@@ -51,6 +51,55 @@ having count(cm.id) >= 2;
 
 revoke all on public.active_chats from public, anon, authenticated;
 grant select on public.active_chats to anon;
+notify pgrst, 'reload schema';
+
+-- СР1. Самостоятельная практика: приглашение, получатель и чат.
+create or replace view public.invitation_details
+with (security_invoker = true) as
+select
+  i.id as invitation_id,
+  c.id as chat_id,
+  c.name as chat_name,
+  u.id as recipient_id,
+  u.nickname as recipient_nickname,
+  i.status
+from public.invitations as i
+join public.users as u on u.id = i.recipient_id
+join public.chats as c on c.id = i.chat_id;
+
+revoke all on public.invitation_details from public, anon, authenticated;
+grant select on public.invitation_details to anon;
+notify pgrst, 'reload schema';
+
+-- СР2. Каждое приглашение считаем отдельно; пустые чаты сохраняем.
+create or replace view public.chat_invitation_stats
+with (security_invoker = true) as
+select
+  c.id as chat_id,
+  c.name as chat_name,
+  count(i.id) as invitation_count
+from public.chats as c
+left join public.invitations as i on i.chat_id = c.id
+group by c.id, c.name;
+
+revoke all on public.chat_invitation_stats from public, anon, authenticated;
+grant select on public.chat_invitation_stats to anon;
+notify pgrst, 'reload schema';
+
+-- СР3. Отбор групп входит в определение представления.
+create or replace view public.frequent_invitation_chats
+with (security_invoker = true) as
+select
+  c.id as chat_id,
+  c.name as chat_name,
+  count(i.id) as invitation_count
+from public.chats as c
+left join public.invitations as i on i.chat_id = c.id
+group by c.id, c.name
+having count(i.id) >= 2;
+
+revoke all on public.frequent_invitation_chats from public, anon, authenticated;
+grant select on public.frequent_invitation_chats to anon;
 notify pgrst, 'reload schema';
 
 -- Д1. Домашка: пользователи, включая тех, кто не состоит ни в одном чате.
