@@ -2,7 +2,21 @@
 -- Предварительно выполнить Проверка_базы.sql в учебном проекте урока 17.
 -- Файл создаёт/обновляет только девять перечисленных учебных представлений.
 -- Исходные таблицы и строки сохраняются. Все представления читаются ролью anon.
--- Каждый блок выполняется отдельно, после создания повторяем его GET в Postman.
+-- Р1 выполняется в SQL Editor. Блоки представлений выполняются отдельно,
+-- после создания повторяем соответствующий GET в Postman.
+
+-- Р1. Соединяем исходные таблицы; представление создавать не требуется.
+select
+  cm.id as membership_id,
+  u.id as user_id,
+  u.nickname,
+  c.id as chat_id,
+  c.name as chat_name,
+  cm.role
+from public.chat_members as cm
+join public.users as u on u.id = cm.user_id
+join public.chats as c on c.id = cm.chat_id
+order by cm.id;
 
 -- Р2. Список участий с никами и названиями чатов.
 create or replace view public.chat_roster

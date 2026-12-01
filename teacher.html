@@ -7,7 +7,7 @@
 <title>Руководителю · git-тренажёр</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="quiz.css?v=20261201173330">
+<link rel="stylesheet" href="quiz.css?v=20261201175915">
 <style>
 :root {
   --bg: #f6f5f1; --panel: #ffffff; --ink: #1d1f23; --muted: #62666e; --line: #dedbd2;
@@ -3025,7 +3025,69 @@ Postman ← JSON с никами, чатами и ролями</code></pre>
 </table></div>
 <p>Начните с <code>chat_members</code>, присоедините <code>users</code> и <code>chats</code>. Для проверки отсортируйте по идентификатору участия. До выполнения объясните, сколько строк ожидаете и почему Лис встретится больше одного раза.</p>
 <p>Проверьте результат с соседом. Есть ли здесь строка для «Нового чата»? Что обозначает одна строка именно этого запроса?</p>
+<details class="lesson-answer" id="l18-r1-answer"><summary>SQL для Р1 — соединяем таблицы</summary>
+<p>Выполните этот запрос целиком в SQL Editor. Он сразу выводит результат соединения трёх исходных таблиц; создание представления для Р1 не требуется.</p>
+<div class="quiz-sql"><p><button type="button" class="btn" data-copy-sql>Скопировать SQL</button></p><pre class="sql"><code>select
+  cm.id as membership_id,
+  u.id as user_id,
+  u.nickname,
+  c.id as chat_id,
+  c.name as chat_name,
+  cm.role
+from public.chat_members as cm
+join public.users as u on u.id = cm.user_id
+join public.chats as c on c.id = cm.chat_id
+order by cm.id;</code></pre></div>
+<p>Ожидаемый результат на исходных данных:</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>membership_id</th>
+<th>user_id</th>
+<th>nickname</th>
+<th>chat_id</th>
+<th>chat_name</th>
+<th>role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>Лис</td>
+<td>10</td>
+<td>Общий</td>
+<td>администратор</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>Сова</td>
+<td>11</td>
+<td>Игры</td>
+<td>администратор</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2</td>
+<td>Сова</td>
+<td>10</td>
+<td>Общий</td>
+<td>модератор</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1</td>
+<td>Лис</td>
+<td>11</td>
+<td>Игры</td>
+<td>участник</td>
+</tr>
+</tbody>
+</table></div>
+<p>Начинаем с <code>chat_members</code>: одна строка соответствует одному участию. По <code>cm.user_id</code> находим пользователя, по <code>cm.chat_id</code> — чат. Лис встречается дважды, потому что состоит в двух чатах. «Новый чат» отсутствует: для него ещё нет строки в <code>chat_members</code>.</p>
 
+</details>
 </article><article class="lesson-exercise" id="l18-r2"><h4>Р2. Создаём первое представление</h4>
 <p>После сверки Р1 выполните этот блок в SQL Editor:</p>
 <div class="quiz-sql"><p><button type="button" class="btn" data-copy-sql>Скопировать SQL</button></p><pre class="sql"><code>create or replace view public.chat_roster
@@ -3052,7 +3114,7 @@ notify pgrst, &#39;reload schema&#39;;</code></pre></div>
 <pre class="http"><code>GET /rest/v1/chat_roster?select=*&amp;order=membership_id.asc</code></pre>
 <p>Сравните значения SQL-результата и JSON. Теперь путь указывает на представление, а поля в <code>select</code> — на его колонки. Запрос через API остаётся методом <code>GET</code>.</p>
 <details class="lesson-answer" id="l18-roster-answer"><summary>Ожидаемый результат и объяснение</summary>
-<p>SQL из блока Р2 <a href="files/lesson18/Практика.md" download>ученической практики</a> создаёт <code>chat_roster</code>. Для Р1 используется его <code>SELECT</code> без обёртки создания, с <code>order by cm.id</code> в конце.</p>
+<p>SQL из блока Р2 <a href="files/lesson18/Практика.md" download>ученической практики</a> сохраняет запрос соединения в представлении <code>chat_roster</code>. Сравните результат его чтения с четырьмя строками Р1; порядок задаём отдельно в запросе чтения.</p>
 <p><code>GET /rest/v1/chat_roster?select=*&amp;order=membership_id.asc</code>:</p>
 <pre class="json"><code>[
   {&quot;membership_id&quot;:1,&quot;user_id&quot;:1,&quot;nickname&quot;:&quot;Лис&quot;,&quot;chat_id&quot;:10,&quot;chat_name&quot;:&quot;Общий&quot;,&quot;role&quot;:&quot;администратор&quot;},
@@ -3748,9 +3810,9 @@ notify pgrst, &#39;reload schema&#39;;</code></pre></div>
 
 </div>
 </main>
-<script src="quiz.js?v=20261201173330"></script>
-<script src="engine.js?v=20261201173330"></script>
-<script src="teacher.js?v=20261201173330"></script>
+<script src="quiz.js?v=20261201175915"></script>
+<script src="engine.js?v=20261201175915"></script>
+<script src="teacher.js?v=20261201175915"></script>
 <script type="module" src="answer-diagrams.js"></script>
 <script src="answer-sql.js"></script>
 </body>
