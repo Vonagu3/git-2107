@@ -7,7 +7,7 @@
 <title>Руководителю · git-тренажёр</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="quiz.css?v=20261205004559">
+<link rel="stylesheet" href="quiz.css?v=20261205005603">
 <style>
 :root {
   --bg: #f6f5f1; --panel: #ffffff; --ink: #1d1f23; --muted: #62666e; --line: #dedbd2;
@@ -4709,6 +4709,15 @@ Content-Type: application/json</code></pre>
 </ul>
 <p>Скопируйте <strong>значение</strong> access_token целиком, без кавычек, в <code>lis_token</code>. Это длинная строка; не копируйте весь JSON ответа.</p>
 <p>Ответьте устно: где мы ввели пароль? Почему POST здесь не создаёт новое приглашение?</p>
+<details class="lesson-answer" id="l19-r1-answer"><summary>Ответ: где передаётся пароль и что делает этот POST</summary>
+<p><strong>Где мы ввели пароль?</strong></p>
+<p>При создании аккаунта Лиса задали ему пароль в Supabase. Затем записали этот пароль в переменную окружения <code>lis_password</code> в Postman. В запросе входа открыли <strong>Body → raw → JSON</strong> и указали поле <code>"password": "{{lis_password}}"</code>. Postman подставляет значение переменной и отправляет пароль <strong>в теле запроса входа</strong> вместе с email. Для Совы используются её переменные.</p>
+<p>В дальнейших GET-запросах передаём полученный <code>access_token</code> в заголовке <code>Authorization: Bearer ...</code>; пароль туда не подставляем.</p>
+<p><strong>Почему POST здесь не создаёт новое приглашение?</strong></p>
+<p>Запрос направлен на <code>/auth/v1/token?grant_type=password</code>. Этот адрес относится к Supabase Auth: сервер проверяет email и пароль и при успешном входе выдаёт токены сессии. Таблица <code>invitations</code> в этой операции не пополняется.</p>
+<p>Действие API определяется <strong>методом вместе с адресом запроса</strong>. POST сам по себе не означает «создать приглашение» или «вставить строку в таблицу». Создание приглашения через табличный API потребовало бы другого адреса — <code>POST /rest/v1/invitations</code>, тела с данными приглашения и разрешения на запись. В этом уроке клиентам выдано только чтение.</p>
+<p>Короткий ответ ученика: «Пароль отправили в JSON запроса входа. POST обращается к службе Auth и получает токен; к таблице приглашений этот запрос не обращается».</p>
+</details>
 <p>Если получили ошибку входа, проверьте данные с преподавателем. Не пытайтесь исправить её административным ключом.</p>
 </section>
 <section id="l19-practice-section-9" class="level3">
@@ -4914,6 +4923,16 @@ using (
 </section>
 </details>
 <details class="lesson-answer" id="l19-answers"><summary>Ответы и результаты · открывать после попытки учеников</summary><p>Открывать самостоятельный блок после попытки учеников. Все результаты ниже предполагают исходные четыре приглашения и подготовку урока 19.</p>
+<section id="l19-answers-r1" class="level3">
+<h3>Р1 — ответы на устные вопросы</h3>
+<p><strong>Где мы ввели пароль?</strong></p>
+<p>При создании аккаунта Лиса задали ему пароль в Supabase. Затем записали этот пароль в переменную окружения <code>lis_password</code> в Postman. В запросе входа открыли <strong>Body → raw → JSON</strong> и указали поле <code>"password": "{{lis_password}}"</code>. Postman подставляет значение переменной и отправляет пароль <strong>в теле запроса входа</strong> вместе с email. Для Совы используются её переменные.</p>
+<p>В дальнейших GET-запросах передаём полученный <code>access_token</code> в заголовке <code>Authorization: Bearer ...</code>; пароль туда не подставляем.</p>
+<p><strong>Почему POST здесь не создаёт новое приглашение?</strong></p>
+<p>Запрос направлен на <code>/auth/v1/token?grant_type=password</code>. Этот адрес относится к Supabase Auth: сервер проверяет email и пароль и при успешном входе выдаёт токены сессии. Таблица <code>invitations</code> в этой операции не пополняется.</p>
+<p>Действие API определяется <strong>методом вместе с адресом запроса</strong>. POST сам по себе не означает «создать приглашение» или «вставить строку в таблицу». Создание приглашения через табличный API потребовало бы другого адреса — <code>POST /rest/v1/invitations</code>, тела с данными приглашения и разрешения на запись. В этом уроке клиентам выдано только чтение.</p>
+<p>Короткий ответ ученика: «Пароль отправили в JSON запроса входа. POST обращается к службе Auth и получает токен; к таблице приглашений этот запрос не обращается».</p>
+</section>
 <section id="l19-answer-section-1" class="level3">
 <h3>Общий разбор</h3>
 <p>До политики Р3 GET таблицы <code>invitations</code> без входа, под Лисом и под Совой возвращает <code>200 []</code>. SELECT выдан, RLS включён, подходящей политики нет. SQL Editor владельца продолжает видеть все четыре строки.</p>
@@ -5233,9 +5252,9 @@ commit;
 
 </div>
 </main>
-<script src="quiz.js?v=20261205004559"></script>
-<script src="engine.js?v=20261205004559"></script>
-<script src="teacher.js?v=20261205004559"></script>
+<script src="quiz.js?v=20261205005603"></script>
+<script src="engine.js?v=20261205005603"></script>
+<script src="teacher.js?v=20261205005603"></script>
 <script type="module" src="answer-diagrams.js"></script>
 <script src="answer-sql.js"></script>
 </body>
