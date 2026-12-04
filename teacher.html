@@ -7,7 +7,7 @@
 <title>Руководителю · git-тренажёр</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="quiz.css?v=20261205003700">
+<link rel="stylesheet" href="quiz.css?v=20261205004559">
 <style>
 :root {
   --bg: #f6f5f1; --panel: #ffffff; --ink: #1d1f23; --muted: #62666e; --line: #dedbd2;
@@ -3839,9 +3839,9 @@ notify pgrst, &#39;reload schema&#39;;</code></pre></div>
 <!-- ================= ЗАНЯТИЕ 19: ВХОД И ДОСТУП ================= -->
 <section class="tab" id="tab-l19">
 <h2 id="l19-plan">Занятие 19 — вход пользователей и права на чтение через API</h2>
-<nav class="links" aria-label="Материалы занятия 19"><a href="#l19-plan">План</a><a href="#l19-schedule">120 минут</a><a href="#l19-setup">Подготовка</a><a href="#l19-rls">Правило RLS</a><a href="#l19-independent">Самостоятельная работа</a><a href="#l19-practice">Ученическая практика</a><a href="#l19-answers">Ответы</a><a href="#l19-sql-check">Проверка SQL</a></nav>
-<div class="links"><a href="index.html#access" target="_blank" rel="noopener">Страница учеников · Вход и доступ</a><a class="btn" href="files/lesson19/План_урока.md" download>План урока</a><a class="btn" href="files/lesson19/Практика.md" download>Практика ученикам</a><a class="btn" href="files/lesson19/Подготовка_Supabase.md" download>Подготовка Supabase</a><a class="btn" href="files/lesson19/Ответы.md" download>Ответы</a><a class="btn" href="files/lesson19/Урок_19.postman_environment.json" download>Окружение Postman</a></div>
-<p>120 минут, включая перерыв 5 минут. Продолжаем знакомую БД чатов из занятий 17–18: SQL Editor, Supabase Auth и Postman. Каждый работает в своём подготовленном учебном проекте. Новые проекты и новую предметную область на этом занятии не вводим.</p>
+<nav class="links" aria-label="Материалы занятия 19"><a href="#l19-plan">План</a><a href="#l19-schedule">120 минут</a><a href="#l19-setup">Подготовка</a><a href="#l19-sql-create">База с нуля</a><a href="#l19-rls">Правило RLS</a><a href="#l19-independent">Самостоятельная работа</a><a href="#l19-practice">Ученическая практика</a><a href="#l19-answers">Ответы</a><a href="#l19-sql-check">Проверка SQL</a></nav>
+<div class="links"><a href="index.html#access" target="_blank" rel="noopener">Страница учеников · Вход и доступ</a><a class="btn" href="files/lesson19/Создать_базу_с_данными.sql" download>Создать базу с данными</a><a class="btn" href="files/lesson19/Подготовка_базы.sql" download>Настройка доступа</a><a class="btn" href="files/lesson19/План_урока.md" download>План урока</a><a class="btn" href="files/lesson19/Практика.md" download>Практика ученикам</a><a class="btn" href="files/lesson19/Подготовка_Supabase.md" download>Подготовка Supabase</a><a class="btn" href="files/lesson19/Ответы.md" download>Ответы</a><a class="btn" href="files/lesson19/Урок_19.postman_environment.json" download>Окружение Postman</a></div>
+<p>120 минут, включая перерыв 5 минут. Работаем со знакомой БД чатов из занятий 17–18: SQL Editor, Supabase Auth и Postman. Каждый использует свой подготовленный учебный проект: прежнюю базу или её учебный вариант, созданный с нуля по приложенному скрипту.</p>
 <p>Главная задача: один GET-запрос под разными аккаунтами возвращает разные приглашения. Ученик понимает, почему смена фильтра в URL не даёт доступ к чужим строкам.</p>
 <p>Материалы: <a href="files/lesson19/Практика.md" download>Практика</a> — ученикам; <a href="files/lesson19/Подготовка_Supabase.md" download>Подготовка Supabase</a>, <a href="files/lesson19/Ответы.md" download>Ответы</a> и <a href="files/lesson19/Проверка_доступа.sql" download>Проверка доступа</a> — преподавателю. Готовый SQL политики есть в <a href="files/lesson19/Политика_чтения.sql" download>отдельном файле</a>; открываем его во время общего разбора.</p>
 <section id="l19-background" class="level3">
@@ -3870,6 +3870,7 @@ notify pgrst, &#39;reload schema&#39;;</code></pre></div>
 <section id="l19-preparation" class="level3">
 <h3>Подготовка преподавателя</h3>
 <p>Пройти <a href="files/lesson19/Подготовка_Supabase.md" download>Подготовку</a> до занятия. Создать два подтверждённых тестовых аккаунта в каждом используемом проекте, связать их с Лисом и Совой, проверить вход. Для подготовки ученических проектов можно заранее выдать пошаговую инструкцию; преподаватель проверяет готовность.</p>
+<p>Для нового пустого проекта сначала выполнить <a href="files/lesson19/Создать_базу_с_данными.sql" download>Создать_базу_с_данными.sql</a>: он создаёт четыре таблицы, исходные данные и три нужных представления. Затем создать аккаунты и выполнить <code>Подготовка_базы.sql</code> с их UUID. Для сохранившейся базы занятий 17–18 создание таблиц пропускаем. На ученической странице эти варианты описаны в шаге 0.</p>
 <p>Начальное состояние урока: четыре прежних приглашения существуют; чтение таблицы разрешено роли <code>anon</code> и роли <code>authenticated</code>, но подходящей политики RLS для приглашений ещё нет. Поэтому через API обе роли получают пустой список. Политику получателя добавляем только в Р3.</p>
 <p>Предварительно пройти весь урок на демонстрационной базе и выполнить проверку доступа. Затем вернуть только начальную стадию:</p>
 <div class="quiz-sql"><p><button type="button" class="btn" data-copy-sql>Скопировать SQL</button></p><pre class="sql"><code>drop policy if exists lesson19_invitations_recipient on public.invitations;</code></pre></div>
@@ -3996,10 +3997,11 @@ notify pgrst, &#39;reload schema&#39;;</code></pre></div>
 <p>Следующий шаг на той же БД: принятие приглашения как единое действие — изменение статуса и добавление участника. Это позволит ввести транзакцию и серверную команду.</p>
 </section>
 
-<details class="lesson-answer" id="l19-setup"><summary>Подготовка Supabase и Postman</summary><p>Подготовку выполняют до урока в выделенных учебных проектах занятий 17–18. Для каждого проекта нужны два тестовых аккаунта: Лис и Сова. Преподаватель предварительно проходит весь сценарий в своей демонстрационной базе.</p>
+<details class="lesson-answer" id="l19-setup"><summary>Подготовка Supabase и Postman</summary><p>Подготовку выполняют до урока в выделенном учебном проекте Supabase. Можно продолжить базу занятий 17–18 или создать её с нуля приложенным скриптом. Для каждого проекта нужны два тестовых аккаунта: Лис и Сова. Преподаватель предварительно проходит весь сценарий в своей демонстрационной базе.</p>
 <section id="l19-setup-section-1" class="level3">
-<h3>1. Проверяем базу прошлого занятия</h3>
-<p>При первом переходе с урока 18 выполните его <a href="files/lesson18/Проверка_базы.sql" download>проверку базы</a>. Она ожидает старый открытый доступ <code>anon</code>; <strong>после настройки урока 19 эта проверка уже не подходит</strong>.</p>
+<h3>1. Создаём новую базу или проверяем существующую</h3>
+<p><strong>Новый пустой проект:</strong> выполните целиком <a href="files/lesson19/Создать_базу_с_данными.sql" download>Создать_базу_с_данными.sql</a> в SQL Editor. Файл создаёт четыре таблицы, исходные данные и три нужных представления: <code>invitation_details</code>, <code>chat_invitation_stats</code>, <code>user_chat_stats</code>. Ожидаемые количества строк: 4, 3, 4, 4. При конфликте имён он останавливается без изменения существующих объектов. После ошибки выполните <code>rollback;</code> перед следующей командой. Скрипты уроков 17–18 в этом варианте запускать не нужно. Затем создайте аккаунты по разделу 2 и выполните <code>Подготовка_базы.sql</code> по разделу 3.</p>
+<p><strong>Продолжаем существующую базу:</strong> при первом переходе с урока 18 выполните его <a href="files/lesson18/Проверка_базы.sql" download>проверку базы</a>. Она ожидает старый открытый доступ <code>anon</code>; <strong>после настройки урока 19 или нового стартового скрипта эта проверка уже не подходит</strong>.</p>
 <p>Должны сохраниться:</p>
 <ul>
 <li><code>users</code>: 1 — Лис, 2 — Сова, 3 — Кот, 4 — Волк.</li>
@@ -4007,8 +4009,8 @@ notify pgrst, &#39;reload schema&#39;;</code></pre></div>
 <li>Четыре участия и четыре приглашения из практики урока 18.</li>
 <li><code>invitation_details</code> и <code>chat_invitation_stats</code> из самостоятельной работы урока 18.</li>
 </ul>
-<p>Если этих двух представлений нет, выполните соответствующие блоки <a href="files/lesson18/Решения.sql" download>решений урока 18</a> до подготовки урока 19. Проверьте их колонки по практике. <code>user_chat_stats</code> нужен для короткой проверки прежней домашки; при отсутствии завершите соответствующее задание урока 18.</p>
-<p>Не запускайте заново стартовый скрипт урока 17 в существующей базе. Подготовка нового урока сохраняет строки, добавляет связь с аккаунтом и меняет права.</p>
+<p>Если в существующей базе этих двух представлений нет, выполните соответствующие блоки <a href="files/lesson18/Решения.sql" download>решений урока 18</a> до подготовки урока 19. Проверьте их колонки по практике. <code>user_chat_stats</code> нужен для короткой проверки прежней домашки; при отсутствии завершите соответствующее задание урока 18. Новый стартовый файл уже создаёт все три.</p>
+<p>Порядок для нового проекта: <strong><code>Создать_базу_с_данными.sql</code> → аккаунты Auth → <code>Подготовка_базы.sql</code> → Postman → политика в Р3</strong>. Для сохранившейся БД первый файл пропускаем. Подготовка доступа сохраняет строки, добавляет связь с аккаунтом и меняет права.</p>
 </section>
 <section id="l19-setup-section-2" class="level3">
 <h3>2. Создаём два аккаунта Auth</h3>
@@ -4139,10 +4141,166 @@ Content-Type: application/json
 <section id="l19-setup-section-7" class="level3">
 <h3>Проверка подготовленных материалов</h3>
 <p>04.12.2026 SQL пройден локально на PostgreSQL 19 в PGlite с тестовыми ролями, таблицей аккаунтов и функцией чтения UUID из имитированных claims. Проверены переход 17 → 18 → 19, начальное отсутствие доступа, политика из ученической практики, результаты таблиц и представлений, статистика, запрет изменения привязки через клиентские роли, повторная подготовка и сохранность исходных строк. Дополнительно проверены остановка при неизвестной политике и отказ от VIEW без security_invoker.</p>
+<p>05.12.2026 дополнительно проверен путь с нуля: новый стартовый SQL → тестовые аккаунты → подготовка доступа → политика из практики → все SQL-проверки урока. Проверены исходные количества, статистика, запрет клиентских изменений, отказ при повторном запуске и при совпадении имён с существующей таблицей или представлением. Существующие данные и права после отказа сохраняются.</p>
 <p>Это проверка SQL-части. Живые Supabase Auth, Data API, пароли и HTTP-ответы в этой проверке не использовались; перед занятием нужен прогон раздела 5 на учебном проекте.</p>
 </section>
 </details>
-<details class="lesson-answer" id="l19-sql-setup"><summary>SQL подготовки базы · до занятия</summary><p><a class="btn" href="files/lesson19/Подготовка_базы.sql" download>Скачать SQL</a></p><div class="quiz-sql"><p><button type="button" class="btn" data-copy-sql>Скопировать SQL</button></p><pre class="sql"><code>-- Урок 19. Только для выделенной учебной БД чатов занятий 17–18.
+<details class="lesson-answer" id="l19-sql-create"><summary>SQL создания базы с данными · только для пустого проекта</summary><p><a class="btn" href="files/lesson19/Создать_базу_с_данными.sql" download>Скачать SQL</a></p><div class="quiz-sql"><p><button type="button" class="btn" data-copy-sql>Скопировать SQL</button></p><pre class="sql"><code>-- Урок 19. Создание учебных таблиц и данных с нуля.
+-- Выполнить целиком в SQL Editor НОВОГО учебного проекта Supabase.
+-- Сам проект Supabase и аккаунты Auth создаются отдельно через панель.
+-- Если одно из нужных имён уже занято, скрипт остановится без изменений.
+-- Ничего не удаляет и не пересоздаёт. При ошибке выполните rollback;
+-- перед следующей попыткой, затем исправьте указанную причину.
+--
+-- Порядок:
+-- 1. Этот файл: четыре таблицы, данные и три представления.
+-- 2. Создать аккаунты Лиса и Совы в Authentication → Users.
+-- 3. Вставить их UUID в Подготовка_базы.sql и выполнить этот файл целиком.
+-- 4. На уроке в Р3 добавить политику из Политика_чтения.sql.
+begin;
+
+do $$
+declare
+  object_name text;
+begin
+  if current_setting(&#x27;server_version_num&#x27;)::integer &lt; 150000 then
+    raise exception &#x27;Нужен PostgreSQL 15 или новее для security_invoker.&#x27;;
+  end if;
+  if to_regclass(&#x27;auth.users&#x27;) is null
+     or not exists (select 1 from pg_roles where rolname = &#x27;anon&#x27;)
+     or not exists (select 1 from pg_roles where rolname = &#x27;authenticated&#x27;) then
+    raise exception &#x27;Откройте SQL Editor учебного проекта Supabase: нужны Auth и роли anon/authenticated.&#x27;;
+  end if;
+  foreach object_name in array array[
+    &#x27;users&#x27;, &#x27;chats&#x27;, &#x27;chat_members&#x27;, &#x27;invitations&#x27;,
+    &#x27;invitation_details&#x27;, &#x27;chat_invitation_stats&#x27;, &#x27;user_chat_stats&#x27;
+  ] loop
+    if to_regclass(format(&#x27;public.%I&#x27;, object_name)) is not null then
+      raise exception &#x27;Объект public.% уже существует. Скрипт предназначен для пустой учебной базы; существующие данные не изменены.&#x27;, object_name;
+    end if;
+  end loop;
+end $$;
+
+create table public.users (
+  id integer primary key,
+  nickname text not null,
+  constraint users_nickname_not_empty check (nickname &lt;&gt; &#x27;&#x27;)
+);
+
+create table public.chats (
+  id integer primary key,
+  name text not null,
+  description text
+);
+
+create table public.chat_members (
+  id integer primary key,
+  user_id integer not null references public.users(id),
+  chat_id integer not null references public.chats(id),
+  joined_at timestamp not null,
+  role text not null,
+  unique (user_id, chat_id),
+  constraint chat_members_role_check
+    check (role in (&#x27;администратор&#x27;, &#x27;участник&#x27;, &#x27;модератор&#x27;))
+);
+
+create table public.invitations (
+  id integer primary key,
+  sender_id integer not null references public.users(id),
+  recipient_id integer not null references public.users(id),
+  chat_id integer not null references public.chats(id),
+  sent_at timestamp not null,
+  status text not null default &#x27;ожидает&#x27;
+    check (status in (&#x27;ожидает&#x27;, &#x27;принято&#x27;, &#x27;отклонено&#x27;)),
+  check (sender_id &lt;&gt; recipient_id)
+);
+
+insert into public.users (id, nickname) values
+  (1, &#x27;Лис&#x27;), (2, &#x27;Сова&#x27;), (3, &#x27;Кот&#x27;), (4, &#x27;Волк&#x27;);
+insert into public.chats (id, name, description) values
+  (10, &#x27;Общий&#x27;, &#x27;Общение участников&#x27;), (11, &#x27;Игры&#x27;, null), (12, &#x27;Новый чат&#x27;, null);
+insert into public.chat_members (id, user_id, chat_id, joined_at, role) values
+  (1, 1, 10, &#x27;2026-11-01 12:00&#x27;, &#x27;администратор&#x27;),
+  (2, 2, 11, &#x27;2026-11-01 13:00&#x27;, &#x27;администратор&#x27;),
+  (3, 2, 10, &#x27;2026-11-21 12:05&#x27;, &#x27;модератор&#x27;),
+  (4, 1, 11, &#x27;2026-11-21 13:10&#x27;, &#x27;участник&#x27;);
+insert into public.invitations (id, sender_id, recipient_id, chat_id, sent_at, status) values
+  (1, 1, 2, 10, &#x27;2026-11-20 12:00&#x27;, &#x27;отклонено&#x27;),
+  (2, 1, 2, 10, &#x27;2026-11-21 12:00&#x27;, &#x27;принято&#x27;),
+  (3, 2, 1, 11, &#x27;2026-11-21 13:00&#x27;, &#x27;принято&#x27;),
+  (4, 1, 3, 10, &#x27;2026-11-21 14:00&#x27;, &#x27;ожидает&#x27;);
+
+-- Основная практика: приглашение с получателем и названием чата.
+create view public.invitation_details
+with (security_invoker = true) as
+select
+  i.id as invitation_id,
+  c.id as chat_id,
+  c.name as chat_name,
+  u.id as recipient_id,
+  u.nickname as recipient_nickname,
+  i.status
+from public.invitations as i
+join public.users as u on u.id = i.recipient_id
+join public.chats as c on c.id = i.chat_id;
+
+-- Домашка: все чаты, включая чаты без доступных приглашений.
+create view public.chat_invitation_stats
+with (security_invoker = true) as
+select
+  c.id as chat_id,
+  c.name as chat_name,
+  count(i.id) as invitation_count
+from public.chats as c
+left join public.invitations as i on i.chat_id = c.id
+group by c.id, c.name;
+
+-- Повторение в начале занятия: число чатов у каждого персонажа.
+create view public.user_chat_stats
+with (security_invoker = true) as
+select
+  u.id as user_id,
+  u.nickname,
+  count(cm.id) as chat_count
+from public.users as u
+left join public.chat_members as cm on cm.user_id = u.id
+group by u.id, u.nickname;
+
+alter table public.users enable row level security;
+alter table public.chats enable row level security;
+alter table public.chat_members enable row level security;
+alter table public.invitations enable row level security;
+
+-- Для урока 19 клиентам нужно только чтение.
+revoke all on public.users, public.chats, public.chat_members, public.invitations,
+  public.invitation_details, public.chat_invitation_stats, public.user_chat_stats
+  from public, anon, authenticated;
+grant usage on schema public to anon, authenticated;
+grant select on public.users, public.chats, public.chat_members, public.invitations,
+  public.invitation_details, public.chat_invitation_stats, public.user_chat_stats
+  to anon, authenticated;
+
+create policy lesson19_users_read on public.users
+  for select to anon, authenticated using (true);
+create policy lesson19_chats_read on public.chats
+  for select to anon, authenticated using (true);
+create policy lesson19_members_read on public.chat_members
+  for select to anon, authenticated using (true);
+
+-- Политики invitations пока нет: через API приглашения не видны.
+-- Владелец в SQL Editor видит все четыре исходные строки.
+-- Привязка аккаунтов — Подготовка_базы.sql; правило получателя — этап Р3.
+notify pgrst, &#x27;reload schema&#x27;;
+commit;
+
+select &#x27;users&#x27; as table_name, count(*) as rows from public.users
+union all select &#x27;chats&#x27;, count(*) from public.chats
+union all select &#x27;chat_members&#x27;, count(*) from public.chat_members
+union all select &#x27;invitations&#x27;, count(*) from public.invitations;
+-- Ожидается: users — 4, chats — 3, chat_members — 4, invitations — 4.
+</code></pre></div></details>
+<details class="lesson-answer" id="l19-sql-setup"><summary>SQL подготовки базы · до занятия</summary><p><a class="btn" href="files/lesson19/Подготовка_базы.sql" download>Скачать SQL</a></p><div class="quiz-sql"><p><button type="button" class="btn" data-copy-sql>Скопировать SQL</button></p><pre class="sql"><code>-- Урок 19. Настройка доступа в выделенной учебной БД чатов.
+-- Таблицы должны существовать: из занятий 17–18 либо Создать_базу_с_данными.sql.
 -- ВНИМАНИЕ: меняет права четырёх учебных таблиц и известных VIEW.
 -- Старые данные не удаляет; добавляет users.auth_user_id и две связи с Auth.
 -- Повторный запуск возвращает НАЧАЛО урока: приглашения снова скрыты всем клиентам.
@@ -4160,7 +4318,7 @@ begin
      or to_regclass(&#x27;public.chats&#x27;) is null
      or to_regclass(&#x27;public.chat_members&#x27;) is null
      or to_regclass(&#x27;public.invitations&#x27;) is null then
-    raise exception &#x27;Не найдены Auth или таблицы урока 17. Проверьте учебный проект.&#x27;;
+    raise exception &#x27;Не найдены Auth или учебные таблицы. В новом проекте сначала выполните Создать_базу_с_данными.sql.&#x27;;
   end if;
   if (select count(*) from public.users) &lt;&gt; 4
      or (select count(*) from public.chats) &lt;&gt; 3
@@ -4354,7 +4512,7 @@ using (
 commit;
 </code></pre></div></details>
 <details class="lesson-answer" id="l19-practice"><summary>Практика учеников целиком</summary><p>Сегодня войдём в знакомую БД чатов под двумя пользователями и проверим, почему один запрос возвращает им разные данные.</p>
-<p>Работаем в своём подготовленном учебном проекте занятий 17–18. SQL выполняем в SQL Editor, HTTP-запросы — в Postman. Перед запросом записываем прогноз, после — фактический результат.</p>
+<p>Работаем со знакомой БД чатов: можно продолжить проект занятий 17–18 или создать те же таблицы и данные в новом учебном проекте по шагу 0 ниже. SQL выполняем в SQL Editor, HTTP-запросы — в Postman. Перед запросом записываем прогноз, после — фактический результат.</p>
 <section id="l19-practice-section-1" class="level3">
 <h3>План работы</h3>
 <ol type="1">
@@ -4439,10 +4597,24 @@ commit;
 <p>До отправки запросов выпишите номера приглашений, которые должны быть доступны Лису и Сове после настройки правила. Это ваши прогнозы.</p>
 </section>
 <section id="l19-practice-section-3" class="level3">
-<h3 id="l19-practice-setup-heading">Подготовка</h3>
-<p>Выполните подготовку <strong>до занятия</strong>, в своём учебном проекте занятий 17–18. Для входа нужны два аккаунта Supabase Auth: Лис и Сова. Строка в нашей таблице <code>users</code> сама по себе не является аккаунтом для входа.</p>
-<p><strong>Если преподаватель уже создал оба аккаунта и связал их с персонажами</strong>, используйте выданные им email и пароли и переходите к шагу 3. Если готовите свой проект самостоятельно, начните с шага 1.</p>
-<h4 id="l19-practice-setup-accounts">Шаг 1 — создаём аккаунты Лиса и Совы</h4>
+<h3>Подготовка</h3>
+<p>Выполните подготовку <strong>до занятия</strong>, в своём учебном проекте Supabase. Для входа нужны два аккаунта Supabase Auth: Лис и Сова. Строка в нашей таблице <code>users</code> сама по себе не является аккаунтом для входа.</p>
+<p><strong>Если преподаватель уже подготовил базу, создал оба аккаунта и связал их с персонажами</strong>, используйте выданные им email и пароли и переходите к шагу 3. Если готовите свой проект самостоятельно, начните с шага 0.</p>
+<section id="l19-practice-section-4" class="level4">
+<h4>Шаг 0 — создаём таблицы и данные в пустом проекте</h4>
+<p><strong>Если у вас сохранились таблицы и представления занятий 17–18, пропустите этот шаг</strong> и переходите к аккаунтам в шаге 1.</p>
+<p>Для нового пустого учебного проекта:</p>
+<ol type="1">
+<li>Откройте этот проект в Supabase.</li>
+<li>Скачайте <a href="files/lesson19/Создать_базу_с_данными.sql" download>Создать_базу_с_данными.sql</a>.</li>
+<li>В <strong>SQL Editor</strong> создайте новый запрос, вставьте <strong>весь файл</strong> и нажмите <strong>Run</strong>. В этом файле ничего подставлять не нужно.</li>
+<li>Проверьте результат: <code>users</code> — 4 строки, <code>chats</code> — 3, <code>chat_members</code> — 4, <code>invitations</code> — 4.</li>
+</ol>
+<p>Скрипт также создаёт три представления: <code>invitation_details</code> для практики, <code>chat_invitation_stats</code> для домашки и <code>user_chat_stats</code> для повторения. Отдельно запускать скрипты уроков 17–18 в этом новом проекте не требуется.</p>
+<p>Файл создаёт учебные таблицы внутри уже открытого проекта Supabase. Аккаунты Лиса и Совы создадим в шаге 1, а их привязку выполним в шаге 2 через <strong>другой файл — <code>Подготовка_базы.sql</code></strong>. Если одно из нужных имён уже занято, стартовый скрипт остановится и сохранит существующие данные. После ошибки внутри транзакции выполните <code>rollback;</code> перед следующей командой.</p>
+</section>
+<section id="l19-practice-section-5" class="level4">
+<h4>Шаг 1 — создаём аккаунты Лиса и Совы</h4>
 <ol type="1">
 <li>Откройте в Supabase тот проект, в котором находятся ваши таблицы <code>users</code>, <code>chats</code>, <code>chat_members</code> и <code>invitations</code>.</li>
 <li>Перейдите в <strong>Authentication → Users</strong>.</li>
@@ -4454,7 +4626,9 @@ commit;
 <p>Email и пароль вы задаёте при создании каждого аккаунта. Именно эти значения понадобятся в Postman; в файлах урока готовых email и паролей нет. Это данные учебных персонажей, а не пароль вашего входа в панель Supabase.</p>
 <p>У каждого созданного аккаунта найдите <strong>User UID / id</strong>. Это UUID — длинный идентификатор с дефисами. Скопируйте оба UUID и подпишите, какой относится к Лису, а какой — к Сове. Числа 1 и 2 в нашей таблице <code>public.users</code> обозначают персонажей и отличаются от UUID аккаунтов.</p>
 <p>Если оба аккаунта уже существуют в этом проекте и их данные для входа вам известны, используйте их повторно.</p>
-<h4 id="l19-practice-setup-link">Шаг 2 — связываем аккаунты с персонажами и готовим базу</h4>
+</section>
+<section id="l19-practice-section-6" class="level4">
+<h4>Шаг 2 — связываем аккаунты с персонажами и готовим базу</h4>
 <ol type="1">
 <li>Скачайте <a href="files/lesson19/Подготовка_базы.sql" download>Подготовка_базы.sql</a> и откройте файл в текстовом редакторе.</li>
 <li>Найдите следующие две строки. Это фрагмент файла; выполнять будем весь файл:</li>
@@ -4468,7 +4642,9 @@ sova_text text := &#39;SOVA_AUTH_UUID&#39;;</code></pre>
 </ol>
 <p>Скрипт сохраняет знакомые строки, добавляет связь аккаунтов с персонажами и готовит права для начала занятия. Если он сообщает об отсутствующих представлениях или других исходных данных, покажите сообщение преподавателю. После ошибки внутри транзакции выполните <code>rollback;</code> перед повторной попыткой.</p>
 <p><strong>Этот шаг выполняется до Р1.</strong> Повторный запуск подготовки после Р3 уберёт созданную на уроке политику чтения. После успешной подготовки переходите к Postman; политику получателя добавим вместе в Р3.</p>
-<h4 id="l19-practice-setup-postman">Шаг 3 — переносим значения в Postman</h4>
+</section>
+<section id="l19-practice-section-7" class="level4">
+<h4>Шаг 3 — переносим значения в Postman</h4>
 <p>Импортируйте <a href="files/lesson19/Урок_19.postman_environment.json" download>пустое окружение Postman</a>, сделайте его активным и заполните значения переменных:</p>
 <div class="wrap"><table>
 <thead>
@@ -4512,7 +4688,8 @@ sova_text text := &#39;SOVA_AUTH_UUID&#39;;</code></pre>
 <p>Создайте коллекцию «Мои запросы — урок 19». В коллекции и каждом запросе выберите <strong>Authorization → No Auth</strong>: заголовок Authorization будем добавлять вручную во вкладке Headers. Это настройка Postman, а не запрет отправлять наш заголовок.</p>
 <p>Для всех запросов нужен <code>apikey: {{publishable_key}}</code>. Пароли и пользовательские токены не подставляются вместо publishable key.</p>
 </section>
-<section id="l19-practice-section-4" class="level3">
+</section>
+<section id="l19-practice-section-8" class="level3">
 <h3>Р1 — входим под Лисом</h3>
 <p>Создайте запрос:</p>
 <pre class="http"><code>POST {{base_url}}/auth/v1/token?grant_type=password
@@ -4534,7 +4711,7 @@ Content-Type: application/json</code></pre>
 <p>Ответьте устно: где мы ввели пароль? Почему POST здесь не создаёт новое приглашение?</p>
 <p>Если получили ошибку входа, проверьте данные с преподавателем. Не пытайтесь исправить её административным ключом.</p>
 </section>
-<section id="l19-practice-section-5" class="level3">
+<section id="l19-practice-section-9" class="level3">
 <h3>Р2 — входим под Совой и сравниваем запросы</h3>
 <p>Самостоятельно соберите такой же запрос входа, используя данные Совы. Сохраните её access_token в <code>sova_token</code>. Сравните <code>user.id</code> в двух ответах, не показывая токены.</p>
 <p>Теперь создайте GET:</p>
@@ -4555,7 +4732,7 @@ from public.invitations
 order by id;</code></pre></div>
 <p>Почему владелец базы видит четыре строки, а вошедший пользователь через API пока не видит ни одной?</p>
 </section>
-<section id="l19-practice-section-6" class="level3">
+<section id="l19-practice-section-10" class="level3">
 <h3>Р3 — разрешаем получателю читать свои приглашения</h3>
 <p>В Supabase два разных набора пользователей:</p>
 <div class="wrap"><table>
@@ -4638,14 +4815,14 @@ using (
 <p>Дополните фразы: «Лис видит приглашения …, потому что …». «Сова видит приглашения …, потому что …». «Без пользовательского токена …».</p>
 <p>Ключ проекта остаётся одним и тем же. Меняется токен пользователя.</p>
 </section>
-<section id="l19-practice-section-7" class="level3">
+<section id="l19-practice-section-11" class="level3">
 <h3>Р4 — проверяем представление и чужую строку</h3>
 <p>В прошлом уроке вы создали <code>invitation_details</code> с полями <code>invitation_id, chat_id, chat_name, recipient_id, recipient_nickname, status</code>.</p>
 <p>Вместе составьте GET к этому представлению. Выведите <code>invitation_id,chat_name,recipient_nickname,status</code>, отсортируйте по <code>invitation_id</code>. Повторите с токенами Лиса и Совы. Сравните номера приглашений с таблицей.</p>
 <p>В определении представления есть <code>with (security_invoker = true)</code>: при чтении учитываются права вызывающей роли и правила исходных таблиц. Команды для доступа выполнены при подготовке базы.</p>
 <p>Теперь под Лисом запросите таблицу <code>invitations</code> с условием <code>id=eq.1</code>. Сначала спрогнозируйте результат. Объясните, почему знание номера чужого приглашения не даёт права его прочитать.</p>
 </section>
-<section id="l19-practice-section-8" class="level3">
+<section id="l19-practice-section-12" class="level3">
 <h3>СР1–СР3 — 30 минут самостоятельной работы</h3>
 <p>Работайте самостоятельно, используя свои записи. Исходные данные и политики не меняйте. Для каждого пункта создайте отдельный сохранённый запрос. Здесь вы сами выбираете URL, параметры и заголовки.</p>
 <p>В отчёте используйте таблицу:</p>
@@ -4683,7 +4860,7 @@ using (
 </tbody>
 </table></div>
 <p>Для представления записывайте значения <code>invitation_id</code>. Пароли, ключи, ответы входа и значения токенов в отчёт не включайте.</p>
-<section id="l19-practice-section-9" class="level4">
+<section id="l19-practice-section-13" class="level4">
 <h4>СР1 — четыре запроса к таблице</h4>
 <p>Во всех четырёх запросах выведите <code>id,recipient_id,status</code>, сортируйте по <code>id</code>.</p>
 <ol type="1">
@@ -4694,7 +4871,7 @@ using (
 </ol>
 <p>Объясните: какие строки убрала политика, а какие — дополнительный фильтр запроса?</p>
 </section>
-<section id="l19-practice-section-10" class="level4">
+<section id="l19-practice-section-14" class="level4">
 <h4>СР2 — два запроса к представлению</h4>
 <p>В обоих запросах выведите <code>invitation_id,chat_name,recipient_nickname,status</code>, сортируйте по <code>invitation_id</code>.</p>
 <ol type="1">
@@ -4703,7 +4880,7 @@ using (
 </ol>
 <p>Вспомните: в представлении номер приглашения называется иначе, чем в исходной таблице.</p>
 </section>
-<section id="l19-practice-section-11" class="level4">
+<section id="l19-practice-section-15" class="level4">
 <h4>СР3 — два запроса без действительной сессии</h4>
 <p>Используйте GET к таблице <code>invitations</code> без фильтров, с полями <code>id,recipient_id,status</code>.</p>
 <ol type="1">
@@ -4714,7 +4891,7 @@ using (
 <p>После опыта вернитесь к запросу с действительным токеном. Если срок его действия закончился, повторите вход и замените только соответствующую переменную.</p>
 </section>
 </section>
-<section id="l19-practice-section-12" class="level3">
+<section id="l19-practice-section-16" class="level3">
 <h3>Проверка и что сдаём</h3>
 <p>Сверьте с соседом таблицу восьми результатов. Каждый объясняет один запрос с данными, один пустой успешный ответ и ошибку токена.</p>
 <p>Выходное задание: под Совой запросите через <code>invitation_details</code> приглашение 3. Назовите ожидаемый результат до отправки и объясните фактический.</p>
@@ -4727,7 +4904,7 @@ using (
 </ol>
 <p>Сохранённые запросы покажите преподавателю. Экспорт заполненного окружения и скриншоты ответа входа сдавать не нужно.</p>
 </section>
-<section id="l19-practice-section-13" class="level3">
+<section id="l19-practice-section-17" class="level3">
 <h3>Домашка</h3>
 <p>Используем знакомое представление <code>chat_invitation_stats(chat_id, chat_name, invitation_count)</code>. После подготовки оно доступно обоим аккаунтам и учитывает RLS приглашений.</p>
 <p><strong>Д1.</strong> Предскажите количества по трём чатам для Лиса и для Совы. Затем получите через API <code>chat_id,chat_name,invitation_count</code> с сортировкой по <code>chat_id</code> под каждым аккаунтом. Сохраните два результата.</p>
@@ -5053,11 +5230,12 @@ commit;
 </code></pre></div></details>
 </section>
 
+
 </div>
 </main>
-<script src="quiz.js?v=20261205003700"></script>
-<script src="engine.js?v=20261205003700"></script>
-<script src="teacher.js?v=20261205003700"></script>
+<script src="quiz.js?v=20261205004559"></script>
+<script src="engine.js?v=20261205004559"></script>
+<script src="teacher.js?v=20261205004559"></script>
 <script type="module" src="answer-diagrams.js"></script>
 <script src="answer-sql.js"></script>
 </body>

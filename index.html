@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Git-тренажёр</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="quiz.css?v=20261205003700">
+<link rel="stylesheet" href="quiz.css?v=20261205004559">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -3885,9 +3885,9 @@ GET /rest/v1/active_chats?select=*&amp;member_count=gte.0&amp;order=chat_id.asc<
 <h1>Занятие 19 — кто видит приглашения через API</h1>
 
 <div class="note-box"><h2>Самостоятельная практика · 30 минут</h2><p>Один запрос, два аккаунта: проверяем права на приглашения в таблице и представлении.</p><a class="btn primary" href="#access-independent">Открыть задания СР1–СР3</a></div>
-<nav class="lesson-links" aria-label="Разделы занятия 19"><a href="#access-setup">Подготовка</a><a href="#access-data">Данные</a><a href="#access-r1">Вход Лиса</a><a href="#access-r2">Вход Совы</a><a href="#access-r3">Правило RLS</a><a href="#access-r4">Представление</a><a href="#access-independent">Самостоятельная практика · 30 мин</a><a href="#access-final">Что сдаём</a><a href="#access-homework">Домашка</a></nav><p class="lesson-downloads"><a class="btn" href="files/lesson19/Практика.md" download>Скачать практику</a><a class="btn" href="files/lesson19/Урок_19.postman_environment.json" download>Окружение Postman</a></p>
+<nav class="lesson-links" aria-label="Разделы занятия 19"><a href="#access-setup">Подготовка</a><a href="#access-data">Данные</a><a href="#access-r1">Вход Лиса</a><a href="#access-r2">Вход Совы</a><a href="#access-r3">Правило RLS</a><a href="#access-r4">Представление</a><a href="#access-independent">Самостоятельная практика · 30 мин</a><a href="#access-final">Что сдаём</a><a href="#access-homework">Домашка</a></nav><p class="lesson-downloads"><a class="btn" href="files/lesson19/Создать_базу_с_данными.sql" download>Создать базу с данными</a><a class="btn" href="files/lesson19/Практика.md" download>Скачать практику</a><a class="btn" href="files/lesson19/Урок_19.postman_environment.json" download>Окружение Postman</a></p>
 <p>Сегодня войдём в знакомую БД чатов под двумя пользователями и проверим, почему один запрос возвращает им разные данные.</p>
-<p>Работаем в своём подготовленном учебном проекте занятий 17–18. SQL выполняем в SQL Editor, HTTP-запросы — в Postman. Перед запросом записываем прогноз, после — фактический результат.</p>
+<p>Работаем со знакомой БД чатов: можно продолжить проект занятий 17–18 или создать те же таблицы и данные в новом учебном проекте по шагу 0 ниже. SQL выполняем в SQL Editor, HTTP-запросы — в Postman. Перед запросом записываем прогноз, после — фактический результат.</p>
 <section id="access-plan" class="level2">
 <h2>План работы</h2>
 <ol type="1">
@@ -3973,9 +3973,23 @@ GET /rest/v1/active_chats?select=*&amp;member_count=gte.0&amp;order=chat_id.asc<
 </section>
 <section id="access-setup" class="level2">
 <h2 id="access-setup-heading">Подготовка</h2>
-<p>Выполните подготовку <strong>до занятия</strong>, в своём учебном проекте занятий 17–18. Для входа нужны два аккаунта Supabase Auth: Лис и Сова. Строка в нашей таблице <code>users</code> сама по себе не является аккаунтом для входа.</p>
-<p><strong>Если преподаватель уже создал оба аккаунта и связал их с персонажами</strong>, используйте выданные им email и пароли и переходите к шагу 3. Если готовите свой проект самостоятельно, начните с шага 1.</p>
-<h3 id="access-setup-accounts">Шаг 1 — создаём аккаунты Лиса и Совы</h3>
+<p>Выполните подготовку <strong>до занятия</strong>, в своём учебном проекте Supabase. Для входа нужны два аккаунта Supabase Auth: Лис и Сова. Строка в нашей таблице <code>users</code> сама по себе не является аккаунтом для входа.</p>
+<p><strong>Если преподаватель уже подготовил базу, создал оба аккаунта и связал их с персонажами</strong>, используйте выданные им email и пароли и переходите к шагу 3. Если готовите свой проект самостоятельно, начните с шага 0.</p>
+<section id="access-setup-create" class="level3">
+<h3>Шаг 0 — создаём таблицы и данные в пустом проекте</h3>
+<p><strong>Если у вас сохранились таблицы и представления занятий 17–18, пропустите этот шаг</strong> и переходите к аккаунтам в шаге 1.</p>
+<p>Для нового пустого учебного проекта:</p>
+<ol type="1">
+<li>Откройте этот проект в Supabase.</li>
+<li>Скачайте <a href="files/lesson19/Создать_базу_с_данными.sql" download>Создать_базу_с_данными.sql</a>.</li>
+<li>В <strong>SQL Editor</strong> создайте новый запрос, вставьте <strong>весь файл</strong> и нажмите <strong>Run</strong>. В этом файле ничего подставлять не нужно.</li>
+<li>Проверьте результат: <code>users</code> — 4 строки, <code>chats</code> — 3, <code>chat_members</code> — 4, <code>invitations</code> — 4.</li>
+</ol>
+<p>Скрипт также создаёт три представления: <code>invitation_details</code> для практики, <code>chat_invitation_stats</code> для домашки и <code>user_chat_stats</code> для повторения. Отдельно запускать скрипты уроков 17–18 в этом новом проекте не требуется.</p>
+<p>Файл создаёт учебные таблицы внутри уже открытого проекта Supabase. Аккаунты Лиса и Совы создадим в шаге 1, а их привязку выполним в шаге 2 через <strong>другой файл — <code>Подготовка_базы.sql</code></strong>. Если одно из нужных имён уже занято, стартовый скрипт остановится и сохранит существующие данные. После ошибки внутри транзакции выполните <code>rollback;</code> перед следующей командой.</p>
+</section>
+<section id="access-setup-accounts" class="level3">
+<h3>Шаг 1 — создаём аккаунты Лиса и Совы</h3>
 <ol type="1">
 <li>Откройте в Supabase тот проект, в котором находятся ваши таблицы <code>users</code>, <code>chats</code>, <code>chat_members</code> и <code>invitations</code>.</li>
 <li>Перейдите в <strong>Authentication → Users</strong>.</li>
@@ -3987,7 +4001,9 @@ GET /rest/v1/active_chats?select=*&amp;member_count=gte.0&amp;order=chat_id.asc<
 <p>Email и пароль вы задаёте при создании каждого аккаунта. Именно эти значения понадобятся в Postman; в файлах урока готовых email и паролей нет. Это данные учебных персонажей, а не пароль вашего входа в панель Supabase.</p>
 <p>У каждого созданного аккаунта найдите <strong>User UID / id</strong>. Это UUID — длинный идентификатор с дефисами. Скопируйте оба UUID и подпишите, какой относится к Лису, а какой — к Сове. Числа 1 и 2 в нашей таблице <code>public.users</code> обозначают персонажей и отличаются от UUID аккаунтов.</p>
 <p>Если оба аккаунта уже существуют в этом проекте и их данные для входа вам известны, используйте их повторно.</p>
-<h3 id="access-setup-link">Шаг 2 — связываем аккаунты с персонажами и готовим базу</h3>
+</section>
+<section id="access-setup-link" class="level3">
+<h3>Шаг 2 — связываем аккаунты с персонажами и готовим базу</h3>
 <ol type="1">
 <li>Скачайте <a href="files/lesson19/Подготовка_базы.sql" download>Подготовка_базы.sql</a> и откройте файл в текстовом редакторе.</li>
 <li>Найдите следующие две строки. Это фрагмент файла; выполнять будем весь файл:</li>
@@ -4001,7 +4017,9 @@ sova_text text := &#39;SOVA_AUTH_UUID&#39;;</code></pre>
 </ol>
 <p>Скрипт сохраняет знакомые строки, добавляет связь аккаунтов с персонажами и готовит права для начала занятия. Если он сообщает об отсутствующих представлениях или других исходных данных, покажите сообщение преподавателю. После ошибки внутри транзакции выполните <code>rollback;</code> перед повторной попыткой.</p>
 <p><strong>Этот шаг выполняется до Р1.</strong> Повторный запуск подготовки после Р3 уберёт созданную на уроке политику чтения. После успешной подготовки переходите к Postman; политику получателя добавим вместе в Р3.</p>
-<h3 id="access-setup-postman">Шаг 3 — переносим значения в Postman</h3>
+</section>
+<section id="access-setup-postman" class="level3">
+<h3>Шаг 3 — переносим значения в Postman</h3>
 <p>Импортируйте <a href="files/lesson19/Урок_19.postman_environment.json" download>пустое окружение Postman</a>, сделайте его активным и заполните значения переменных:</p>
 <div class="tablewrap"><table>
 <thead>
@@ -4044,6 +4062,7 @@ sova_text text := &#39;SOVA_AUTH_UUID&#39;;</code></pre>
 <p>Пароли и токены храним в локальных значениях окружения, не публикуем и не включаем в сдаваемые файлы. Пометка sensitive скрывает значение в интерфейсе, но сама по себе не гарантирует, что экспорт его исключит.</p>
 <p>Создайте коллекцию «Мои запросы — урок 19». В коллекции и каждом запросе выберите <strong>Authorization → No Auth</strong>: заголовок Authorization будем добавлять вручную во вкладке Headers. Это настройка Postman, а не запрет отправлять наш заголовок.</p>
 <p>Для всех запросов нужен <code>apikey: {{publishable_key}}</code>. Пароли и пользовательские токены не подставляются вместо publishable key.</p>
+</section>
 </section>
 <section id="access-r1" class="level2">
 <h2>Р1 — входим под Лисом</h2>
@@ -4273,9 +4292,9 @@ using (
 
 </main>
 
-<script src="live.js?v=20261205003700"></script>
-<script src="quiz.js?v=20261205003700"></script>
-<script src="engine.js?v=20261205003700"></script>
+<script src="live.js?v=20261205004559"></script>
+<script src="quiz.js?v=20261205004559"></script>
+<script src="engine.js?v=20261205004559"></script>
 <script>
 (function () {
   "use strict";
