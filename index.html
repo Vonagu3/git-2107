@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Git-тренажёр</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="quiz.css?v=20261205000407">
+<link rel="stylesheet" href="quiz.css?v=20261205003700">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -3972,9 +3972,37 @@ GET /rest/v1/active_chats?select=*&amp;member_count=gte.0&amp;order=chat_id.asc<
 <p>До отправки запросов выпишите номера приглашений, которые должны быть доступны Лису и Сове после настройки правила. Это ваши прогнозы.</p>
 </section>
 <section id="access-setup" class="level2">
-<h2>Подготовка</h2>
-<p>Преподаватель заранее подготовил два аккаунта Supabase Auth и их связь с Лисом и Совой. Строка в нашей таблице <code>users</code> сама по себе не является аккаунтом для входа.</p>
-<p>Импортируйте <a href="files/lesson19/Урок_19.postman_environment.json" download>пустое окружение Postman</a>, сделайте его активным и заполните:</p>
+<h2 id="access-setup-heading">Подготовка</h2>
+<p>Выполните подготовку <strong>до занятия</strong>, в своём учебном проекте занятий 17–18. Для входа нужны два аккаунта Supabase Auth: Лис и Сова. Строка в нашей таблице <code>users</code> сама по себе не является аккаунтом для входа.</p>
+<p><strong>Если преподаватель уже создал оба аккаунта и связал их с персонажами</strong>, используйте выданные им email и пароли и переходите к шагу 3. Если готовите свой проект самостоятельно, начните с шага 1.</p>
+<h3 id="access-setup-accounts">Шаг 1 — создаём аккаунты Лиса и Совы</h3>
+<ol type="1">
+<li>Откройте в Supabase тот проект, в котором находятся ваши таблицы <code>users</code>, <code>chats</code>, <code>chat_members</code> и <code>invitations</code>.</li>
+<li>Перейдите в <strong>Authentication → Users</strong>.</li>
+<li>Нажмите <strong>Add user → Create new user</strong>.</li>
+<li>В поле <strong>User Email</strong> укажите тестовый email для Лиса. В <strong>User Password</strong> задайте отдельный учебный пароль и сохраните его у себя.</li>
+<li>Включите <strong>Auto Confirm User</strong>, чтобы аккаунт сразу был подтверждён, и нажмите <strong>Create user</strong>.</li>
+<li>Повторите создание для Совы: используйте другой email и задайте ей свой пароль.</li>
+</ol>
+<p>Email и пароль вы задаёте при создании каждого аккаунта. Именно эти значения понадобятся в Postman; в файлах урока готовых email и паролей нет. Это данные учебных персонажей, а не пароль вашего входа в панель Supabase.</p>
+<p>У каждого созданного аккаунта найдите <strong>User UID / id</strong>. Это UUID — длинный идентификатор с дефисами. Скопируйте оба UUID и подпишите, какой относится к Лису, а какой — к Сове. Числа 1 и 2 в нашей таблице <code>public.users</code> обозначают персонажей и отличаются от UUID аккаунтов.</p>
+<p>Если оба аккаунта уже существуют в этом проекте и их данные для входа вам известны, используйте их повторно.</p>
+<h3 id="access-setup-link">Шаг 2 — связываем аккаунты с персонажами и готовим базу</h3>
+<ol type="1">
+<li>Скачайте <a href="files/lesson19/Подготовка_базы.sql" download>Подготовка_базы.sql</a> и откройте файл в текстовом редакторе.</li>
+<li>Найдите следующие две строки. Это фрагмент файла; выполнять будем весь файл:</li>
+</ol>
+<pre class="text"><code>lis_text text := &#39;LIS_AUTH_UUID&#39;;
+sova_text text := &#39;SOVA_AUTH_UUID&#39;;</code></pre>
+<ol start="3" type="1">
+<li>Замените значение <code>LIS_AUTH_UUID</code> внутри кавычек на UUID аккаунта Лиса, а <code>SOVA_AUTH_UUID</code> — на UUID Совы. Кавычки и остальной SQL сохраните. Здесь нужны идентификаторы из Authentication → Users, а не email и не числа 1 и 2.</li>
+<li>В этом же проекте откройте <strong>SQL Editor</strong>, создайте новый запрос, вставьте <strong>всё содержимое исправленного файла</strong> и нажмите <strong>Run</strong>.</li>
+<li>Проверьте таблицу результата: у Лиса (<code>id = 1</code>) и Совы (<code>id = 2</code>) в <code>auth_user_id</code> стоят их разные UUID; у Кота и Волка — NULL.</li>
+</ol>
+<p>Скрипт сохраняет знакомые строки, добавляет связь аккаунтов с персонажами и готовит права для начала занятия. Если он сообщает об отсутствующих представлениях или других исходных данных, покажите сообщение преподавателю. После ошибки внутри транзакции выполните <code>rollback;</code> перед повторной попыткой.</p>
+<p><strong>Этот шаг выполняется до Р1.</strong> Повторный запуск подготовки после Р3 уберёт созданную на уроке политику чтения. После успешной подготовки переходите к Postman; политику получателя добавим вместе в Р3.</p>
+<h3 id="access-setup-postman">Шаг 3 — переносим значения в Postman</h3>
+<p>Импортируйте <a href="files/lesson19/Урок_19.postman_environment.json" download>пустое окружение Postman</a>, сделайте его активным и заполните значения переменных:</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -3992,12 +4020,20 @@ GET /rest/v1/active_chats?select=*&amp;member_count=gte.0&amp;order=chat_id.asc<
 <td>Клиентский ключ этого же проекта</td>
 </tr>
 <tr>
-<td><code>lis_email</code>, <code>lis_password</code></td>
-<td>Данные подготовленного аккаунта Лиса</td>
+<td><code>lis_email</code></td>
+<td>Email, который вы указали при создании аккаунта Лиса</td>
 </tr>
 <tr>
-<td><code>sova_email</code>, <code>sova_password</code></td>
-<td>Данные подготовленного аккаунта Совы</td>
+<td><code>lis_password</code></td>
+<td>Пароль, который вы задали аккаунту Лиса</td>
+</tr>
+<tr>
+<td><code>sova_email</code></td>
+<td>Email, который вы указали при создании аккаунта Совы</td>
+</tr>
+<tr>
+<td><code>sova_password</code></td>
+<td>Пароль, который вы задали аккаунту Совы</td>
 </tr>
 <tr>
 <td><code>lis_token</code>, <code>sova_token</code></td>
@@ -4139,7 +4175,7 @@ using (
 <h2>Р4 — проверяем представление и чужую строку</h2>
 <p>В прошлом уроке вы создали <code>invitation_details</code> с полями <code>invitation_id, chat_id, chat_name, recipient_id, recipient_nickname, status</code>.</p>
 <p>Вместе составьте GET к этому представлению. Выведите <code>invitation_id,chat_name,recipient_nickname,status</code>, отсортируйте по <code>invitation_id</code>. Повторите с токенами Лиса и Совы. Сравните номера приглашений с таблицей.</p>
-<p>В определении представления есть <code>with (security_invoker = true)</code>: при чтении учитываются права вызывающей роли и правила исходных таблиц. Команды для доступа преподаватель уже подготовил.</p>
+<p>В определении представления есть <code>with (security_invoker = true)</code>: при чтении учитываются права вызывающей роли и правила исходных таблиц. Команды для доступа выполнены при подготовке базы.</p>
 <p>Теперь под Лисом запросите таблицу <code>invitations</code> с условием <code>id=eq.1</code>. Сначала спрогнозируйте результат. Объясните, почему знание номера чужого приглашения не даёт права его прочитать.</p>
 </section>
 <section id="access-independent" class="level2">
@@ -4237,9 +4273,9 @@ using (
 
 </main>
 
-<script src="live.js?v=20261205000407"></script>
-<script src="quiz.js?v=20261205000407"></script>
-<script src="engine.js?v=20261205000407"></script>
+<script src="live.js?v=20261205003700"></script>
+<script src="quiz.js?v=20261205003700"></script>
+<script src="engine.js?v=20261205003700"></script>
 <script>
 (function () {
   "use strict";
