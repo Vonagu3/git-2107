@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Git-тренажёр</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="quiz.css?v=20261201175915">
+<link rel="stylesheet" href="quiz.css?v=20261205000407">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -252,6 +252,25 @@ pre.cmd .sn { color: #c9a7ff; } pre.cmd .sc { color: var(--term-muted); } pre.cm
 #tab-views pre { max-width: 100%; white-space: pre; }
 #tab-views pre code { overflow-wrap: normal; }
 #tab-views .tablewrap table { min-width: 420px; }
+#tab-access { max-width: 1040px; margin: 0 auto; font-size: 1rem; }
+#tab-access [id] { scroll-margin-top: var(--lesson-scroll-offset, 200px); }
+#tab-access .lesson-links { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 14px 0; }
+#tab-access .level2 { margin-top: 28px; }
+#tab-access .student-task { margin: 14px 0; }
+#tab-access .student-task > h3 { margin-top: 0; }
+#tab-access .student-task > :last-child { margin-bottom: 0; }
+#tab-access code { overflow-wrap: anywhere; }
+#tab-access pre code { background: none; padding: 0; border-radius: 0; }
+#tab-access th { font-size: .875rem; }
+#tab-access { overflow-wrap: anywhere; }
+#tab-access .student-task > h2 { margin-top: 0; }
+#tab-access .quiz-sql { margin: 14px 0; }
+#tab-access pre { max-width: 100%; white-space: pre; overflow-x: auto; }
+#tab-access pre code { overflow-wrap: normal; }
+#tab-access .tablewrap table { min-width: 420px; }
+#access-independent .tablewrap table { min-width: 1000px; }
+
+#tab-access .lesson-downloads { display: flex; flex-wrap: wrap; gap: 10px; }
 </style>
 </head>
 <body>
@@ -270,6 +289,7 @@ pre.cmd .sn { color: #c9a7ff; } pre.cmd .sc { color: var(--term-muted); } pre.cm
       <button data-tab="sql6">Правила базы</button>
       <button data-tab="api">API</button>
       <button data-tab="views">Представления</button>
+      <button data-tab="access">Вход и доступ</button>
       <button data-tab="model">Как устроен Git</button>
       <button data-tab="train" class="on">Тренажёр</button>
       <button data-tab="github">Подключение к GitHub</button>
@@ -360,6 +380,11 @@ git log --oneline -3</pre>
 <!-- ================= ПРАКТИКА: занятие 9 (GitHub Pages), ниже — занятия 8, 7 и 5–6 ================= -->
 <section class="tab" id="tab-lesson">
   <div class="doc">
+  <div class="note-box">
+    <h2>Занятие 19 · вход и доступ</h2>
+    <p>30 минут: восемь проверок доступа к приглашениям под разными аккаунтами.</p>
+    <a class="btn primary" href="#access-independent">Открыть задания СР1–СР3</a>
+  </div>
   <div class="note-box">
     <h2>Занятие 18 · самостоятельная практика</h2>
     <p>30 минут: приглашения, JOIN, подсчёты и HAVING. Три представления и восемь GET-запросов.</p>
@@ -3854,11 +3879,367 @@ GET /rest/v1/active_chats?select=*&amp;member_count=gte.0&amp;order=chat_id.asc<
 
 </section>
 
+
+<!-- ================= ЗАНЯТИЕ 19: ВХОД И ДОСТУП ================= -->
+<section class="tab doc" id="tab-access">
+<h1>Занятие 19 — кто видит приглашения через API</h1>
+
+<div class="note-box"><h2>Самостоятельная практика · 30 минут</h2><p>Один запрос, два аккаунта: проверяем права на приглашения в таблице и представлении.</p><a class="btn primary" href="#access-independent">Открыть задания СР1–СР3</a></div>
+<nav class="lesson-links" aria-label="Разделы занятия 19"><a href="#access-setup">Подготовка</a><a href="#access-data">Данные</a><a href="#access-r1">Вход Лиса</a><a href="#access-r2">Вход Совы</a><a href="#access-r3">Правило RLS</a><a href="#access-r4">Представление</a><a href="#access-independent">Самостоятельная практика · 30 мин</a><a href="#access-final">Что сдаём</a><a href="#access-homework">Домашка</a></nav><p class="lesson-downloads"><a class="btn" href="files/lesson19/Практика.md" download>Скачать практику</a><a class="btn" href="files/lesson19/Урок_19.postman_environment.json" download>Окружение Postman</a></p>
+<p>Сегодня войдём в знакомую БД чатов под двумя пользователями и проверим, почему один запрос возвращает им разные данные.</p>
+<p>Работаем в своём подготовленном учебном проекте занятий 17–18. SQL выполняем в SQL Editor, HTTP-запросы — в Postman. Перед запросом записываем прогноз, после — фактический результат.</p>
+<section id="access-plan" class="level2">
+<h2>План работы</h2>
+<ol type="1">
+<li>Войти под Лисом и Совой, получить два токена.</li>
+<li>Вместе разобрать правило «получатель видит свои приглашения».</li>
+<li>Прочитать таблицу и представление с разными токенами.</li>
+<li>Самостоятельно проверить доступ восемью запросами.</li>
+<li>Объяснить результаты и выполнить домашку на статистике.</li>
+</ol>
+</section>
+<section id="access-data" class="level2">
+<h2>Наши данные и правило</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>id пользователя</th>
+<th>Ник</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Лис</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Сова</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Кот</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Волк</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>id приглашения</th>
+<th>sender_id</th>
+<th>recipient_id</th>
+<th>chat_id</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>10</td>
+<td>отклонено</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+<td>10</td>
+<td>принято</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>11</td>
+<td>принято</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1</td>
+<td>3</td>
+<td>10</td>
+<td>ожидает</td>
+</tr>
+</tbody>
+</table></div>
+<p>Чаты: 10 — «Общий», 11 — «Игры», 12 — «Новый чат».</p>
+<p><strong>Правило урока: приглашение читает только его получатель.</strong> Отправитель, администратор и модератор не получают дополнительных прав по этому правилу.</p>
+<p>До отправки запросов выпишите номера приглашений, которые должны быть доступны Лису и Сове после настройки правила. Это ваши прогнозы.</p>
+</section>
+<section id="access-setup" class="level2">
+<h2>Подготовка</h2>
+<p>Преподаватель заранее подготовил два аккаунта Supabase Auth и их связь с Лисом и Совой. Строка в нашей таблице <code>users</code> сама по себе не является аккаунтом для входа.</p>
+<p>Импортируйте <a href="files/lesson19/Урок_19.postman_environment.json" download>пустое окружение Postman</a>, сделайте его активным и заполните:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Переменная</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>base_url</code></td>
+<td>Адрес вашего учебного проекта без завершающего /</td>
+</tr>
+<tr>
+<td><code>publishable_key</code></td>
+<td>Клиентский ключ этого же проекта</td>
+</tr>
+<tr>
+<td><code>lis_email</code>, <code>lis_password</code></td>
+<td>Данные подготовленного аккаунта Лиса</td>
+</tr>
+<tr>
+<td><code>sova_email</code>, <code>sova_password</code></td>
+<td>Данные подготовленного аккаунта Совы</td>
+</tr>
+<tr>
+<td><code>lis_token</code>, <code>sova_token</code></td>
+<td>Пока пусто; заполним после входа</td>
+</tr>
+</tbody>
+</table></div>
+<p>Пароли и токены храним в локальных значениях окружения, не публикуем и не включаем в сдаваемые файлы. Пометка sensitive скрывает значение в интерфейсе, но сама по себе не гарантирует, что экспорт его исключит.</p>
+<p>Создайте коллекцию «Мои запросы — урок 19». В коллекции и каждом запросе выберите <strong>Authorization → No Auth</strong>: заголовок Authorization будем добавлять вручную во вкладке Headers. Это настройка Postman, а не запрет отправлять наш заголовок.</p>
+<p>Для всех запросов нужен <code>apikey: {{publishable_key}}</code>. Пароли и пользовательские токены не подставляются вместо publishable key.</p>
+</section>
+<section id="access-r1" class="level2">
+<h2>Р1 — входим под Лисом</h2>
+<p>Создайте запрос:</p>
+<pre class="http"><code>POST {{base_url}}/auth/v1/token?grant_type=password
+apikey: {{publishable_key}}
+Content-Type: application/json</code></pre>
+<p>Во вкладке <strong>Body → raw → JSON</strong> введите только:</p>
+<pre class="json"><code>{
+  &quot;email&quot;: &quot;{{lis_email}}&quot;,
+  &quot;password&quot;: &quot;{{lis_password}}&quot;
+}</code></pre>
+<p>Заголовок Authorization для этого запроса не добавляем. Если Postman уже поставил Content-Type, второй такой заголовок не нужен.</p>
+<p>При успешном входе ожидаем <code>200</code> и объект ответа. Найдите:</p>
+<ul>
+<li><code>access_token</code> — токен для следующих запросов;</li>
+<li><code>user.id</code> — UUID аккаунта Supabase Auth;</li>
+<li><code>expires_in</code> — срок действия выданного access_token в секундах.</li>
+</ul>
+<p>Скопируйте <strong>значение</strong> access_token целиком, без кавычек, в <code>lis_token</code>. Это длинная строка; не копируйте весь JSON ответа.</p>
+<p>Ответьте устно: где мы ввели пароль? Почему POST здесь не создаёт новое приглашение?</p>
+<p>Если получили ошибку входа, проверьте данные с преподавателем. Не пытайтесь исправить её административным ключом.</p>
+</section>
+<section id="access-r2" class="level2">
+<h2>Р2 — входим под Совой и сравниваем запросы</h2>
+<p>Самостоятельно соберите такой же запрос входа, используя данные Совы. Сохраните её access_token в <code>sova_token</code>. Сравните <code>user.id</code> в двух ответах, не показывая токены.</p>
+<p>Теперь создайте GET:</p>
+<pre class="http"><code>GET {{base_url}}/rest/v1/invitations?select=id,sender_id,recipient_id,status&amp;order=id.asc
+apikey: {{publishable_key}}
+Authorization: Bearer {{lis_token}}</code></pre>
+<p>Body → none. В Headers должен быть ровно один активный Authorization. Между словом Bearer и токеном — пробел.</p>
+<p>Выполните один и тот же GET трижды:</p>
+<ol type="1">
+<li>С <code>Bearer {{lis_token}}</code>.</li>
+<li>С <code>Bearer {{sova_token}}</code>.</li>
+<li>С полностью отключённой строкой Authorization.</li>
+</ol>
+<p><strong>До Р3 все три запроса возвращают <code>200 []</code>.</strong> Таблица доступна для чтения, но правила, разрешающего видеть приглашения, пока нет. Если видны все четыре строки, остановитесь и покажите результат преподавателю: подготовка прав ещё не завершена.</p>
+<p>В SQL Editor выполните:</p>
+<div class="quiz-sql"><p><button type="button" class="btn" data-copy-sql>Скопировать SQL</button></p><pre class="sql"><code>select id, sender_id, recipient_id, status
+from public.invitations
+order by id;</code></pre></div>
+<p>Почему владелец базы видит четыре строки, а вошедший пользователь через API пока не видит ни одной?</p>
+</section>
+<section id="access-r3" class="level2">
+<h2>Р3 — разрешаем получателю читать свои приглашения</h2>
+<p>В Supabase два разных набора пользователей:</p>
+<div class="tablewrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Объект</th>
+<th>Что означает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>auth.users</code></td>
+<td>Аккаунты для входа, их идентификаторы имеют тип UUID</td>
+</tr>
+<tr>
+<td><code>public.users</code></td>
+<td>Знакомые персонажи чатов с числовыми id 1, 2, 3, 4</td>
+</tr>
+<tr>
+<td><code>public.users.auth_user_id</code></td>
+<td>Добавленная при подготовке связь персонажа с аккаунтом</td>
+</tr>
+</tbody>
+</table></div>
+<p>Пароли в <code>public.users</code> не хранятся. Для Кота и Волка аккаунты в обязательной практике не создавали, поэтому их <code>auth_user_id</code> равен NULL.</p>
+<p>Посмотрите связь в SQL Editor:</p>
+<div class="quiz-sql"><p><button type="button" class="btn" data-copy-sql>Скопировать SQL</button></p><pre class="sql"><code>select id, nickname, auth_user_id
+from public.users
+order by id;</code></pre></div>
+<p>Функция <code>auth.uid()</code> возвращает UUID пользователя из проверенной сессии API. Она не читает <code>recipient_id</code> из URL. Обычная сессия SQL Editor владельца не является сессией Лиса или Совы.</p>
+<p><strong>Вместе с преподавателем</strong> выполните в SQL Editor:</p>
+<div class="quiz-sql"><p><button type="button" class="btn" data-copy-sql>Скопировать SQL</button></p><pre class="sql"><code>create policy lesson19_invitations_recipient
+on public.invitations
+for select
+to authenticated
+using (
+  recipient_id = (
+    select u.id
+    from public.users as u
+    where u.auth_user_id = (select auth.uid())
+  )
+);</code></pre></div>
+<p>Этот блок создаём один раз. Если политика уже существует, не добавляйте вторую: покажите сообщение преподавателю.</p>
+<p>Разберите правило по частям:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Часть</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>on public.invitations</code></td>
+<td>Правило относится к приглашениям</td>
+</tr>
+<tr>
+<td><code>for select</code></td>
+<td>Правило для чтения</td>
+</tr>
+<tr>
+<td><code>to authenticated</code></td>
+<td>Применяется к вошедшим пользователям</td>
+</tr>
+<tr>
+<td>Подзапрос к <code>users</code></td>
+<td>Находит числовой id персонажа по UUID аккаунта</td>
+</tr>
+<tr>
+<td><code>using (...)</code></td>
+<td>Пропускает строки, для которых условие истинно</td>
+</tr>
+</tbody>
+</table></div>
+<p>Повторите три GET из Р2. Сравните с прогнозами из начала урока.</p>
+<p>Дополните фразы: «Лис видит приглашения …, потому что …». «Сова видит приглашения …, потому что …». «Без пользовательского токена …».</p>
+<p>Ключ проекта остаётся одним и тем же. Меняется токен пользователя.</p>
+</section>
+<section id="access-r4" class="level2">
+<h2>Р4 — проверяем представление и чужую строку</h2>
+<p>В прошлом уроке вы создали <code>invitation_details</code> с полями <code>invitation_id, chat_id, chat_name, recipient_id, recipient_nickname, status</code>.</p>
+<p>Вместе составьте GET к этому представлению. Выведите <code>invitation_id,chat_name,recipient_nickname,status</code>, отсортируйте по <code>invitation_id</code>. Повторите с токенами Лиса и Совы. Сравните номера приглашений с таблицей.</p>
+<p>В определении представления есть <code>with (security_invoker = true)</code>: при чтении учитываются права вызывающей роли и правила исходных таблиц. Команды для доступа преподаватель уже подготовил.</p>
+<p>Теперь под Лисом запросите таблицу <code>invitations</code> с условием <code>id=eq.1</code>. Сначала спрогнозируйте результат. Объясните, почему знание номера чужого приглашения не даёт права его прочитать.</p>
+</section>
+<section id="access-independent" class="level2">
+<h2>СР1–СР3 — 30 минут самостоятельной работы</h2>
+<p>Работайте самостоятельно, используя свои записи. Исходные данные и политики не меняйте. Для каждого пункта создайте отдельный сохранённый запрос. Здесь вы сами выбираете URL, параметры и заголовки.</p>
+<p>В отчёте используйте таблицу:</p>
+<div class="tablewrap"><table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>Пункт</th>
+<th>Аккаунт</th>
+<th>Метод и путь без адреса проекта</th>
+<th>Прогноз: номера строк или ошибка</th>
+<th>HTTP-статус</th>
+<th>Фактические номера строк или код ошибки</th>
+<th>Объяснение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>СР1.1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Для представления записывайте значения <code>invitation_id</code>. Пароли, ключи, ответы входа и значения токенов в отчёт не включайте.</p>
+<section id="access-sr1" class="level3 card student-task">
+<h3>СР1 — четыре запроса к таблице</h3>
+<p>Во всех четырёх запросах выведите <code>id,recipient_id,status</code>, сортируйте по <code>id</code>.</p>
+<ol type="1">
+<li>Под Лисом получите все доступные ему приглашения без фильтра по получателю.</li>
+<li>Под Лисом попробуйте получить приглашения, адресованные Сове.</li>
+<li>Под Совой получите доступные ей приглашения со статусом «принято».</li>
+<li>Под Совой попробуйте прочитать приглашение 4.</li>
+</ol>
+<p>Объясните: какие строки убрала политика, а какие — дополнительный фильтр запроса?</p>
+</section>
+<section id="access-sr2" class="level3 card student-task">
+<h3>СР2 — два запроса к представлению</h3>
+<p>В обоих запросах выведите <code>invitation_id,chat_name,recipient_nickname,status</code>, сортируйте по <code>invitation_id</code>.</p>
+<ol type="1">
+<li>Под Совой получите все доступные ей приглашения в чат «Общий». Фильтруйте по идентификатору чата.</li>
+<li>Под Лисом попробуйте получить из представления приглашение 2.</li>
+</ol>
+<p>Вспомните: в представлении номер приглашения называется иначе, чем в исходной таблице.</p>
+</section>
+<section id="access-sr3" class="level3 card student-task">
+<h3>СР3 — два запроса без действительной сессии</h3>
+<p>Используйте GET к таблице <code>invitations</code> без фильтров, с полями <code>id,recipient_id,status</code>.</p>
+<ol type="1">
+<li>Сохраните apikey, полностью отключите заголовок Authorization и отправьте запрос.</li>
+<li>В отдельной копии запроса включите <code>Authorization: Bearer not-a-valid-token</code>. Сохранённые <code>lis_token</code> и <code>sova_token</code> не меняйте.</li>
+</ol>
+<p>Сравните HTTP-статусы и тела. Почему отсутствие пользовательского токена и передача некорректного токена — разные случаи?</p>
+<p>После опыта вернитесь к запросу с действительным токеном. Если срок его действия закончился, повторите вход и замените только соответствующую переменную.</p>
+</section>
+</section>
+<section id="access-final" class="level2">
+<h2>Проверка и что сдаём</h2>
+<p>Сверьте с соседом таблицу восьми результатов. Каждый объясняет один запрос с данными, один пустой успешный ответ и ошибку токена.</p>
+<p>Выходное задание: под Совой запросите через <code>invitation_details</code> приглашение 3. Назовите ожидаемый результат до отправки и объясните фактический.</p>
+<p>Сдайте отчёт из восьми строк и короткие ответы:</p>
+<ol type="1">
+<li>Чем ключ проекта отличается от токена пользователя?</li>
+<li>Почему фильтр по получателю не заменяет правило RLS?</li>
+<li>Почему SQL Editor владельца не подходит для единственной проверки прав пользователя?</li>
+<li>Доказывает ли <code>200 []</code>, что искомой записи в базе нет?</li>
+</ol>
+<p>Сохранённые запросы покажите преподавателю. Экспорт заполненного окружения и скриншоты ответа входа сдавать не нужно.</p>
+</section>
+<section id="access-homework" class="level2">
+<h2>Домашка</h2>
+<p>Используем знакомое представление <code>chat_invitation_stats(chat_id, chat_name, invitation_count)</code>. После подготовки оно доступно обоим аккаунтам и учитывает RLS приглашений.</p>
+<p><strong>Д1.</strong> Предскажите количества по трём чатам для Лиса и для Совы. Затем получите через API <code>chat_id,chat_name,invitation_count</code> с сортировкой по <code>chat_id</code> под каждым аккаунтом. Сохраните два результата.</p>
+<p><strong>Д2.</strong> Под Совой получите только чаты с нулём доступных ей приглашений. URL составьте самостоятельно. Объясните, почему ноль здесь не обязательно означает отсутствие приглашений в базе вообще.</p>
+<p><strong>Д3.</strong> Объясните, почему чаты с нулём приглашений сохранились в статистике. Как изменился бы результат при замене LEFT JOIN на JOIN?</p>
+<p>Сдайте три пути GET-запросов, прогнозы, фактические ответы и объяснения. Данные и определения представлений не менять.</p>
+</section>
+
+</section>
+
 </main>
 
-<script src="live.js?v=20261201175915"></script>
-<script src="quiz.js?v=20261201175915"></script>
-<script src="engine.js?v=20261201175915"></script>
+<script src="live.js?v=20261205000407"></script>
+<script src="quiz.js?v=20261205000407"></script>
+<script src="engine.js?v=20261205000407"></script>
 <script>
 (function () {
   "use strict";
@@ -3897,7 +4278,7 @@ GET /rest/v1/active_chats?select=*&amp;member_count=gte.0&amp;order=chat_id.asc<
       return esc(m);
     });
   }
-  document.querySelectorAll("#tab-sql pre.cmd, #tab-sql2 pre.cmd, #tab-sql3 pre.cmd, #tab-sql4 pre.cmd:not(.mm), #tab-sql6 pre.cmd:not(.sql-template) code, #tab-views pre.sql code, #tab-sql .cheat td:first-child").forEach((e) => (e.innerHTML = sqlHtml(e.textContent)));
+  document.querySelectorAll("#tab-sql pre.cmd, #tab-sql2 pre.cmd, #tab-sql3 pre.cmd, #tab-sql4 pre.cmd:not(.mm), #tab-sql6 pre.cmd:not(.sql-template) code, #tab-views pre.sql code, #tab-access pre.sql code, #tab-sql .cheat td:first-child").forEach((e) => (e.innerHTML = sqlHtml(e.textContent)));
 
   // ---------- вкладки ----------
   function showTab(t) {
@@ -3914,7 +4295,7 @@ GET /rest/v1/active_chats?select=*&amp;member_count=gte.0&amp;order=chat_id.asc<
   const lessonHeader = document.querySelector("header");
   const updateLessonOffset = () => {
     const offset = (lessonHeader.offsetHeight + 16) + "px";
-    document.querySelectorAll("#tab-api, #tab-views").forEach((tab) => tab.style.setProperty("--lesson-scroll-offset", offset));
+    document.querySelectorAll("#tab-api, #tab-views, #tab-access").forEach((tab) => tab.style.setProperty("--lesson-scroll-offset", offset));
   };
   updateLessonOffset();
   new ResizeObserver(updateLessonOffset).observe(lessonHeader);

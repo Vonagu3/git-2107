@@ -7,7 +7,7 @@
 <title>Руководителю · git-тренажёр</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="quiz.css?v=20261201175915">
+<link rel="stylesheet" href="quiz.css?v=20261205000407">
 <style>
 :root {
   --bg: #f6f5f1; --panel: #ffffff; --ink: #1d1f23; --muted: #62666e; --line: #dedbd2;
@@ -202,6 +202,33 @@ table.probs td:first-child { width: 40%; }
 #tab-l18 pre { overflow-x: auto; white-space: pre; max-width: 100%; }
 #tab-l18 th { font-size: .875rem; }
 #tab-l18 .lesson-stage > h3 { margin-top: 32px; }
+#tab-l19 { font-size: 16px; }
+#tab-l19 h2, #tab-l19 h3, #tab-l19 h4, #tab-l19 details { scroll-margin-top: 16px; }
+#tab-l19 > details { margin-top: 16px; }
+#tab-l19 summary { cursor: pointer; font-weight: 600; }
+#tab-l19 .quiz-sql { margin: 14px 0 20px; }
+#tab-l19 pre { padding: 12px; background: var(--chip); border-radius: 8px; }
+#tab-l19 pre code { background: none; padding: 0; }
+#tab-l19 .wrap { margin: 12px 0; }
+
+#tab-l19 .lesson-exercise { margin: 16px 0; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+#tab-l19 .lesson-exercise > h3, #tab-l19 .lesson-exercise > h4 { margin-top: 0; }
+#tab-l19 .lesson-answer { margin: 12px 0; border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; background: var(--bg); }
+#tab-l19 .lesson-answer > summary { color: var(--accent); }
+#tab-l19 .lesson-answer[open] > summary { margin-bottom: 14px; }
+#tab-l19 .lesson-answer > :last-child { margin-bottom: 0; }
+#tab-l19 .discussion-questions > li { margin: 16px 0; }
+#tab-l19 .lesson-anchor { display: block; scroll-margin-top: 16px; }
+#tab-l19 .lesson-exercise, #tab-l19 #l18-practice { scroll-margin-top: 16px; }
+
+#tab-l19 { overflow-wrap: anywhere; }
+#tab-l19 .lesson-stage { min-width: 0; }
+#tab-l19 .wrap table { min-width: 520px; }
+#tab-l19 .lesson-stage > .lesson-answer { margin: 16px 0; }
+
+#tab-l19 pre { overflow-x: auto; white-space: pre; max-width: 100%; }
+#tab-l19 th { font-size: .875rem; }
+#tab-l19 .lesson-stage > h3 { margin-top: 32px; }
 </style>
 </head>
 <body>
@@ -236,6 +263,7 @@ table.probs td:first-child { width: 40%; }
     <button data-tab="l16">Занятие 16 · правила базы</button>
     <button data-tab="l17">Занятие 17 · API и Supabase</button>
     <button data-tab="l18">Занятие 18 · представления и API</button>
+    <button data-tab="l19">Занятие 19 · вход и доступ</button>
   </nav>
 
   <section class="tab" id="tab-pupils">
@@ -3808,11 +3836,1192 @@ notify pgrst, &#39;reload schema&#39;;</code></pre></div>
 
 </section>
 
+<!-- ================= ЗАНЯТИЕ 19: ВХОД И ДОСТУП ================= -->
+<section class="tab" id="tab-l19">
+<h2 id="l19-plan">Занятие 19 — вход пользователей и права на чтение через API</h2>
+<nav class="links" aria-label="Материалы занятия 19"><a href="#l19-plan">План</a><a href="#l19-schedule">120 минут</a><a href="#l19-setup">Подготовка</a><a href="#l19-rls">Правило RLS</a><a href="#l19-independent">Самостоятельная работа</a><a href="#l19-practice">Ученическая практика</a><a href="#l19-answers">Ответы</a><a href="#l19-sql-check">Проверка SQL</a></nav>
+<div class="links"><a href="index.html#access" target="_blank" rel="noopener">Страница учеников · Вход и доступ</a><a class="btn" href="files/lesson19/План_урока.md" download>План урока</a><a class="btn" href="files/lesson19/Практика.md" download>Практика ученикам</a><a class="btn" href="files/lesson19/Подготовка_Supabase.md" download>Подготовка Supabase</a><a class="btn" href="files/lesson19/Ответы.md" download>Ответы</a><a class="btn" href="files/lesson19/Урок_19.postman_environment.json" download>Окружение Postman</a></div>
+<p>120 минут, включая перерыв 5 минут. Продолжаем знакомую БД чатов из занятий 17–18: SQL Editor, Supabase Auth и Postman. Каждый работает в своём подготовленном учебном проекте. Новые проекты и новую предметную область на этом занятии не вводим.</p>
+<p>Главная задача: один GET-запрос под разными аккаунтами возвращает разные приглашения. Ученик понимает, почему смена фильтра в URL не даёт доступ к чужим строкам.</p>
+<p>Материалы: <a href="files/lesson19/Практика.md" download>Практика</a> — ученикам; <a href="files/lesson19/Подготовка_Supabase.md" download>Подготовка Supabase</a>, <a href="files/lesson19/Ответы.md" download>Ответы</a> и <a href="files/lesson19/Проверка_доступа.sql" download>Проверка доступа</a> — преподавателю. Готовый SQL политики есть в <a href="files/lesson19/Политика_чтения.sql" download>отдельном файле</a>; открываем его во время общего разбора.</p>
+<section id="l19-background" class="level3">
+<h3>Откуда продолжаем</h3>
+<p>На занятии 17 прошли GET, POST, PATCH и DELETE. На занятии 18 читали таблицы и представления через API, соединяли данные и считали приглашения. Клиент работал с publishable key без пользовательской сессии, от роли <code>anon</code>.</p>
+<p>Теперь разделяем два вопроса:</p>
+<ul>
+<li>Аутентификация: кто вошёл?</li>
+<li>Авторизация: какие действия и строки ему доступны?</li>
+</ul>
+<p>Учебное правило этого занятия: <strong>приглашение читает только его получатель</strong>. Отправитель не получает доступ автоматически. Роль администратора или модератора в <code>chat_members</code> тоже не даёт дополнительных прав по этому правилу.</p>
+<p>Преподаватель заранее связывает два аккаунта Supabase Auth с Лисом и Совой. Знакомые числовые идентификаторы и внешние ключи сохраняются. Ребята осваивают вход и одну политику SELECT; регистрацию, refresh-токены, права модераторов и изменение статуса приглашения оставляем следующим занятиям.</p>
+</section>
+<section id="l19-outcomes" class="level3">
+<h3>Результат занятия</h3>
+<p>Ученик умеет:</p>
+<ul>
+<li>Войти под двумя тестовыми аккаунтами и использовать их access_token в Postman.</li>
+<li>Отличить ключ проекта от токена пользователя.</li>
+<li>Объяснить связь <code>auth.users.id</code>, <code>public.users.auth_user_id</code> и прежнего <code>public.users.id</code>.</li>
+<li>Прочитать и объяснить политику «получатель видит свои приглашения».</li>
+<li>Проверить права на таблице и представлении, в том числе запросом чужой строки.</li>
+<li>Отличить отсутствие доступных строк от ошибки аутентификации.</li>
+</ul>
+</section>
+<section id="l19-preparation" class="level3">
+<h3>Подготовка преподавателя</h3>
+<p>Пройти <a href="files/lesson19/Подготовка_Supabase.md" download>Подготовку</a> до занятия. Создать два подтверждённых тестовых аккаунта в каждом используемом проекте, связать их с Лисом и Совой, проверить вход. Для подготовки ученических проектов можно заранее выдать пошаговую инструкцию; преподаватель проверяет готовность.</p>
+<p>Начальное состояние урока: четыре прежних приглашения существуют; чтение таблицы разрешено роли <code>anon</code> и роли <code>authenticated</code>, но подходящей политики RLS для приглашений ещё нет. Поэтому через API обе роли получают пустой список. Политику получателя добавляем только в Р3.</p>
+<p>Предварительно пройти весь урок на демонстрационной базе и выполнить проверку доступа. Затем вернуть только начальную стадию:</p>
+<div class="quiz-sql"><p><button type="button" class="btn" data-copy-sql>Скопировать SQL</button></p><pre class="sql"><code>drop policy if exists lesson19_invitations_recipient on public.invitations;</code></pre></div>
+<p>Это убирает политику чтения, не удаляя приглашения. В ученических проектах до урока выполняют подготовку, но не файл политики. Для основной работы достаточно <code>invitation_details</code>; статистические представления используются в домашке.</p>
+</section>
+<section id="l19-schedule" class="level3">
+<h3>Ход — 120 минут</h3>
+<div class="wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Время</th>
+<th>Работа</th>
+<th>Проверяемый результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Домашка и задача доступа</td>
+<td>Ученик различает отправителя и получателя</td>
+</tr>
+<tr>
+<td>10–25</td>
+<td>Р1 — вход Лиса</td>
+<td>Получен токен; объяснены ключ проекта и токен</td>
+</tr>
+<tr>
+<td>25–40</td>
+<td>Р2 — вход Совы, запросы до политики</td>
+<td>Два аккаунта входят, но приглашения пока не видны</td>
+</tr>
+<tr>
+<td>40–55</td>
+<td>Р3 — связь идентификаторов и политика SELECT</td>
+<td>Один GET даёт Лису приглашение 3, Сове — 1 и 2</td>
+</tr>
+<tr>
+<td>55–60</td>
+<td>Перерыв</td>
+<td></td>
+</tr>
+<tr>
+<td>60–75</td>
+<td>Р4 — представление и чужая строка</td>
+<td>Права сохраняются при чтении VIEW и смене фильтра</td>
+</tr>
+<tr>
+<td>75–105</td>
+<td>СР1–СР3 — самостоятельная проверка</td>
+<td>Восемь запросов, прогнозы и объяснение результатов</td>
+</tr>
+<tr>
+<td>105–115</td>
+<td>Проверка и выходное задание</td>
+<td>Ученик отличает фильтр, RLS и ошибку токена</td>
+</tr>
+<tr>
+<td>115–120</td>
+<td>Итог и домашка</td>
+<td>Сформулирован порядок проверки доступа</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="l19-start" class="level3">
+<h3>0–10 — постановка задачи</h3>
+<p>Коротко проверить домашку занятия 18: в <code>user_chat_stats</code> Лис и Сова имеют по два чата, Кот и Волк — по нулю. После подготовки урока чтение этого представления без входа сохраняется.</p>
+<p>Показать исходные четыре приглашения из практики. Попросить вручную выписать номера приглашений, адресованных Лису и Сове. Не путать «получил» с «отправил» или «состоит в этом чате».</p>
+<p>Сформулировать задачу приложения: пользователь может сам изменить URL запроса, поэтому одного фильтра <code>recipient_id=eq.1</code> недостаточно. Доступ должен проверяться на сервере.</p>
+</section>
+<section id="l19-login" class="level3">
+<h3>10–40 — вход и две сессии</h3>
+<p>В Р1 вместе собрать POST к <code>/auth/v1/token?grant_type=password</code>. Это получение сессии; POST не всегда означает вставку строки в таблицу. Метод и путь определяют действие.</p>
+<p>Показать в ответе <code>access_token</code>, <code>user.id</code>, <code>expires_in</code>. Токен копируется целиком в отдельную переменную <code>lis_token</code>; его значение на общий экран и в отчёт не выводим. Пароль отправляется при входе, в дальнейших GET используется токен.</p>
+<p>В Р2 ученики самостоятельно повторяют вход для Совы и сохраняют <code>sova_token</code>. Оба аккаунта получают роль API <code>authenticated</code>, но имеют разные идентификаторы Auth. Слово «администратор» в таблице участий не является ролью PostgreSQL.</p>
+<p>Один GET выполнить без Authorization, с токеном Лиса и с токеном Совы. До Р3 ожидаются три ответа <code>200 []</code>. При этом в SQL Editor владелец видит четыре приглашения. Подвести к выводу: успешный вход ещё не создаёт правило доступа к данным.</p>
+</section>
+<section id="l19-rls" class="level3">
+<h3>40–55 — одна политика чтения</h3>
+<p>Нарисовать связь:</p>
+<pre class="text"><code>проверенная сессия → UUID аккаунта → users.auth_user_id
+                                         ↓
+                                     users.id
+                                         ↓
+                             invitations.recipient_id</code></pre>
+<p>UUID аккаунта и числовой id персонажа — разные значения. Мы не меняем прежние внешние ключи; используем добавленную связь.</p>
+<p>Вместе прочитать SQL Р3. Ученики объясняют <code>FOR SELECT</code>, <code>TO authenticated</code>, <code>USING</code> и условие получателя. Подзапрос находит числовой id персонажа по идентификатору вошедшего аккаунта. Синтаксис вложенного SELECT выдаём готовым.</p>
+<p>После применения политики повторить тот же GET под обоими аккаунтами. Проверить номера строк. Без пользовательского токена приглашений по-прежнему не видно.</p>
+<p>Коротко разграничить GRANT и RLS: разрешение SELECT позволяет обратиться к таблице; политика определяет доступные строки. Старое открытое правило урока 17 удалено при подготовке. Добавление новой разрешающей политики рядом с прежней не сузило бы открытый доступ.</p>
+</section>
+<section id="l19-view" class="level3">
+<h3>60–75 — возвращаемся к представлению</h3>
+<p>В Р4 прочитать <code>invitation_details</code> с двумя токенами. Число и номера приглашений должны совпасть с таблицей, но появляются имя получателя и название чата.</p>
+<p>Показать <code>security_invoker = true</code> в определении прошлого урока. Представление использует права вызывающей роли и RLS исходных таблиц; отдельную политику на обычном VIEW мы не создаём. Поддержка этого режима есть в PostgreSQL 15 и новее. <a href="https://supabase.com/docs/guides/database/views">Документация Supabase</a>.</p>
+<p>Вместе запросить под Лисом приглашение 1. Результат — <code>200 []</code>. Это не доказательство отсутствия строки в базе: она существует, но этому аккаунту недоступна.</p>
+<p>Не проводить опыт с отключением RLS или превращением VIEW в представление с правами владельца. Для понимания достаточно сравнения действующих настроек и запросов.</p>
+</section>
+<section id="l19-independent" class="level3">
+<h3>75–105 — самостоятельная работа</h3>
+<p>На СР1–СР3 выделить полные 30 минут. Условия есть в практике, готовых URL этого блока там нет. Каждый сначала заполняет прогноз и только затем отправляет запрос. Токены и заголовки с их значениями в отчёт не входят.</p>
+<ul>
+<li>СР1: четыре запроса к приглашениям с разными аккаунтами и фильтрами.</li>
+<li>СР2: два запроса к знакомому представлению.</li>
+<li>СР3: запрос без токена и запрос с намеренно некорректным токеном.</li>
+</ul>
+<p>Помогать локализовать затруднение: вход, выбранный токен, имя поля, политика или представление. Не диктовать URL и номера ожидаемых строк. На 95-й минуте убедиться, что все дошли до СР3.</p>
+</section>
+<section id="l19-homework" class="level3">
+<h3>105–120 — проверка, итог и домашка</h3>
+<p>Сначала сверка в парах, затем <a href="files/lesson19/Ответы.md" download>Ответы</a>. Принимаем работу, если ученик получает правильные наборы строк и объясняет, почему замена <code>recipient_id</code> в URL не меняет его личность.</p>
+<p>Выходное задание: под Совой запросить через <code>invitation_details</code> приглашение 3. Без готового URL назвать ожидаемый ответ, выполнить запрос и объяснить результат.</p>
+<p>Домашка Д1–Д3 в практике: применить права к знакомой статистике приглашений, сравнить результаты двух пользователей и объяснить судьбу чатов с нулём доступных приглашений. Данные и политики не менять.</p>
+<p>Устный итог: ключ проекта → вход → токен пользователя → права таблицы → политика строк → фильтр запроса → JSON. Это схема для объяснения результата, а не физический план выполнения SQL.</p>
+</section>
+<section id="l19-pace" class="level3">
+<h3>Если темп отличается</h3>
+<p>Если группа отстаёт, Р2 провести в парах, а связь UUID с числовым id выдать как готовую схему. Сохранить время самостоятельной проверки. Если вход не работает из-за сети, разобрать ожидаемые результаты на бумаге, но отметить, что практическое выполнение ещё предстоит.</p>
+<p>Если группа идёт быстрее, начать домашку со статистикой прямо на уроке. Полномочия модератора, запись данных и обновление токенов в обязательную часть не добавляем.</p>
+<p>Следующий шаг на той же БД: принятие приглашения как единое действие — изменение статуса и добавление участника. Это позволит ввести транзакцию и серверную команду.</p>
+</section>
+
+<details class="lesson-answer" id="l19-setup"><summary>Подготовка Supabase и Postman</summary><p>Подготовку выполняют до урока в выделенных учебных проектах занятий 17–18. Для каждого проекта нужны два тестовых аккаунта: Лис и Сова. Преподаватель предварительно проходит весь сценарий в своей демонстрационной базе.</p>
+<section id="l19-setup-section-1" class="level3">
+<h3>1. Проверяем базу прошлого занятия</h3>
+<p>При первом переходе с урока 18 выполните его <a href="files/lesson18/Проверка_базы.sql" download>проверку базы</a>. Она ожидает старый открытый доступ <code>anon</code>; <strong>после настройки урока 19 эта проверка уже не подходит</strong>.</p>
+<p>Должны сохраниться:</p>
+<ul>
+<li><code>users</code>: 1 — Лис, 2 — Сова, 3 — Кот, 4 — Волк.</li>
+<li><code>chats</code>: 10 — Общий, 11 — Игры, 12 — Новый чат.</li>
+<li>Четыре участия и четыре приглашения из практики урока 18.</li>
+<li><code>invitation_details</code> и <code>chat_invitation_stats</code> из самостоятельной работы урока 18.</li>
+</ul>
+<p>Если этих двух представлений нет, выполните соответствующие блоки <a href="files/lesson18/Решения.sql" download>решений урока 18</a> до подготовки урока 19. Проверьте их колонки по практике. <code>user_chat_stats</code> нужен для короткой проверки прежней домашки; при отсутствии завершите соответствующее задание урока 18.</p>
+<p>Не запускайте заново стартовый скрипт урока 17 в существующей базе. Подготовка нового урока сохраняет строки, добавляет связь с аккаунтом и меняет права.</p>
+</section>
+<section id="l19-setup-section-2" class="level3">
+<h3>2. Создаём два аккаунта Auth</h3>
+<p>В панели нужного проекта откройте <strong>Authentication → Users</strong> и используйте создание пользователя с email и паролем. Создайте два отдельных тестовых аккаунта, один для Лиса, другой для Совы; подтвердите email при создании (Auto Confirm User, если интерфейс показывает этот переключатель). Не используйте приглашение по почте вместо создания аккаунта с известным паролем.</p>
+<p>Используйте тестовые адреса под своим контролем и отдельные пароли для этого упражнения. В каждом проекте должен работать вход по email и паролю. При включённой CAPTCHA заранее проверьте совместимость с учебным сценарием Postman; обычный запрос из практики не содержит CAPTCHA-токена.</p>
+<p>Сохраните для каждого аккаунта email, пароль и его <strong>User UID / id</strong>. UUID берём именно из Auth, не из числового поля <code>public.users.id</code>. SQL-скрипт не создаёт аккаунты и не записывает пароли напрямую в таблицы Supabase. Управление пользователями описано в <a href="https://supabase.com/docs/guides/auth/managing-user-data">документации Supabase</a>.</p>
+<p>Если аккаунты уже подготовлены, используйте их повторно. Создавать новые перед каждым уроком не нужно.</p>
+</section>
+<section id="l19-setup-section-3" class="level3">
+<h3>3. Связываем аккаунты и готовим права</h3>
+<p>Откройте <a href="files/lesson19/Подготовка_базы.sql" download>Подготовка_базы.sql</a>. В объявлениях <code>lis_text</code> и <code>sova_text</code> замените метки <code>LIS_AUTH_UUID</code> и <code>SOVA_AUTH_UUID</code> на UUID созданных аккаунтов. Выполните весь файл в SQL Editor от владельца проекта.</p>
+<p>Скрипт в одной транзакции:</p>
+<ol type="1">
+<li>Проверяет исходные данные и отсутствие неизвестных политик на четырёх учебных таблицах.</li>
+<li>Добавляет <code>public.users.auth_user_id</code>: UUID, уникальный при наличии, внешний ключ на <code>auth.users.id</code>. При удалении аккаунта связь становится NULL; персонаж и история чатов остаются.</li>
+<li>Связывает пользователя 1 с аккаунтом Лиса, пользователя 2 — с аккаунтом Совы. Существующую другую привязку автоматически не перезаписывает.</li>
+<li>Убирает старые учебные политики и клиентские права изменения, включая PATCH таблицы <code>users</code> из урока 17. Клиент не может менять привязку аккаунта.</li>
+<li>Оставляет <code>users</code>, <code>chats</code>, <code>chat_members</code> общими справочниками с чтением для <code>anon</code> и <code>authenticated</code>.</li>
+<li>Даёт обеим ролям SELECT на <code>invitations</code>, оставляет RLS включённым и убирает политики приглашений. Пока все клиентские SELECT возвращают пустой список.</li>
+<li>Даёт чтение существующих представлений урока 18 обеим ролям и проверяет <code>security_invoker = true</code>. Их SQL-определения не меняет.</li>
+</ol>
+<p><strong>Это узкая модель защиты приглашений.</strong> Она не реализует закрытые чаты или полный набор прав мессенджера: имена, названия чатов и участия остаются общими учебными данными. Поле Auth UUID не является паролем или токеном.</p>
+<p>Если файл завершился ошибкой, выполните <code>rollback;</code>, исправьте причину и запустите целиком ещё раз. При повторном успешном запуске он возвращает начало урока и удаляет уже созданную политику получателя. В середине ученической практики его не перезапускаем.</p>
+<p>Представления с другими именами и пользовательские RPC этот файл не проверяет. Он предназначен для известной выделенной базы курса; при дополнительных объектах, выдающих приглашения, сначала проверьте их доступ отдельно.</p>
+</section>
+<section id="l19-setup-section-4" class="level3">
+<h3>4. Готовим Postman</h3>
+<p>Импортируйте <a href="files/lesson19/Урок_19.postman_environment.json" download>окружение</a>. Заполните <code>base_url</code>, <code>publishable_key</code>, email и пароли двух аккаунтов. Токены пока оставьте пустыми. Все значения в распространяемом файле намеренно пустые.</p>
+<p>У коллекции и каждого запроса выберите Authorization → No Auth; заголовки задаём вручную. Получение сессии:</p>
+<pre class="http"><code>POST {{base_url}}/auth/v1/token?grant_type=password
+apikey: {{publishable_key}}
+Content-Type: application/json
+
+{&quot;email&quot;:&quot;{{lis_email}}&quot;,&quot;password&quot;:&quot;{{lis_password}}&quot;}</code></pre>
+<p>Это полный пример HTTP; в Body → raw → JSON вставляем только JSON. Для Совы используются её переменные. Запрос соответствует <a href="https://github.com/supabase/auth/blob/master/openapi.yaml">REST-описанию Supabase Auth</a>, маршрут <code>/token</code> с <code>grant_type=password</code>.</p>
+<p>Проверяем успешный вход обоих аккаунтов. Access_token сохраняем в <code>lis_token</code> и <code>sova_token</code>; refresh_token в этом уроке не используем. При истечении access_token выполняем вход повторно. Пароли, ключи и токены не включаем в отчёты и распространяемые экспорты.</p>
+<p>У GET два разных заголовка:</p>
+<div class="wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Заголовок</th>
+<th>Содержимое</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>apikey</code></td>
+<td><code>{{publishable_key}}</code> — ключ проекта</td>
+</tr>
+<tr>
+<td><code>Authorization</code></td>
+<td><code>Bearer {{lis_token}}</code> или <code>Bearer {{sova_token}}</code> — пользовательская сессия</td>
+</tr>
+</tbody>
+</table></div>
+<p>Publishable key не подставляем в Bearer. Различие ключей описано в <a href="https://supabase.com/docs/guides/getting-started/api-keys">документации Supabase</a>. Для запроса без входа убираем Authorization целиком, сохраняя apikey. Административные ключи в Postman для этого занятия не используются.</p>
+</section>
+<section id="l19-setup-section-5" class="level3">
+<h3>5. Прогон преподавателя</h3>
+<ol type="1">
+<li>После подготовки прочитать приглашения без токена и с каждым из двух токенов. Все три запроса дают <code>200 []</code>.</li>
+<li>Проверить в SQL Editor владельца, что четыре приглашения остались на месте.</li>
+<li>Выполнить <a href="files/lesson19/Политика_чтения.sql" download>Политика_чтения.sql</a>, соответствующий Р3.</li>
+<li>Повторить один GET: Лис видит id 3, Сова — 1 и 2, без входа — пусто.</li>
+<li>Повторить через <code>invitation_details</code>; получить те же номера приглашений.</li>
+<li>Проверить все восемь заданий самостоятельной работы и три запроса домашки по <a href="files/lesson19/Ответы.md" download>Ответам</a>.</li>
+<li>Выполнить <a href="files/lesson19/Проверка_доступа.sql" download>Проверка_доступа.sql</a>. Она имитирует claims и роли внутри транзакции, проверяет RLS, VIEW, статистику и отсутствие прав изменения. Она не проверяет пароли, подписи токенов, HTTP или настройки Data API.</li>
+<li>Перед занятием удалить только политику получателя:</li>
+</ol>
+<div class="quiz-sql"><p><button type="button" class="btn" data-copy-sql>Скопировать SQL</button></p><pre class="sql"><code>drop policy if exists lesson19_invitations_recipient on public.invitations;</code></pre></div>
+<p>Проверить начальное <code>200 []</code> ещё раз. После самого урока политику оставляем включённой для домашки.</p>
+<p>Старые permissive-политики нельзя оставлять рядом с новой в надежде сузить доступ: разрешающие условия для применимых политик объединяются через OR. Подготовка удаляет старое открытое правило. Подробности — <a href="https://www.postgresql.org/docs/17/ddl-rowsecurity.html">политики PostgreSQL</a>.</p>
+</section>
+<section id="l19-setup-section-6" class="level3">
+<h3>6. Если результат отличается</h3>
+<div class="wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Признак</th>
+<th>Проверка</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ошибка входа</td>
+<td>Email/пароль, подтверждение email, проект, включённый провайдер и CAPTCHA</td>
+</tr>
+<tr>
+<td><code>401</code> при GET с токеном</td>
+<td>Токен целиком, правильный проект, срок действия, ровно один Authorization</td>
+</tr>
+<tr>
+<td>После Р3 у обоих пользователей пусто</td>
+<td>Привязка UUID, выбранные токены, наличие политики получателя</td>
+</tr>
+<tr>
+<td>Видны все приглашения</td>
+<td>Старое открытое правило, отключённый RLS, административный ключ, VIEW без security_invoker</td>
+</tr>
+<tr>
+<td>Таблица читается, VIEW даёт отказ</td>
+<td>SELECT на VIEW и его исходные таблицы, выполнение подготовки после урока 18</td>
+</tr>
+<tr>
+<td>Без токена отказ вместо <code>200 []</code></td>
+<td>В нашей настройке anon должен иметь SELECT; проверить GRANT и отсутствие скрытого Authorization</td>
+</tr>
+<tr>
+<td>После урока перестал работать прежний PATCH users</td>
+<td>Ожидаемо: учебные права изменения закрыты</td>
+</tr>
+<tr>
+<td>SQL Editor показывает больше строк, чем API</td>
+<td>Ожидаемо для владельца; права пользователя проверяем через API</td>
+</tr>
+</tbody>
+</table></div>
+<p>Коллекцию готовых решений ученикам не раздаём: запросы они собирают сами по практике.</p>
+</section>
+<section id="l19-setup-section-7" class="level3">
+<h3>Проверка подготовленных материалов</h3>
+<p>04.12.2026 SQL пройден локально на PostgreSQL 19 в PGlite с тестовыми ролями, таблицей аккаунтов и функцией чтения UUID из имитированных claims. Проверены переход 17 → 18 → 19, начальное отсутствие доступа, политика из ученической практики, результаты таблиц и представлений, статистика, запрет изменения привязки через клиентские роли, повторная подготовка и сохранность исходных строк. Дополнительно проверены остановка при неизвестной политике и отказ от VIEW без security_invoker.</p>
+<p>Это проверка SQL-части. Живые Supabase Auth, Data API, пароли и HTTP-ответы в этой проверке не использовались; перед занятием нужен прогон раздела 5 на учебном проекте.</p>
+</section>
+</details>
+<details class="lesson-answer" id="l19-sql-setup"><summary>SQL подготовки базы · до занятия</summary><p><a class="btn" href="files/lesson19/Подготовка_базы.sql" download>Скачать SQL</a></p><div class="quiz-sql"><p><button type="button" class="btn" data-copy-sql>Скопировать SQL</button></p><pre class="sql"><code>-- Урок 19. Только для выделенной учебной БД чатов занятий 17–18.
+-- ВНИМАНИЕ: меняет права четырёх учебных таблиц и известных VIEW.
+-- Старые данные не удаляет; добавляет users.auth_user_id и две связи с Auth.
+-- Повторный запуск возвращает НАЧАЛО урока: приглашения снова скрыты всем клиентам.
+-- Вставьте UUID двух заранее созданных подтверждённых аккаунтов вместо двух меток.
+-- Запускать целиком от владельца в SQL Editor, не из API.
+begin;
+
+do $$
+begin
+  if current_setting(&#x27;server_version_num&#x27;)::integer &lt; 150000 then
+    raise exception &#x27;Нужен PostgreSQL 15 или новее.&#x27;;
+  end if;
+  if to_regclass(&#x27;auth.users&#x27;) is null
+     or to_regclass(&#x27;public.users&#x27;) is null
+     or to_regclass(&#x27;public.chats&#x27;) is null
+     or to_regclass(&#x27;public.chat_members&#x27;) is null
+     or to_regclass(&#x27;public.invitations&#x27;) is null then
+    raise exception &#x27;Не найдены Auth или таблицы урока 17. Проверьте учебный проект.&#x27;;
+  end if;
+  if (select count(*) from public.users) &lt;&gt; 4
+     or (select count(*) from public.chats) &lt;&gt; 3
+     or (select count(*) from public.chat_members) &lt;&gt; 4
+     or (select count(*) from public.invitations) &lt;&gt; 4 then
+    raise exception &#x27;Ожидаются 4 пользователя, 3 чата, 4 участия, 4 приглашения. Сверьте данные без автоматического сброса.&#x27;;
+  end if;
+  if exists (
+    select * from (values (1, &#x27;Лис&#x27;), (2, &#x27;Сова&#x27;), (3, &#x27;Кот&#x27;), (4, &#x27;Волк&#x27;)) as e(id, nickname)
+    except select id, nickname from public.users
+  ) or exists (
+    select * from (values (10, &#x27;Общий&#x27;), (11, &#x27;Игры&#x27;), (12, &#x27;Новый чат&#x27;)) as e(id, name)
+    except select id, name from public.chats
+  ) or exists (
+    select * from (values
+      (1, 1, 10, &#x27;администратор&#x27;), (2, 2, 11, &#x27;администратор&#x27;),
+      (3, 2, 10, &#x27;модератор&#x27;), (4, 1, 11, &#x27;участник&#x27;)
+    ) as e(id, user_id, chat_id, role)
+    except select id, user_id, chat_id, role from public.chat_members
+  ) or exists (
+    select * from (values
+      (1, 1, 2, 10, &#x27;отклонено&#x27;), (2, 1, 2, 10, &#x27;принято&#x27;),
+      (3, 2, 1, 11, &#x27;принято&#x27;), (4, 1, 3, 10, &#x27;ожидает&#x27;)
+    ) as e(id, sender_id, recipient_id, chat_id, status)
+    except select id, sender_id, recipient_id, chat_id, status from public.invitations
+  ) then
+    raise exception &#x27;Исходные значения отличаются от урока 18; сверьте их перед настройкой прав.&#x27;;
+  end if;
+  if to_regclass(&#x27;public.invitation_details&#x27;) is null
+     or to_regclass(&#x27;public.chat_invitation_stats&#x27;) is null then
+    raise exception &#x27;Нужны invitation_details и chat_invitation_stats из урока 18. Создайте их по прошлому уроку.&#x27;;
+  end if;
+  -- Не перезаписываем неизвестные политики даже на учебных таблицах.
+  if exists (
+    select 1 from pg_policies
+    where schemaname = &#x27;public&#x27;
+      and tablename in (&#x27;users&#x27;, &#x27;chats&#x27;, &#x27;chat_members&#x27;, &#x27;invitations&#x27;)
+      and policyname not in (
+        &#x27;lesson17_users_select&#x27;, &#x27;lesson17_users_insert&#x27;,
+        &#x27;lesson17_users_update&#x27;, &#x27;lesson17_users_delete&#x27;,
+        &#x27;lesson17_chats_select&#x27;, &#x27;lesson17_members_select&#x27;,
+        &#x27;lesson17_invitations_select&#x27;,
+        &#x27;lesson19_users_read&#x27;, &#x27;lesson19_chats_read&#x27;,
+        &#x27;lesson19_members_read&#x27;, &#x27;lesson19_invitations_recipient&#x27;
+      )
+  ) then
+    raise exception &#x27;Найдены неизвестные политики. Проверьте, что это выделенная учебная база; изменения отменены.&#x27;;
+  end if;
+end $$;
+
+alter table public.users
+  add column if not exists auth_user_id uuid;
+
+do $$
+declare
+  lis_text text := &#x27;LIS_AUTH_UUID&#x27;;
+  sova_text text := &#x27;SOVA_AUTH_UUID&#x27;;
+  lis_id uuid;
+  sova_id uuid;
+begin
+  if lis_text = &#x27;LIS_&#x27; || &#x27;AUTH_UUID&#x27; or sova_text = &#x27;SOVA_&#x27; || &#x27;AUTH_UUID&#x27; then
+    raise exception &#x27;Замените LIS_AUTH_UUID и SOVA_AUTH_UUID в начале этого блока на UUID аккаунтов из Authentication → Users.&#x27;;
+  end if;
+  lis_id := lis_text::uuid;
+  sova_id := sova_text::uuid;
+  if lis_id = sova_id then
+    raise exception &#x27;Для Лиса и Совы нужны разные аккаунты.&#x27;;
+  end if;
+  if (select count(*) from auth.users
+      where id in (lis_id, sova_id) and email_confirmed_at is not null) &lt;&gt; 2 then
+    raise exception &#x27;Оба UUID должны принадлежать подтверждённым аккаунтам Auth этого проекта.&#x27;;
+  end if;
+  if exists (
+    select 1 from public.users
+    where auth_user_id is not null
+      and not ((id = 1 and auth_user_id = lis_id) or (id = 2 and auth_user_id = sova_id))
+  ) then
+    raise exception &#x27;Уже есть другая привязка аккаунтов. Сверьте её вручную; автоматической перепривязки нет.&#x27;;
+  end if;
+  if not exists (
+    select 1 from pg_constraint
+    where conrelid = &#x27;public.users&#x27;::regclass and conname = &#x27;lesson19_users_auth_unique&#x27;
+  ) then
+    alter table public.users add constraint lesson19_users_auth_unique unique (auth_user_id);
+  end if;
+  if not exists (
+    select 1 from pg_constraint
+    where conrelid = &#x27;public.users&#x27;::regclass and conname = &#x27;lesson19_users_auth_fk&#x27;
+  ) then
+    alter table public.users add constraint lesson19_users_auth_fk
+      foreign key (auth_user_id) references auth.users(id) on delete set null;
+  end if;
+  update public.users set auth_user_id = lis_id where id = 1;
+  update public.users set auth_user_id = sova_id where id = 2;
+end $$;
+
+-- Убираем старые разрешения на изменение users, включая возможные права на колонки.
+do $$
+declare
+  table_name text;
+  columns_sql text;
+  pol record;
+begin
+  foreach table_name in array array[&#x27;users&#x27;, &#x27;chats&#x27;, &#x27;chat_members&#x27;, &#x27;invitations&#x27;] loop
+    execute format(&#x27;alter table public.%I enable row level security&#x27;, table_name);
+    execute format(&#x27;revoke all on table public.%I from public, anon, authenticated&#x27;, table_name);
+    select string_agg(quote_ident(attname), &#x27;, &#x27; order by attnum) into columns_sql
+    from pg_attribute
+    where attrelid = format(&#x27;public.%I&#x27;, table_name)::regclass
+      and attnum &gt; 0 and not attisdropped;
+    execute format(&#x27;revoke all (%s) on table public.%I from public, anon, authenticated&#x27;,
+      columns_sql, table_name);
+    for pol in
+      select policyname from pg_policies
+      where schemaname = &#x27;public&#x27; and tablename = table_name
+    loop
+      execute format(&#x27;drop policy %I on public.%I&#x27;, pol.policyname, table_name);
+    end loop;
+  end loop;
+end $$;
+
+grant usage on schema public to anon, authenticated;
+grant select on public.users, public.chats, public.chat_members, public.invitations
+  to anon, authenticated;
+
+-- Три справочника остаются общими в ЭТОМ упражнении. Приглашения защищаем отдельно.
+create policy lesson19_users_read on public.users
+  for select to anon, authenticated using (true);
+create policy lesson19_chats_read on public.chats
+  for select to anon, authenticated using (true);
+create policy lesson19_members_read on public.chat_members
+  for select to anon, authenticated using (true);
+
+-- Приглашения здесь остаются БЕЗ политики: через API будет [].
+-- Политика получателя создаётся учениками в Р3.
+
+do $$
+declare
+  view_name text;
+  view_oid regclass;
+  columns_sql text;
+begin
+  foreach view_name in array array[
+    &#x27;chat_roster&#x27;, &#x27;chat_stats&#x27;, &#x27;active_chats&#x27;, &#x27;invitation_details&#x27;,
+    &#x27;chat_invitation_stats&#x27;, &#x27;frequent_invitation_chats&#x27;,
+    &#x27;user_chat_stats&#x27;, &#x27;chat_totals&#x27;, &#x27;chat_join_dates&#x27;
+  ] loop
+    view_oid := to_regclass(format(&#x27;public.%I&#x27;, view_name));
+    if view_oid is null then
+      continue; -- Бонусные представления могли не создавать.
+    end if;
+    if not exists (
+      select 1 from pg_class
+      where oid = view_oid and relkind = &#x27;v&#x27;
+        and coalesce(reloptions, array[]::text[]) @&gt; array[&#x27;security_invoker=true&#x27;]
+    ) then
+      raise exception &#x27;Представление % должно иметь security_invoker=true, как в уроке 18.&#x27;, view_name;
+    end if;
+    execute format(&#x27;revoke all on public.%I from public, anon, authenticated&#x27;, view_name);
+    select string_agg(quote_ident(attname), &#x27;, &#x27; order by attnum) into columns_sql
+    from pg_attribute where attrelid = view_oid and attnum &gt; 0 and not attisdropped;
+    execute format(&#x27;revoke all (%s) on public.%I from public, anon, authenticated&#x27;,
+      columns_sql, view_name);
+    execute format(&#x27;grant select on public.%I to anon, authenticated&#x27;, view_name);
+  end loop;
+end $$;
+
+notify pgrst, &#x27;reload schema&#x27;;
+commit;
+
+select id, nickname, auth_user_id from public.users order by id;
+-- Теперь выполнить Р1–Р2. Политика_чтения.sql — только на этапе Р3.
+</code></pre></div></details>
+<details class="lesson-answer" id="l19-policy"><summary>Политика чтения · этап Р3</summary><p><a class="btn" href="files/lesson19/Политика_чтения.sql" download>Скачать SQL</a></p><div class="quiz-sql"><p><button type="button" class="btn" data-copy-sql>Скопировать SQL</button></p><pre class="sql"><code>-- Урок 19, Р3. Выполнить целиком ПОСЛЕ Подготовка_базы.sql.
+-- Применяем во время общего разбора, после опыта «вошли, но строк ещё нет».
+begin;
+
+drop policy if exists lesson19_invitations_recipient on public.invitations;
+create policy lesson19_invitations_recipient
+on public.invitations
+for select
+to authenticated
+using (
+  recipient_id = (
+    select u.id
+    from public.users as u
+    where u.auth_user_id = (select auth.uid())
+  )
+);
+
+commit;
+</code></pre></div></details>
+<details class="lesson-answer" id="l19-practice"><summary>Практика учеников целиком</summary><p>Сегодня войдём в знакомую БД чатов под двумя пользователями и проверим, почему один запрос возвращает им разные данные.</p>
+<p>Работаем в своём подготовленном учебном проекте занятий 17–18. SQL выполняем в SQL Editor, HTTP-запросы — в Postman. Перед запросом записываем прогноз, после — фактический результат.</p>
+<section id="l19-practice-section-1" class="level3">
+<h3>План работы</h3>
+<ol type="1">
+<li>Войти под Лисом и Совой, получить два токена.</li>
+<li>Вместе разобрать правило «получатель видит свои приглашения».</li>
+<li>Прочитать таблицу и представление с разными токенами.</li>
+<li>Самостоятельно проверить доступ восемью запросами.</li>
+<li>Объяснить результаты и выполнить домашку на статистике.</li>
+</ol>
+</section>
+<section id="l19-practice-section-2" class="level3">
+<h3>Наши данные и правило</h3>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>id пользователя</th>
+<th>Ник</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Лис</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Сова</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Кот</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Волк</td>
+</tr>
+</tbody>
+</table></div>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>id приглашения</th>
+<th>sender_id</th>
+<th>recipient_id</th>
+<th>chat_id</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>10</td>
+<td>отклонено</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+<td>10</td>
+<td>принято</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>11</td>
+<td>принято</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1</td>
+<td>3</td>
+<td>10</td>
+<td>ожидает</td>
+</tr>
+</tbody>
+</table></div>
+<p>Чаты: 10 — «Общий», 11 — «Игры», 12 — «Новый чат».</p>
+<p><strong>Правило урока: приглашение читает только его получатель.</strong> Отправитель, администратор и модератор не получают дополнительных прав по этому правилу.</p>
+<p>До отправки запросов выпишите номера приглашений, которые должны быть доступны Лису и Сове после настройки правила. Это ваши прогнозы.</p>
+</section>
+<section id="l19-practice-section-3" class="level3">
+<h3>Подготовка</h3>
+<p>Преподаватель заранее подготовил два аккаунта Supabase Auth и их связь с Лисом и Совой. Строка в нашей таблице <code>users</code> сама по себе не является аккаунтом для входа.</p>
+<p>Импортируйте <a href="files/lesson19/Урок_19.postman_environment.json" download>пустое окружение Postman</a>, сделайте его активным и заполните:</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Переменная</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>base_url</code></td>
+<td>Адрес вашего учебного проекта без завершающего /</td>
+</tr>
+<tr>
+<td><code>publishable_key</code></td>
+<td>Клиентский ключ этого же проекта</td>
+</tr>
+<tr>
+<td><code>lis_email</code>, <code>lis_password</code></td>
+<td>Данные подготовленного аккаунта Лиса</td>
+</tr>
+<tr>
+<td><code>sova_email</code>, <code>sova_password</code></td>
+<td>Данные подготовленного аккаунта Совы</td>
+</tr>
+<tr>
+<td><code>lis_token</code>, <code>sova_token</code></td>
+<td>Пока пусто; заполним после входа</td>
+</tr>
+</tbody>
+</table></div>
+<p>Пароли и токены храним в локальных значениях окружения, не публикуем и не включаем в сдаваемые файлы. Пометка sensitive скрывает значение в интерфейсе, но сама по себе не гарантирует, что экспорт его исключит.</p>
+<p>Создайте коллекцию «Мои запросы — урок 19». В коллекции и каждом запросе выберите <strong>Authorization → No Auth</strong>: заголовок Authorization будем добавлять вручную во вкладке Headers. Это настройка Postman, а не запрет отправлять наш заголовок.</p>
+<p>Для всех запросов нужен <code>apikey: {{publishable_key}}</code>. Пароли и пользовательские токены не подставляются вместо publishable key.</p>
+</section>
+<section id="l19-practice-section-4" class="level3">
+<h3>Р1 — входим под Лисом</h3>
+<p>Создайте запрос:</p>
+<pre class="http"><code>POST {{base_url}}/auth/v1/token?grant_type=password
+apikey: {{publishable_key}}
+Content-Type: application/json</code></pre>
+<p>Во вкладке <strong>Body → raw → JSON</strong> введите только:</p>
+<pre class="json"><code>{
+  &quot;email&quot;: &quot;{{lis_email}}&quot;,
+  &quot;password&quot;: &quot;{{lis_password}}&quot;
+}</code></pre>
+<p>Заголовок Authorization для этого запроса не добавляем. Если Postman уже поставил Content-Type, второй такой заголовок не нужен.</p>
+<p>При успешном входе ожидаем <code>200</code> и объект ответа. Найдите:</p>
+<ul>
+<li><code>access_token</code> — токен для следующих запросов;</li>
+<li><code>user.id</code> — UUID аккаунта Supabase Auth;</li>
+<li><code>expires_in</code> — срок действия выданного access_token в секундах.</li>
+</ul>
+<p>Скопируйте <strong>значение</strong> access_token целиком, без кавычек, в <code>lis_token</code>. Это длинная строка; не копируйте весь JSON ответа.</p>
+<p>Ответьте устно: где мы ввели пароль? Почему POST здесь не создаёт новое приглашение?</p>
+<p>Если получили ошибку входа, проверьте данные с преподавателем. Не пытайтесь исправить её административным ключом.</p>
+</section>
+<section id="l19-practice-section-5" class="level3">
+<h3>Р2 — входим под Совой и сравниваем запросы</h3>
+<p>Самостоятельно соберите такой же запрос входа, используя данные Совы. Сохраните её access_token в <code>sova_token</code>. Сравните <code>user.id</code> в двух ответах, не показывая токены.</p>
+<p>Теперь создайте GET:</p>
+<pre class="http"><code>GET {{base_url}}/rest/v1/invitations?select=id,sender_id,recipient_id,status&amp;order=id.asc
+apikey: {{publishable_key}}
+Authorization: Bearer {{lis_token}}</code></pre>
+<p>Body → none. В Headers должен быть ровно один активный Authorization. Между словом Bearer и токеном — пробел.</p>
+<p>Выполните один и тот же GET трижды:</p>
+<ol type="1">
+<li>С <code>Bearer {{lis_token}}</code>.</li>
+<li>С <code>Bearer {{sova_token}}</code>.</li>
+<li>С полностью отключённой строкой Authorization.</li>
+</ol>
+<p><strong>До Р3 все три запроса возвращают <code>200 []</code>.</strong> Таблица доступна для чтения, но правила, разрешающего видеть приглашения, пока нет. Если видны все четыре строки, остановитесь и покажите результат преподавателю: подготовка прав ещё не завершена.</p>
+<p>В SQL Editor выполните:</p>
+<div class="quiz-sql"><p><button type="button" class="btn" data-copy-sql>Скопировать SQL</button></p><pre class="sql"><code>select id, sender_id, recipient_id, status
+from public.invitations
+order by id;</code></pre></div>
+<p>Почему владелец базы видит четыре строки, а вошедший пользователь через API пока не видит ни одной?</p>
+</section>
+<section id="l19-practice-section-6" class="level3">
+<h3>Р3 — разрешаем получателю читать свои приглашения</h3>
+<p>В Supabase два разных набора пользователей:</p>
+<div class="wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Объект</th>
+<th>Что означает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>auth.users</code></td>
+<td>Аккаунты для входа, их идентификаторы имеют тип UUID</td>
+</tr>
+<tr>
+<td><code>public.users</code></td>
+<td>Знакомые персонажи чатов с числовыми id 1, 2, 3, 4</td>
+</tr>
+<tr>
+<td><code>public.users.auth_user_id</code></td>
+<td>Добавленная при подготовке связь персонажа с аккаунтом</td>
+</tr>
+</tbody>
+</table></div>
+<p>Пароли в <code>public.users</code> не хранятся. Для Кота и Волка аккаунты в обязательной практике не создавали, поэтому их <code>auth_user_id</code> равен NULL.</p>
+<p>Посмотрите связь в SQL Editor:</p>
+<div class="quiz-sql"><p><button type="button" class="btn" data-copy-sql>Скопировать SQL</button></p><pre class="sql"><code>select id, nickname, auth_user_id
+from public.users
+order by id;</code></pre></div>
+<p>Функция <code>auth.uid()</code> возвращает UUID пользователя из проверенной сессии API. Она не читает <code>recipient_id</code> из URL. Обычная сессия SQL Editor владельца не является сессией Лиса или Совы.</p>
+<p><strong>Вместе с преподавателем</strong> выполните в SQL Editor:</p>
+<div class="quiz-sql"><p><button type="button" class="btn" data-copy-sql>Скопировать SQL</button></p><pre class="sql"><code>create policy lesson19_invitations_recipient
+on public.invitations
+for select
+to authenticated
+using (
+  recipient_id = (
+    select u.id
+    from public.users as u
+    where u.auth_user_id = (select auth.uid())
+  )
+);</code></pre></div>
+<p>Этот блок создаём один раз. Если политика уже существует, не добавляйте вторую: покажите сообщение преподавателю.</p>
+<p>Разберите правило по частям:</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Часть</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>on public.invitations</code></td>
+<td>Правило относится к приглашениям</td>
+</tr>
+<tr>
+<td><code>for select</code></td>
+<td>Правило для чтения</td>
+</tr>
+<tr>
+<td><code>to authenticated</code></td>
+<td>Применяется к вошедшим пользователям</td>
+</tr>
+<tr>
+<td>Подзапрос к <code>users</code></td>
+<td>Находит числовой id персонажа по UUID аккаунта</td>
+</tr>
+<tr>
+<td><code>using (...)</code></td>
+<td>Пропускает строки, для которых условие истинно</td>
+</tr>
+</tbody>
+</table></div>
+<p>Повторите три GET из Р2. Сравните с прогнозами из начала урока.</p>
+<p>Дополните фразы: «Лис видит приглашения …, потому что …». «Сова видит приглашения …, потому что …». «Без пользовательского токена …».</p>
+<p>Ключ проекта остаётся одним и тем же. Меняется токен пользователя.</p>
+</section>
+<section id="l19-practice-section-7" class="level3">
+<h3>Р4 — проверяем представление и чужую строку</h3>
+<p>В прошлом уроке вы создали <code>invitation_details</code> с полями <code>invitation_id, chat_id, chat_name, recipient_id, recipient_nickname, status</code>.</p>
+<p>Вместе составьте GET к этому представлению. Выведите <code>invitation_id,chat_name,recipient_nickname,status</code>, отсортируйте по <code>invitation_id</code>. Повторите с токенами Лиса и Совы. Сравните номера приглашений с таблицей.</p>
+<p>В определении представления есть <code>with (security_invoker = true)</code>: при чтении учитываются права вызывающей роли и правила исходных таблиц. Команды для доступа преподаватель уже подготовил.</p>
+<p>Теперь под Лисом запросите таблицу <code>invitations</code> с условием <code>id=eq.1</code>. Сначала спрогнозируйте результат. Объясните, почему знание номера чужого приглашения не даёт права его прочитать.</p>
+</section>
+<section id="l19-practice-section-8" class="level3">
+<h3>СР1–СР3 — 30 минут самостоятельной работы</h3>
+<p>Работайте самостоятельно, используя свои записи. Исходные данные и политики не меняйте. Для каждого пункта создайте отдельный сохранённый запрос. Здесь вы сами выбираете URL, параметры и заголовки.</p>
+<p>В отчёте используйте таблицу:</p>
+<div class="wrap"><table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>Пункт</th>
+<th>Аккаунт</th>
+<th>Метод и путь без адреса проекта</th>
+<th>Прогноз: номера строк или ошибка</th>
+<th>HTTP-статус</th>
+<th>Фактические номера строк или код ошибки</th>
+<th>Объяснение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>СР1.1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Для представления записывайте значения <code>invitation_id</code>. Пароли, ключи, ответы входа и значения токенов в отчёт не включайте.</p>
+<section id="l19-practice-section-9" class="level4">
+<h4>СР1 — четыре запроса к таблице</h4>
+<p>Во всех четырёх запросах выведите <code>id,recipient_id,status</code>, сортируйте по <code>id</code>.</p>
+<ol type="1">
+<li>Под Лисом получите все доступные ему приглашения без фильтра по получателю.</li>
+<li>Под Лисом попробуйте получить приглашения, адресованные Сове.</li>
+<li>Под Совой получите доступные ей приглашения со статусом «принято».</li>
+<li>Под Совой попробуйте прочитать приглашение 4.</li>
+</ol>
+<p>Объясните: какие строки убрала политика, а какие — дополнительный фильтр запроса?</p>
+</section>
+<section id="l19-practice-section-10" class="level4">
+<h4>СР2 — два запроса к представлению</h4>
+<p>В обоих запросах выведите <code>invitation_id,chat_name,recipient_nickname,status</code>, сортируйте по <code>invitation_id</code>.</p>
+<ol type="1">
+<li>Под Совой получите все доступные ей приглашения в чат «Общий». Фильтруйте по идентификатору чата.</li>
+<li>Под Лисом попробуйте получить из представления приглашение 2.</li>
+</ol>
+<p>Вспомните: в представлении номер приглашения называется иначе, чем в исходной таблице.</p>
+</section>
+<section id="l19-practice-section-11" class="level4">
+<h4>СР3 — два запроса без действительной сессии</h4>
+<p>Используйте GET к таблице <code>invitations</code> без фильтров, с полями <code>id,recipient_id,status</code>.</p>
+<ol type="1">
+<li>Сохраните apikey, полностью отключите заголовок Authorization и отправьте запрос.</li>
+<li>В отдельной копии запроса включите <code>Authorization: Bearer not-a-valid-token</code>. Сохранённые <code>lis_token</code> и <code>sova_token</code> не меняйте.</li>
+</ol>
+<p>Сравните HTTP-статусы и тела. Почему отсутствие пользовательского токена и передача некорректного токена — разные случаи?</p>
+<p>После опыта вернитесь к запросу с действительным токеном. Если срок его действия закончился, повторите вход и замените только соответствующую переменную.</p>
+</section>
+</section>
+<section id="l19-practice-section-12" class="level3">
+<h3>Проверка и что сдаём</h3>
+<p>Сверьте с соседом таблицу восьми результатов. Каждый объясняет один запрос с данными, один пустой успешный ответ и ошибку токена.</p>
+<p>Выходное задание: под Совой запросите через <code>invitation_details</code> приглашение 3. Назовите ожидаемый результат до отправки и объясните фактический.</p>
+<p>Сдайте отчёт из восьми строк и короткие ответы:</p>
+<ol type="1">
+<li>Чем ключ проекта отличается от токена пользователя?</li>
+<li>Почему фильтр по получателю не заменяет правило RLS?</li>
+<li>Почему SQL Editor владельца не подходит для единственной проверки прав пользователя?</li>
+<li>Доказывает ли <code>200 []</code>, что искомой записи в базе нет?</li>
+</ol>
+<p>Сохранённые запросы покажите преподавателю. Экспорт заполненного окружения и скриншоты ответа входа сдавать не нужно.</p>
+</section>
+<section id="l19-practice-section-13" class="level3">
+<h3>Домашка</h3>
+<p>Используем знакомое представление <code>chat_invitation_stats(chat_id, chat_name, invitation_count)</code>. После подготовки оно доступно обоим аккаунтам и учитывает RLS приглашений.</p>
+<p><strong>Д1.</strong> Предскажите количества по трём чатам для Лиса и для Совы. Затем получите через API <code>chat_id,chat_name,invitation_count</code> с сортировкой по <code>chat_id</code> под каждым аккаунтом. Сохраните два результата.</p>
+<p><strong>Д2.</strong> Под Совой получите только чаты с нулём доступных ей приглашений. URL составьте самостоятельно. Объясните, почему ноль здесь не обязательно означает отсутствие приглашений в базе вообще.</p>
+<p><strong>Д3.</strong> Объясните, почему чаты с нулём приглашений сохранились в статистике. Как изменился бы результат при замене LEFT JOIN на JOIN?</p>
+<p>Сдайте три пути GET-запросов, прогнозы, фактические ответы и объяснения. Данные и определения представлений не менять.</p>
+</section>
+</details>
+<details class="lesson-answer" id="l19-answers"><summary>Ответы и результаты · открывать после попытки учеников</summary><p>Открывать самостоятельный блок после попытки учеников. Все результаты ниже предполагают исходные четыре приглашения и подготовку урока 19.</p>
+<section id="l19-answer-section-1" class="level3">
+<h3>Общий разбор</h3>
+<p>До политики Р3 GET таблицы <code>invitations</code> без входа, под Лисом и под Совой возвращает <code>200 []</code>. SELECT выдан, RLS включён, подходящей политики нет. SQL Editor владельца продолжает видеть все четыре строки.</p>
+<p>После Р3:</p>
+<div class="wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Клиент</th>
+<th>Номера приглашений</th>
+<th>Причина</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Лис, пользователь 1</td>
+<td>3</td>
+<td>Получатель — 1</td>
+</tr>
+<tr>
+<td>Сова, пользователь 2</td>
+<td>1, 2</td>
+<td>Получатель — 2</td>
+</tr>
+<tr>
+<td>Без пользовательского токена</td>
+<td>Нет строк</td>
+<td>Политика применяется только к authenticated</td>
+</tr>
+</tbody>
+</table></div>
+<p>Приглашение 4 адресовано Коту, поэтому ни Лис, ни Сова его не видят. То, что Лис его отправил, не даёт ему права чтения по учебному правилу.</p>
+<p>Р4, запрос представления:</p>
+<pre class="http"><code>GET /rest/v1/invitation_details?select=invitation_id,chat_name,recipient_nickname,status&amp;order=invitation_id.asc</code></pre>
+<p>Для Лиса:</p>
+<pre class="json"><code>[{&quot;invitation_id&quot;:3,&quot;chat_name&quot;:&quot;Игры&quot;,&quot;recipient_nickname&quot;:&quot;Лис&quot;,&quot;status&quot;:&quot;принято&quot;}]</code></pre>
+<p>Для Совы:</p>
+<pre class="json"><code>[
+  {&quot;invitation_id&quot;:1,&quot;chat_name&quot;:&quot;Общий&quot;,&quot;recipient_nickname&quot;:&quot;Сова&quot;,&quot;status&quot;:&quot;отклонено&quot;},
+  {&quot;invitation_id&quot;:2,&quot;chat_name&quot;:&quot;Общий&quot;,&quot;recipient_nickname&quot;:&quot;Сова&quot;,&quot;status&quot;:&quot;принято&quot;}
+]</code></pre>
+<p>Порядок ключей внутри JSON-объекта не оцениваем. Порядок строк задан параметром order.</p>
+<p>Запрос <code>/rest/v1/invitations?select=id,sender_id,recipient_id,status&amp;id=eq.1&amp;order=id.asc</code> под Лисом возвращает <code>200 []</code>.</p>
+</section>
+<section id="l19-answer-section-2" class="level3">
+<h3>СР1–СР3 — восемь запросов</h3>
+<p>К каждому пути дописывается <code>{{base_url}}</code>; во всех запросах есть <code>apikey: {{publishable_key}}</code>. Для Лиса используется <code>Authorization: Bearer {{lis_token}}</code>, для Совы — <code>Bearer {{sova_token}}</code>.</p>
+<div class="wrap"><table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Пункт</th>
+<th>Аккаунт</th>
+<th>Путь GET</th>
+<th>Статус</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>СР1.1</td>
+<td>Лис</td>
+<td><code>/rest/v1/invitations?select=id,recipient_id,status&amp;order=id.asc</code></td>
+<td>200</td>
+<td>id 3</td>
+</tr>
+<tr>
+<td>СР1.2</td>
+<td>Лис</td>
+<td><code>/rest/v1/invitations?select=id,recipient_id,status&amp;recipient_id=eq.2&amp;order=id.asc</code></td>
+<td>200</td>
+<td><code>[]</code></td>
+</tr>
+<tr>
+<td>СР1.3</td>
+<td>Сова</td>
+<td><code>/rest/v1/invitations?select=id,recipient_id,status&amp;status=eq.принято&amp;order=id.asc</code></td>
+<td>200</td>
+<td>id 2</td>
+</tr>
+<tr>
+<td>СР1.4</td>
+<td>Сова</td>
+<td><code>/rest/v1/invitations?select=id,recipient_id,status&amp;id=eq.4&amp;order=id.asc</code></td>
+<td>200</td>
+<td><code>[]</code></td>
+</tr>
+<tr>
+<td>СР2.1</td>
+<td>Сова</td>
+<td><code>/rest/v1/invitation_details?select=invitation_id,chat_name,recipient_nickname,status&amp;chat_id=eq.10&amp;order=invitation_id.asc</code></td>
+<td>200</td>
+<td>invitation_id 1, 2</td>
+</tr>
+<tr>
+<td>СР2.2</td>
+<td>Лис</td>
+<td><code>/rest/v1/invitation_details?select=invitation_id,chat_name,recipient_nickname,status&amp;invitation_id=eq.2&amp;order=invitation_id.asc</code></td>
+<td>200</td>
+<td><code>[]</code></td>
+</tr>
+<tr>
+<td>СР3.1</td>
+<td>Без входа</td>
+<td><code>/rest/v1/invitations?select=id,recipient_id,status&amp;order=id.asc</code></td>
+<td>200</td>
+<td><code>[]</code></td>
+</tr>
+<tr>
+<td>СР3.2</td>
+<td>Некорректный токен</td>
+<td><code>/rest/v1/invitations?select=id,recipient_id,status&amp;order=id.asc</code></td>
+<td>401</td>
+<td>Ошибка проверки токена</td>
+</tr>
+</tbody>
+</table></div>
+<p>В СР3.1 строка Authorization полностью отключена. В СР3.2 она равна <code>Bearer not-a-valid-token</code>. Точный текст и код в JSON ошибки могут зависеть от версии gateway/PostgREST; оцениваем отказ аутентификации, HTTP-статус и объяснение, а не запоминание сообщения.</p>
+<p>Кириллицу в значениях фильтра Postman кодирует при отправке. Удобно вводить <code>status</code> и <code>eq.принято</code> во вкладке Params.</p>
+<p>Объяснения:</p>
+<ul>
+<li>СР1.1: без фильтра возвращаются все строки, разрешённые политикой, а не вся таблица.</li>
+<li>СР1.2: политика оставляет Лису приглашение 3; фильтр по получателю 2 исключает и его. Фильтр не меняет сессию.</li>
+<li>СР1.3: политика оставляет Сове 1 и 2; фильтр по статусу оставляет 2.</li>
+<li>СР1.4: приглашение 4 существует, но его получатель — Кот.</li>
+<li>СР2.1–СР2.2: VIEW с security_invoker использует RLS исходной таблицы.</li>
+<li>СР3.1: корректный запрос от anon; в этой настройке SELECT есть, доступных приглашений нет.</li>
+<li>СР3.2: переданные сведения о сессии недействительны; такой запрос не становится автоматически гостевым.</li>
+</ul>
+</section>
+<section id="l19-answer-section-3" class="level3">
+<h3>Выходное задание</h3>
+<p>Под Совой:</p>
+<pre class="http"><code>GET /rest/v1/invitation_details?select=invitation_id,chat_name,recipient_nickname,status&amp;invitation_id=eq.3</code></pre>
+<p>Ожидается <code>200 []</code>. Получатель приглашения 3 — Лис. Для фильтра нужен <code>invitation_id</code>, а не <code>id</code>.</p>
+</section>
+<section id="l19-answer-section-4" class="level3">
+<h3>Ответы на четыре вопроса</h3>
+<ol type="1">
+<li>Publishable key используется для обращения к проекту; access_token относится к пользовательской сессии. Один и тот же publishable key используется в запросах Лиса и Совы.</li>
+<li>Фильтр задаёт клиент, и его можно изменить. Политика выполняется на сервере и использует идентификатор из проверенной сессии.</li>
+<li>SQL Editor обычно работает от владельца с более широкими правами. Его результат не доказывает доступность строки роли authenticated через API.</li>
+<li>Пустой результат означает отсутствие подходящих <strong>доступных</strong> строк. Запись может существовать, но быть скрыта политикой или исключена фильтром.</li>
+</ol>
+<p>Условие <code>auth.uid() = recipient_id</code> в нашей БД неверно: UUID аккаунта и числовой id персонажа имеют разные типы и смысл. Связь задаёт <code>users.auth_user_id</code>.</p>
+</section>
+<section id="l19-answer-section-5" class="level3">
+<h3>Домашка</h3>
+<p>Д1: одинаковый путь с токенами Лиса и Совы:</p>
+<pre class="http"><code>GET /rest/v1/chat_invitation_stats?select=chat_id,chat_name,invitation_count&amp;order=chat_id.asc</code></pre>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>Чат</th>
+<th>Лис</th>
+<th>Сова</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 — Общий</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>11 — Игры</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>12 — Новый чат</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Это количества доступных пользователю приглашений. Прежние глобальные количества 3, 1, 0 здесь уже не подходят.</p>
+<p>Д2, под Совой:</p>
+<pre class="http"><code>GET /rest/v1/chat_invitation_stats?select=chat_id,chat_name,invitation_count&amp;invitation_count=eq.0&amp;order=chat_id.asc</code></pre>
+<p>Вернутся «Игры» и «Новый чат» с нулями. В «Играх» приглашение в базе есть, но оно адресовано Лису.</p>
+<p>Д3: представление начинается с общедоступной таблицы <code>chats</code> и использует LEFT JOIN с приглашениями. Если доступных приглашений нет, строка чата сохраняется; <code>COUNT(i.id)</code> даёт 0. При INNER JOIN у Лиса останутся только «Игры», у Совы — только «Общий».</p>
+</section>
+<section id="l19-answer-section-6" class="level3">
+<h3>Критерии приёмки</h3>
+<p>Принимаем работу, если ученик самостоятельно собрал восемь запросов, правильно получил наборы строк и может объяснить хотя бы одну проверку чужого приглашения. Исправленная ошибка допустима, если ученик указал причину.</p>
+<p>Не засчитываем как проверку прав только результат SQL Editor, только скриншот успешного входа или ответ «пусто, потому что записи нет» без учёта RLS.</p>
+<p>SQL-сценарии дополнительно проверяет <a href="files/lesson19/Проверка_доступа.sql" download>Проверка_доступа.sql</a>. HTTP-вход и отказ при недействительном токене преподаватель проверяет в своём Supabase через Postman.</p>
+</section>
+</details>
+<details class="lesson-answer" id="l19-sql-check"><summary>SQL проверки доступа · после Р3</summary><p><a class="btn" href="files/lesson19/Проверка_доступа.sql" download>Скачать SQL</a></p><div class="quiz-sql"><p><button type="button" class="btn" data-copy-sql>Скопировать SQL</button></p><pre class="sql"><code>-- Преподавателю. После Подготовка_базы.sql и Политика_чтения.sql.
+-- Выполнить целиком от владельца в SQL Editor.
+-- Проверяет SQL-права и RLS, не заменяет вход и HTTP-проверку в Postman.
+-- Имитирует контекст запросов Лиса/Совы только в этой транзакции.
+-- Строки, политики и привязки не изменяет.
+begin;
+set transaction read only;
+
+do $$
+begin
+  if (select count(*) from public.users) &lt;&gt; 4
+     or (select count(*) from public.chats) &lt;&gt; 3
+     or (select count(*) from public.chat_members) &lt;&gt; 4
+     or (select count(*) from public.invitations) &lt;&gt; 4 then
+    raise exception &#x27;Количество исходных строк изменилось.&#x27;;
+  end if;
+  if (select count(*) from public.users where id in (1, 2) and auth_user_id is not null) &lt;&gt; 2 then
+    raise exception &#x27;Не связаны аккаунты Лиса и Совы.&#x27;;
+  end if;
+  if (select count(*) from pg_policies
+      where schemaname = &#x27;public&#x27; and tablename = &#x27;invitations&#x27;) &lt;&gt; 1
+     or not exists (
+       select 1 from pg_policies where schemaname = &#x27;public&#x27; and tablename = &#x27;invitations&#x27;
+         and policyname = &#x27;lesson19_invitations_recipient&#x27;
+         and cmd = &#x27;SELECT&#x27; and roles = array[&#x27;authenticated&#x27;]::name[]
+     ) then
+    raise exception &#x27;Ожидается единственная политика чтения получателя; проверьте этап Р3.&#x27;;
+  end if;
+end $$;
+
+-- Лис: подготавливаем claims от владельца, затем переключаем роль.
+select set_config(&#x27;request.jwt.claim.sub&#x27;,
+  (select auth_user_id::text from public.users where id = 1), true);
+select set_config(&#x27;request.jwt.claims&#x27;,
+  json_build_object(&#x27;sub&#x27;, current_setting(&#x27;request.jwt.claim.sub&#x27;), &#x27;role&#x27;, &#x27;authenticated&#x27;)::text, true);
+set local role authenticated;
+do $$
+begin
+  if (select array_agg(id order by id) from public.invitations) is distinct from array[3]
+     or (select array_agg(invitation_id order by invitation_id) from public.invitation_details)
+        is distinct from array[3] then
+    raise exception &#x27;Лис должен видеть только приглашение 3 в таблице и VIEW.&#x27;;
+  end if;
+  if exists (select 1 from public.invitations where recipient_id = 2)
+     or exists (select 1 from public.invitation_details where invitation_id = 2) then
+    raise exception &#x27;Лис прочитал чужое приглашение.&#x27;;
+  end if;
+  if (select array_agg(invitation_count order by chat_id) from public.chat_invitation_stats)
+       is distinct from array[0, 1, 0]::bigint[] then
+    raise exception &#x27;Статистика Лиса должна быть 0, 1, 0.&#x27;;
+  end if;
+  if has_table_privilege(current_user, &#x27;public.users&#x27;, &#x27;INSERT,UPDATE,DELETE,TRUNCATE&#x27;)
+     or has_any_column_privilege(current_user, &#x27;public.users&#x27;, &#x27;INSERT,UPDATE&#x27;)
+     or has_table_privilege(current_user, &#x27;public.invitations&#x27;, &#x27;INSERT,UPDATE,DELETE,TRUNCATE&#x27;)
+     or has_any_column_privilege(current_user, &#x27;public.invitations&#x27;, &#x27;INSERT,UPDATE&#x27;) then
+    raise exception &#x27;У клиента сохранились лишние права изменения.&#x27;;
+  end if;
+end $$;
+reset role;
+
+-- Сова.
+select set_config(&#x27;request.jwt.claim.sub&#x27;,
+  (select auth_user_id::text from public.users where id = 2), true);
+select set_config(&#x27;request.jwt.claims&#x27;,
+  json_build_object(&#x27;sub&#x27;, current_setting(&#x27;request.jwt.claim.sub&#x27;), &#x27;role&#x27;, &#x27;authenticated&#x27;)::text, true);
+set local role authenticated;
+do $$
+begin
+  if (select array_agg(id order by id) from public.invitations) is distinct from array[1, 2]
+     or (select array_agg(invitation_id order by invitation_id) from public.invitation_details)
+        is distinct from array[1, 2] then
+    raise exception &#x27;Сова должна видеть только приглашения 1 и 2 в таблице и VIEW.&#x27;;
+  end if;
+  if (select array_agg(id order by id) from public.invitations where status = &#x27;принято&#x27;)
+       is distinct from array[2]
+     or exists (select 1 from public.invitations where id = 4)
+     or exists (select 1 from public.invitation_details where invitation_id = 3) then
+    raise exception &#x27;Фильтры Совы дали неожиданный результат.&#x27;;
+  end if;
+  if (select array_agg(invitation_id order by invitation_id)
+      from public.invitation_details where chat_id = 10) is distinct from array[1, 2]
+     or (select array_agg(invitation_count order by chat_id) from public.chat_invitation_stats)
+        is distinct from array[2, 0, 0]::bigint[] then
+    raise exception &#x27;Представления Совы дали неожиданный результат.&#x27;;
+  end if;
+end $$;
+reset role;
+
+-- Нет пользовательского токена. Пустая строка sub соответствует отсутствию UUID.
+select set_config(&#x27;request.jwt.claim.sub&#x27;, &#x27;&#x27;, true);
+select set_config(&#x27;request.jwt.claims&#x27;, &#x27;{&quot;role&quot;:&quot;anon&quot;}&#x27;, true);
+set local role anon;
+do $$
+begin
+  if auth.uid() is not null then
+    raise exception &#x27;У анонимного запроса не должно быть UUID пользователя.&#x27;;
+  end if;
+  if exists (select 1 from public.invitations)
+     or exists (select 1 from public.invitation_details) then
+    raise exception &#x27;Без входа приглашения должны быть скрыты.&#x27;;
+  end if;
+  if (select array_agg(invitation_count order by chat_id) from public.chat_invitation_stats)
+       is distinct from array[0, 0, 0]::bigint[] then
+    raise exception &#x27;Без входа должны остаться три чата с нулевыми доступными приглашениями.&#x27;;
+  end if;
+  if has_table_privilege(current_user, &#x27;public.users&#x27;, &#x27;INSERT,UPDATE,DELETE,TRUNCATE&#x27;)
+     or has_any_column_privilege(current_user, &#x27;public.users&#x27;, &#x27;INSERT,UPDATE&#x27;) then
+    raise exception &#x27;У anon остались права изменения users из урока 17.&#x27;;
+  end if;
+end $$;
+reset role;
+
+select &#x27;SQL-проверка пройдена: Лис — 3; Сова — 1, 2; anon — пусто. Повторите HTTP-проверки в Postman.&#x27; as result;
+commit;
+</code></pre></div></details>
+</section>
+
 </div>
 </main>
-<script src="quiz.js?v=20261201175915"></script>
-<script src="engine.js?v=20261201175915"></script>
-<script src="teacher.js?v=20261201175915"></script>
+<script src="quiz.js?v=20261205000407"></script>
+<script src="engine.js?v=20261205000407"></script>
+<script src="teacher.js?v=20261205000407"></script>
 <script type="module" src="answer-diagrams.js"></script>
 <script src="answer-sql.js"></script>
 </body>
