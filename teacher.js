@@ -1220,6 +1220,11 @@
     await loadAllAnswers();
     renderPupils(); cmdN = 0; Object.keys(PREPS).forEach(renderPrep); Object.keys(FLOWS).forEach(renderFlow); renderLive(); renderResults();
     status(pupils.length ? "Учеников: " + pupils.length : "Список пуст — добавьте учеников ниже.");
+    const lessonTarget = document.getElementById(location.hash.slice(1));
+    if (lessonTarget?.closest("#tab-l16, #tab-l17, #tab-l18, #tab-l19")) {
+      openLessonDetails(lessonTarget.id);
+      lessonTarget.scrollIntoView();
+    }
     clearInterval(timer);
     timer = setInterval(tick, 3000);
   }
